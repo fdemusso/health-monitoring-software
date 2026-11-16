@@ -64,7 +64,7 @@ def test_redundancy_residual_follows_the_change_not_the_fixed_offset():
 def test_redundancy_residual_names_the_culprit_of_a_pair_by_the_pressure_of_the_neighbours():
     """Modules joined by open hatches are at the same pressure: the other three say which of the two sensors of ``m`` moved."""
     hatches = [SimpleNamespace(a="m", b=x, open=True) for x in ("n1", "n2", "n3")]
-    ctx = lambda t: SimpleNamespace(tick=SimpleNamespace(t_sim_s=float(t), npcs={}, hatches=hatches))  # noqa: E731
+    ctx = lambda t: SimpleNamespace(tick=SimpleNamespace(t_sim_s=float(t), npcs={}, hatches=hatches))
     start = 4 * H
     for faulty in ("a", "b"):
         rng = np.random.default_rng(5)
