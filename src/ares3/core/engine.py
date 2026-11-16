@@ -378,6 +378,11 @@ class Engine:
             elif a.kind == "hatch":
                 x, y = a.target.split(":")
                 self._queued_hatches.append((x, y, a.command == "open"))
+                if a.command == "close" and any(e.id == a.emergency_id and e.severity == "critical" and e.kind == "depressurization"
+                                                for e in emergencies):
+                    # the modules joined to the leak by open hatches only shared its dip: their pressure windows must not read it as a leak of their own
+                    for mid in self._open_group(x) - {x}:
+                        self.monitor.forget(mid, "depressurization")
             elif a.kind == "ventilation":
                 self._queued_fans.append((a.target, a.command == "on"))
             elif a.kind == "extinguish":
@@ -415,6 +420,19 @@ class Engine:
         # the flow through a hole is proportional to the pressure: it fades as the module empties
         scale = m.pressure_kpa / float(p.get("ref_kpa", 101.3))
         return kg_day / 86400.0 / AIR_MOLAR_KG * scale / n
+
+    def _open_group(self, module: str) -> set[str]:
+        """``module`` and every module reachable from it through open hatches (a closed hatch ends the group)."""
+        group, todo = {module}, [module]
+        while todo:
+            m = todo.pop()
+            for h in self.world.hatches:
+                if h.open and m in (h.a, h.b):
+                    other = h.b if m == h.a else h.a
+                    if other not in group:
+                        group.add(other)
+                        todo.append(other)
+        return group
 
     def _fire(self, f: FaultSpec, mid: str, dt: float) -> None:
         """Combustion in module ``mid``: heat, O2 consumed, CO2, CO and smoke released. Intensity follows the ISS fire

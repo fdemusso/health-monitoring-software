@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 from collections import deque
+from itertools import islice
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -69,6 +70,11 @@ class _Window:
 
     def full(self) -> bool:
         return self.items[-1][0] - self.items[0][0] >= _MIN_SPAN * self.window_s
+
+    def net_change(self, k: int = 20) -> float:
+        """Mean of the last ``k`` samples minus mean of the first ``k`` (fewer if the window is short): the level change, free of the sensor's fixed error."""
+        k = max(1, min(k, len(self.items) // 4))
+        return sum(v for _, v in islice(reversed(self.items), k)) / k - sum(v for _, v in islice(self.items, k)) / k
 
 
 class _Windowed(BaseDetector):
@@ -149,6 +155,8 @@ class _DropParams(BaseModel):
     window_s: float = Field(default=300.0, gt=0)
     min_drop_mmhg_min: float = Field(gt=0)  # fires when the pressure falls faster than this
     p_minimum_mmhg: float = Field(default=490.0, gt=0)  # ISS Pminimum, the pressure TRes counts down to
+    recent_s: float = Field(default=0.0, ge=0)  # 0 = off; else the fall must also show over the LAST recent_s (a leak that has stopped is over)
+    recent_fraction: float = Field(default=0.5, gt=0, le=1)  # ... at this fraction of min_drop_mmhg_min at least
 
 
 class PressureDrop(_Windowed):
@@ -159,13 +167,30 @@ class PressureDrop(_Windowed):
     told from the sensor noise: use one detector per time scale (see ``monitor_placeholder.yaml``).
 
     Reports TRes, the reserve time to ``p_minimum_mmhg``: ``TRes = P * ln(P / Pmin) / |dP/dt|``, the ISS formula
-    [ICES-2025-126], exact for a leak proportional to the pressure (the orifice flow the engine models)."""
+    [ICES-2025-126], exact for a leak proportional to the pressure (the orifice flow the engine models).
+
+    A long window still remembers a fall that is over: when a module is isolated, its neighbours stop falling but their
+    300 s window keeps the dip for minutes, and each would open an emergency of its own. ``recent_s`` asks the fall to show
+    in the last stretch too, at ``recent_fraction`` of the threshold (the share leaves room for the probe's noise)."""
 
     Params = _DropParams
 
     def reset(self) -> None:
         self.window_s = self.params.window_s
         super().reset()
+        self._recent = {m: _Window(self.params.recent_s) for m in self.targets} if self.params.recent_s > 0 else {}
+
+    def forget(self, entity_id: str) -> None:
+        super().forget(entity_id)
+        if entity_id in self._recent:
+            self._recent[entity_id] = _Window(self.params.recent_s)
+
+    def _feed(self, observations: list[Observation]) -> list[str]:
+        touched = super()._feed(observations)
+        for o in observations:
+            if o.metric == self.metric and o.entity_id in self._recent:
+                self._recent[o.entity_id].push(o.t_s, o.value)
+        return touched
 
     def detect(self, ctx: StepContext, observations: list[Observation]) -> list[Signal]:
         out = []
@@ -177,11 +202,14 @@ class PressureDrop(_Windowed):
             rate = -slope * MMHG_PER_KPA * 60.0  # mmHg/min, positive while falling
             if rate < self.params.min_drop_mmhg_min:
                 continue
+            recent = self._recent[mid].slope() if mid in self._recent else None
+            if recent is not None and -recent * MMHG_PER_KPA * 60.0 < self.params.recent_fraction * self.params.min_drop_mmhg_min:
+                continue  # it fell, but no longer: the leak is over (or sealed off)
             p = win.items[-1][1] * MMHG_PER_KPA
             floor = self.params.p_minimum_mmhg
             tres = 60.0 * p * math.log(p / floor) / rate if p > floor else 0.0
             out.append(Signal(detector_id=self.id, emergency="depressurization", module_id=mid, severity="critical",
-                              value=slope, tres_s=tres, detail=f"P falling {rate:.2f} mmHg/min, TRes {tres:.0f} s"))
+                              value=slope, tres_s=tres, drop_kpa=win.net_change(), detail=f"P falling {rate:.2f} mmHg/min, TRes {tres:.0f} s"))
         return out
 
 

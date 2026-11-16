@@ -97,11 +97,13 @@ class Monitor:
             events.append(MonitorEvent(t_s=t, kind="mode_changed", message=f"monitoring: {self.mode} -> {target}"))
             self.mode = target
 
-    def forget(self, module_id: str) -> None:
+    def forget(self, module_id: str, emergency: str | None = None) -> None:
         """A repair was done in ``module_id``: the detectors drop their history there, so the emergency it caused clears
-        after its ``clear_s`` instead of when the evidence has slid out of a window that may span hours."""
+        after its ``clear_s`` instead of when the evidence has slid out of a window that may span hours. With ``emergency``
+        only the detectors of that kind forget (the others keep the baselines they learned)."""
         for det in self.detectors:
-            det.forget(module_id)
+            if emergency is None or self.specs[det.id].emergency == emergency:
+                det.forget(module_id)
 
     def _timing(self, spec: DetectorSpec, signal: Signal | None = None) -> tuple[float, float]:
         c: ClassifierConfig = self.config.classifier
@@ -113,7 +115,8 @@ class Monitor:
 
     def _merge_leaks(self, ctx: StepContext, signals: list[Signal]) -> list[Signal]:
         """``group_by: connected``: per detector and per group of modules joined by open hatches, keep the leak signal of the module
-        whose pressure falls fastest (the most negative slope in ``Signal.value``); the others are the same leak seen through the
+        whose pressure fell the most over the window (``Signal.drop_kpa``; through open hatches the RATES differ by a few percent,
+        noise decides, but the leaking module accumulates a deficit the others do not); the others are the same leak seen through the
         hatches. A module that already has an open emergency of the group keeps it: through open hatches the pressures fall almost
         alike, so the "fastest" one would otherwise change from tick to tick and every change restarts the confirmation. Only the
         rate detectors (they carry a TRes) are fused: the pressure floor of a module stays about that module."""
@@ -133,10 +136,15 @@ class Monitor:
         best: dict[tuple[str, str], Signal] = {}
         for s in (*tracked, *leaks):  # the modules already tracked decide first; a group without one takes the fastest
             key = (s.detector_id, find(s.module_id))
-            if key not in best or (s.value < best[key].value and (s in tracked) == (best[key] in tracked)):
+            if key not in best or (self._depth(s) < self._depth(best[key]) and (s in tracked) == (best[key] in tracked)):
                 best[key] = s
         return [s for s in signals if not (s.emergency == "depressurization" and s.tres_s is not None and s.value is not None)
                 or best[(s.detector_id, find(s.module_id))] is s]
+
+    @staticmethod
+    def _depth(s: Signal) -> float:
+        """How far the module's pressure fell (more negative = more); the slope when the detector reports no net change."""
+        return s.drop_kpa if s.drop_kpa is not None else s.value
 
     def declare(self, kind: str, module_id: str, t: float, by: str | None) -> str:
         """A crew member raises the alarm by hand: confirmed at once, closed after ``clear_s`` unless detectors back it."""

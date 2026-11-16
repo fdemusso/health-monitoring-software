@@ -48,6 +48,36 @@ def test_reserve_time_is_the_iss_formula():
     assert math.isclose(tres, math.log(p_now * MMHG_PER_KPA / 490.0) / r, rel_tol=0.05)
 
 
+def test_a_fall_that_has_stopped_is_not_a_leak_when_recent_s_is_set():
+    """The window still holds the dip (a neighbour of an isolated module): with ``recent_s`` the last stretch must fall too."""
+    def fired(recent_s):
+        det = PressureDrop.from_config("d", {"window_s": 300, "min_drop_mmhg_min": 0.87, "recent_s": recent_s}, np.random.default_rng(0),
+                                       metric="P", targets=["hab"])
+        det.reset()
+        hits = 0
+        for i in range(400):
+            p = 101.0 - 0.02 * min(i, 250)  # 0.02 kPa/s = 9 mmHg/min until t = 250 s, then flat
+            signals = det.detect(None, [_obs(i, float(i), p)])
+            hits += bool(signals) and i >= 360  # by then the last 90 s are flat, the 300 s window still holds the fall
+        return hits > 0
+
+    assert fired(0.0)  # the long window alone still reads it as a leak
+    assert not fired(90.0)
+
+
+def test_the_signal_carries_the_net_fall_that_tells_the_leaking_module_from_its_neighbours():
+    """Two modules fall at almost the same rate (shared air); the one that lost more pressure over the window is the leak."""
+    det = PressureDrop.from_config("d", {"window_s": 300, "min_drop_mmhg_min": 0.87}, np.random.default_rng(0),
+                                   metric="P", targets=["a", "b"])
+    det.reset()
+    last = {}
+    for i in range(300):
+        for m, rate in (("a", 0.0200), ("b", 0.0195)):  # kPa/s: the same fall, a hair faster in a; b starts 0.3 kPa higher (a sensor's own error)
+            for s in det.detect(None, [_obs(i, float(i), 101.0 + (0.3 if m == "b" else 0.0) - rate * i, module=m)]):
+                last[m] = s
+    assert last["a"].drop_kpa < last["b"].drop_kpa < -5.0  # a fell more; the fixed 0.3 kPa offset does not enter
+
+
 def test_the_station_detectors_tell_the_iss_leak_levels_apart(station):
     """Sensed pressure with the probe's noise (0.05 kPa): a flat 2.5 h, then a fall at a constant rate. Which detectors
     fire says which level the crew is told about; a calm cabin fires none."""

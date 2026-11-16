@@ -129,6 +129,7 @@ class Signal(_Frozen):
     subject: str | None = None  # the crew member the evidence is about (medical emergencies); module_id is where they are
     value: float | None = None  # the quantity that tripped the rule, for the log
     tres_s: float | None = None  # time to reach the minimum safe pressure (depressurization only)
+    drop_kpa: float | None = None  # depressurization: net change of the sensed pressure over the detector's window (negative = fell); tells the leaking module from the ones it shares air with
     detail: str = ""
     cause: str | None = None  # a diagnosing detector: the fault it recognised (a label of the catalog)
     evidence: tuple[str, ...] = ()  # what makes the detector say so, in words for the crew (stage A / B: the top contributions)

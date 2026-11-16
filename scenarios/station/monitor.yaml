@@ -71,7 +71,7 @@ detectors:
     kind: "ares3.plugins.monitor.detectors:PressureDrop"
     emergency: depressurization
     metric: P
-    params: {window_s: 300, min_drop_mmhg_min: 0.87}   # ISS rapid depressurization threshold
+    params: {window_s: 300, min_drop_mmhg_min: 0.87, recent_s: 90}   # ISS rapid depressurization threshold; recent_s: the fall must still show in the last 90 s (an isolated neighbour is not a leak)
     confirm_s: 30
     clear_s: 300
   - id: leak_fast

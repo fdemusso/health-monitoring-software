@@ -275,6 +275,8 @@ def test_condensate_follows_the_cold_loop(iss):
 def test_isolating_a_leaking_module_closes_its_hatches_but_not_the_lifeboat():
     sc = load_scenario(STATION / "events" / "F-FIS-PERDITA-RAPIDA.yaml")  # this event runs with the station monitor
     eng = Engine(sc)
+    for _ in range(3600):  # the station settles in its first minutes: through open hatches the leaking module is told from its neighbours by the fall since a calm start
+        eng.step()
     eng.inject(FaultSpec(id="hole", type="leak", targets=["COL"], start_s=0, params={"kpa_min": 4.0}, duration_s=1800))
     events = []
     for _ in range(240):
@@ -284,6 +286,27 @@ def test_isolating_a_leaking_module_closes_its_hatches_but_not_the_lifeboat():
     dragon = eng.world.hatch_by_id["H-NOD2-DRAGON"]
     assert not dragon.open and dragon.closable  # nobody opened or "closed" the vehicle's hatch
     assert all(eng.world.hatch_by_id[f"V-NOD2-CQ{i}"].open for i in range(1, 5))
+
+
+def test_isolated_leak_does_not_spread_to_the_neighbours_nor_send_the_crew_away():
+    """USL leaks at 4 kPa/min. Isolated at once, the rest of the station only shared the first minutes' dip: no emergency of its
+    own there, and the crew stays at its haven even when the sealed module's reserve time runs below 10 minutes."""
+    sc = load_scenario(STATION / "events" / "F-FIS-PERDITA-RAPIDA.yaml")
+    eng = Engine(sc)
+    for _ in range(300):  # a calm start: the detectors' windows are full when the hole opens
+        eng.step()
+    eng.inject(FaultSpec(id="hole", type="leak", targets=["USL"], start_s=0, params={"kpa_min": 4.0}, duration_s=1800))
+    events, opened, p_usl = [], set(), 101.0
+    for _ in range(600):
+        tick = eng.step().tick
+        events += tick.monitor_events
+        opened |= {e.module_id for e in tick.emergencies if e.kind == "depressurization"}
+        p_usl = tick.modules["USL"].pressure_kpa
+    assert p_usl < 90.0  # the hole is still open: USL keeps falling, sealed off
+    assert opened == {"USL"}
+    assert not eng.world.hatch_by_id["H-USL-NOD2"].open
+    assert "crew_evacuating" not in {e.kind for e in events}
+    assert all(n.module_id != "lifeboat" for n in tick.npcs.values())
 
 
 # ---- the workbook's own balances (sheet 11_BILANCI) --------------------------------------------------------------------------

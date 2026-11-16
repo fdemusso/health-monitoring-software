@@ -89,6 +89,12 @@ class CrewResponse:
                 adj[h.b].add(h.a)
         return adj
 
+    @staticmethod
+    def _sealed_off(tick: SimulationTick, module: str) -> bool:
+        """Every hatch of ``module`` is closed and nobody is inside."""
+        edges = [h for h in tick.hatches if module in (h.a, h.b)]
+        return bool(edges) and not any(h.open for h in edges) and not any(n.module_id == module for n in tick.npcs.values())
+
     def _find_haven(self, tick: SimulationTick, hazards: set[str]) -> str:
         if not self.vehicles:
             return next((m for m in self._modules if m not in hazards), self._modules[0])
@@ -219,7 +225,9 @@ class CrewResponse:
 
         if active:
             self._haven = self._find_haven(tick, hazards)
-            if not self._evacuating and any(e.tres_s is not None and e.tres_s <= self.cfg.evacuate_tres_s for e in active):
+            # a module that is sealed off with nobody inside can run to vacuum without costing the crew's air: no reason to leave
+            if not self._evacuating and any(e.tres_s is not None and e.tres_s <= self.cfg.evacuate_tres_s
+                                            and not self._sealed_off(tick, e.module_id) for e in active):
                 self._evacuating = True
                 out.events.append(MonitorEvent(t_s=t, kind="crew_evacuating", emergency_id=active[0].id,
                                                message="time to minimum pressure is running out: everyone to the return vehicle"))
