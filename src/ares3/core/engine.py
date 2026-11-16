@@ -42,6 +42,7 @@ from .world import World
 
 _ZERO = {sp: 0.0 for sp in SPECIES}
 AIR_MOLAR_KG = 0.02896  # dry air [SI]; a leak is quoted in kg of air per day
+SELF_CHANGE_S = 6 * 3600.0  # the ML features look back up to 6 h: a step the system made itself stays in them that long
 
 
 @dataclass(frozen=True)
@@ -383,6 +384,7 @@ class Engine:
                 if fixed:
                     events.append(MonitorEvent(t_s=t, kind="crew_repaired", message=f"repaired in {mid}: {', '.join(fixed)}"))
                     self.monitor.forget(mid)
+                    self.monitor.explain_change(mid, t + SELF_CHANGE_S)
             if events:
                 tick = tick.model_copy(update={"monitor_events": (*tick.monitor_events, *events)})
         if self.agent is not None:
@@ -391,6 +393,8 @@ class Engine:
         for a in actions:  # after the agent: a safing action of the monitor wins
             if a.kind == "actuator":
                 self._pending[a.target] = Command(actuator_id=a.target, action=a.command, value=a.value)
+                if a.target in self._actuator_module:  # a change the system made itself is not a fault of that machine
+                    self.monitor.explain_change(self._actuator_module[a.target], t + SELF_CHANGE_S)
             elif a.kind == "hatch":
                 x, y = a.target.split(":")
                 self._queued_hatches.append((x, y, a.command == "open"))

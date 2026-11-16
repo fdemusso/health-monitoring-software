@@ -378,6 +378,21 @@ def test_a_drift_on_one_of_two_sensors_without_a_reference_is_announced_not_bloc
     assert not any(e.kind == "action_blocked" for e in events)
 
 
+def test_waking_the_standby_scrubber_is_not_diagnosed_as_a_fault_of_it():
+    """The monitor starts CDRA-B itself when CDRA-A stops: the step in CDRA-B's power is the system's own doing, not a failed heater."""
+    eng = Engine(load_scenario(STATION / "events" / "F-FIS-PERDITA-RAPIDA.yaml"))
+    for _ in range(3600):
+        eng.step()
+    eng.inject(FaultSpec(id="cdra", type="actuator_offline", targets=["CDRA-A"], start_s=0, params={}))
+    seen, woke = set(), False
+    for _ in range(11000):
+        tick = eng.step().tick
+        woke |= any(e.kind == "action_executed" and "CDRA-B -> on" in e.message for e in tick.monitor_events)
+        seen |= {(e.kind, e.module_id, e.cause) for e in tick.emergencies if e.kind == "equipment"}
+    assert woke
+    assert seen == {("equipment", "USL", "arresto_cdra")}  # the real fault, and nothing about CDRA-B in NOD3
+
+
 # ---- the workbook's own balances (sheet 11_BILANCI) --------------------------------------------------------------------------
 def test_time_constants_and_heating_rate_of_the_workbook(iss):
     mods = {m.id: m for m in iss.layout.modules}

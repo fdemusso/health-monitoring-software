@@ -71,6 +71,7 @@ class Monitor:
         self._tracks: dict[tuple[str, str, str], _Track] = {}
         self._count = 0
         self._declared: list[MonitorEvent] = []  # events of manual alarms, flushed by the next step
+        self._explained: dict[str, float] = {}  # module -> until when a change made by the system itself explains the ML equipment diagnosis
         self.scores: dict[str, float] = {}  # score of each detector that has one (the ML ones), over its limit, after the last step
         self.mode: MonitorMode = "passive"  # state of the whole system after the last step
         self._mode_high_s = 0.0  # last time something asked for the current mode or a higher one
@@ -96,6 +97,12 @@ class Monitor:
         if target != self.mode:
             events.append(MonitorEvent(t_s=t, kind="mode_changed", message=f"monitoring: {self.mode} -> {target}"))
             self.mode = target
+
+    def explain_change(self, module_id: str, until_s: float) -> None:
+        """The system itself (a playbook step, a repair) changed an actuator in ``module_id``: the step it caused in the telemetry is
+        not a fault, so a NEW ML diagnosis of an equipment fault there is not trusted until ``until_s`` (its features look 6 h back);
+        one that is already open goes on."""
+        self._explained[module_id] = max(until_s, self._explained.get(module_id, 0.0))
 
     def forget(self, module_id: str, emergency: str | None = None) -> None:
         """A repair was done in ``module_id``: the detectors drop their history there, so the emergency it caused clears
@@ -180,7 +187,10 @@ class Monitor:
             for s in det.detect(ctx, observations):
                 if spec.emergency == "diagnosis":  # stage B: the class table says what it is
                     cls = self.config.diagnosis.get(s.cause or "")
-                    if cls is not None:
+                    # a NEW equipment diagnosis right after the system itself changed an actuator there is that change, not a fault
+                    # (one already open goes on: it is what the playbook is reacting to)
+                    if cls is not None and not (cls.emergency == "equipment" and t < self._explained.get(s.module_id, -1.0)
+                                                and ("equipment", s.module_id, s.subject or "") not in self._tracks):
                         signals.append(s.model_copy(update={"emergency": cls.emergency, "severity": cls.severity}))
                 else:
                     signals.append(s.model_copy(update={"emergency": spec.emergency, "severity": spec.severity}))
@@ -191,7 +201,9 @@ class Monitor:
         self._declared = []
         seen: set[tuple[str, str, str]] = set()
         for s in signals:
-            key = (s.emergency, s.module_id, s.subject or "")
+            # a medical emergency is about a PERSON, who moves: one track per crew member, whose module follows them (a track per module
+            # restarted the confirmation at every move and left the old one open for its clear time)
+            key = (s.emergency, "" if s.emergency == "medical" and s.subject else s.module_id, s.subject or "")
             seen.add(key)
             confirm_s, clear_s = self._timing(self.specs[s.detector_id], s)
             tr = self._tracks.get(key)
@@ -207,6 +219,7 @@ class Monitor:
             if not tr.seen_prev:
                 tr.streak_start_s = t
             tr.last_signal_s = t
+            tr.module_id = s.module_id
             tr.confirm_s, tr.clear_s = min(tr.confirm_s, confirm_s), max(tr.clear_s, clear_s)
             tr.detectors.add(s.detector_id)
             spec = self.specs[s.detector_id]

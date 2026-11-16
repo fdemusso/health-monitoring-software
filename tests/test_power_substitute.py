@@ -112,8 +112,8 @@ def test_no_substitute_when_there_is_none_or_the_culprit_is_unknown():
     run, ev = r.step(1.0, (_em("confirmed"),))
     assert run == [] and any(e.kind == "action_blocked" and "no redundant sensor" in e.message for e in ev)
     r = _responder({"s_a": ["s_b"]})
-    run, ev = r.step(1.0, (_em("confirmed", subject="s_a~s_b"),))  # a pair: which of the two? (stage B will say)
-    assert run == [] and any(e.kind == "action_blocked" for e in ev)
+    run, ev = r.step(1.0, (_em("confirmed", subject="s_a~s_b"),))  # a pair: which of the two? nobody knows: the crew is told to check
+    assert [(a.kind, a.command) for a in run] == [("announce", "sensor_mismatch")] and not any(e.kind == "action_blocked" for e in ev)
 
 
 def test_the_engine_reads_the_substitute_in_place_of_the_faulty_sensor(station):

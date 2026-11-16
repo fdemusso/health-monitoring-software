@@ -101,3 +101,31 @@ def test_group_by_connected_keeps_a_leak_in_the_module_that_falls_fastest(statio
     eng.inject(_leak().model_copy(update={"targets": ["lab"]}))
     kinds = {(e.kind, e.module_id) for r in eng.run(150) for e in r.tick.emergencies if e.kind == "depressurization"}
     assert kinds == {("depressurization", "lab")}  # the open hatches drain the neighbours too, but the leak is in lab
+
+
+def test_a_medical_emergency_follows_the_person_instead_of_restarting_in_each_module(station):
+    """One track per crew member: when they walk from one module to another the emergency stays the same (and confirmed)."""
+    from types import SimpleNamespace
+
+    from ares3.core.monitor import Monitor
+    from ares3.schemas.monitor import DetectorSpec
+    from ares3.sdk import BaseDetector, Signal
+
+    class Fake(BaseDetector):
+        module = "USL"
+
+        def detect(self, ctx, observations):
+            return [Signal(detector_id="fake", emergency="medical", module_id=self.module, severity="warning", subject="cmd")]
+
+    mon = Monitor(station.monitor, [m.id for m in station.layout.modules], 1, ["cmd"])
+    fake = Fake.from_config("fake", {}, None, metric=None, targets=["cmd"])
+    mon.detectors, mon.specs = [fake], {"fake": DetectorSpec(id="fake", kind="x:y", emergency="medical", severity="warning", confirm_s=60, clear_s=300)}
+    mon._rank = {"fake": 0}
+    ids, modules = set(), []
+    for t in range(600):
+        fake.module = "USL" if t < 200 else "NOD1" if t < 400 else "COL"  # the person walks
+        em, _ = mon.step(SimpleNamespace(tick=SimpleNamespace(t_sim_s=float(t), hatches=(), npcs={})), [])
+        ids |= {e.id for e in em}
+        modules.append((em[0].module_id, em[0].state))
+    assert len(ids) == 1  # one emergency for the person
+    assert modules[100] == ("USL", "confirmed") and modules[300] == ("NOD1", "confirmed") and modules[599] == ("COL", "confirmed")
