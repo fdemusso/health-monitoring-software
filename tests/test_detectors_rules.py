@@ -61,6 +61,24 @@ def test_redundancy_residual_follows_the_change_not_the_fixed_offset():
     assert sig.subject == "a~b" and sig.module_id == "m"  # two sensors: the pair, the culprit is not known
 
 
+def test_redundancy_residual_names_the_culprit_of_a_pair_by_the_pressure_of_the_neighbours():
+    """Modules joined by open hatches are at the same pressure: the other three say which of the two sensors of ``m`` moved."""
+    hatches = [SimpleNamespace(a="m", b=x, open=True) for x in ("n1", "n2", "n3")]
+    ctx = lambda t: SimpleNamespace(tick=SimpleNamespace(t_sim_s=float(t), npcs={}, hatches=hatches))  # noqa: E731
+    start = 4 * H
+    for faulty in ("a", "b"):
+        rng = np.random.default_rng(5)
+        det = _make(RedundancyResidual, {"max_change": 0.15}, "P", ["m", "n1", "n2", "n3"])
+        subjects = set()
+        for t in range(7 * H):
+            bias = -0.3 if t >= start else 0.0
+            obs = [_obs(t, "a", "m", "P", 101.05 + rng.normal(0, 0.05) + (bias if faulty == "a" else 0.0)),
+                   _obs(t, "b", "m", "P", 100.93 + rng.normal(0, 0.05) + (bias if faulty == "b" else 0.0))]
+            obs += [_obs(t, f"{n}_a", n, "P", 101.0 + off + rng.normal(0, 0.05)) for n, off in (("n1", 0.02), ("n2", -0.03), ("n3", 0.0))]
+            subjects |= {s.subject for s in det.detect(ctx(t), obs) if s.module_id == "m"}
+        assert subjects == {faulty}
+
+
 def test_redundancy_residual_names_the_culprit_among_three():
     rng = np.random.default_rng(3)
     det = _make(RedundancyResidual, {"max_change": 0.2}, "ppCO2", ["m"])

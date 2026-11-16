@@ -332,8 +332,10 @@ class RedundancyResidual(BaseDetector):
 
     Catches a bias, a drift or an offset on ONE of the sensors (``bias_sensore_P``, ``deriva_sensore_CO2``, ...), which a
     threshold on the value cannot tell from a real change. With three or more sensors ``subject`` is the one that moved
-    most; with two the culprit is not known and ``subject`` names the pair (``usl_P_a~usl_P_b``). Leave out of ``targets``
-    the modules whose sensors do not see the same air (an outlet next to a scrubber)."""
+    most; with two the culprit is not known and ``subject`` names the pair (``usl_P_a~usl_P_b``), except for the PRESSURE: modules
+    joined by open hatches are at the same pressure, so the median of the other modules of the group arbitrates which of the two
+    moved (it needs three of them). Leave out of ``targets`` the modules whose sensors do not see the same air (an outlet next
+    to a scrubber)."""
 
     Params = _ResidualParams
 
@@ -343,10 +345,36 @@ class RedundancyResidual(BaseDetector):
         self._base: dict[str, dict[tuple[str, str], float]] = {}  # module -> sensor -> baseline residual
         self._acc: dict[str, dict[tuple[str, str], list[float]]] = {}
         self._t_ready: dict[str, float] = {}
+        self._nacc: dict[str, dict[tuple[str, str], list[float]]] = {}  # pressure: learning the residuals against the neighbours
+        self._nbase: dict[str, dict[tuple[str, str], float]] = {}
         self._latched: dict[str, Signal] = {}  # the monitor's debounce wants the signal on every tick, not every every_s
 
     def forget(self, entity_id: str) -> None:
         pass  # a sensor fault is not repaired by the crew
+
+    def _neighbour_pressure(self, mid: str, ctx: StepContext) -> float | None:
+        """Median of the window means of the OTHER modules joined to ``mid`` by open hatches (same pressure, so same reading), or
+        None with fewer than three of them."""
+        adj: dict[str, set[str]] = {}
+        for h in getattr(ctx.tick, "hatches", ()):
+            if h.open:
+                adj.setdefault(h.a, set()).add(h.b)
+                adj.setdefault(h.b, set()).add(h.a)
+        group, todo = {mid}, [mid]
+        while todo:
+            for n in adj.get(todo.pop(), ()):
+                if n not in group:
+                    group.add(n)
+                    todo.append(n)
+        vals = []
+        for m in group - {mid}:
+            keys = [k for k in self._members.get(m, []) if self._win[k].full() and len(self._win[k].items) >= self.params.min_samples]
+            if keys:
+                vals.append(sum(self._win[k].mean() for k in keys) / len(keys))
+        if len(vals) < 3:
+            return None
+        vals.sort()
+        return vals[len(vals) // 2] if len(vals) % 2 else 0.5 * (vals[len(vals) // 2 - 1] + vals[len(vals) // 2])
 
     def detect(self, ctx: StepContext, observations: list[Observation]) -> list[Signal]:
         p = self.params
@@ -372,18 +400,31 @@ class RedundancyResidual(BaseDetector):
             means = {i: self._win[i].mean() for i in ids}
             resid = {i: means[i] - sum(v for j, v in means.items() if j != i) / (len(ids) - 1) for i in ids}
             t0 = self._t_ready.setdefault(mid, t)
+            ref = self._neighbour_pressure(mid, ctx) if self.metric == "P" and len(ids) == 2 else None
+            nres = {i: means[i] - ref for i in ids} if ref is not None else None
             if t - t0 < p.baseline_s:  # learning the fixed offsets of the units
                 acc = self._acc.setdefault(mid, {i: [] for i in ids})
                 for i in ids:
                     acc[i].append(resid[i])
+                if nres is not None:
+                    nacc = self._nacc.setdefault(mid, {i: [] for i in ids})
+                    for i in ids:
+                        nacc[i].append(nres[i])
                 continue
             if mid not in self._base:
                 self._base[mid] = {i: sum(v) / len(v) for i, v in self._acc.get(mid, {}).items() if v} or dict(resid)
+                self._nbase[mid] = {i: sum(v) / len(v) for i, v in self._nacc.get(mid, {}).items() if v}
             base = self._base[mid]
             moved = {i: resid[i] - base[i] for i in ids if i in base}
             worst = max(moved, key=lambda i: abs(moved[i]), default=None)
             if worst is not None and abs(moved[worst]) > p.max_change:
                 who = worst[0] if len(ids) > 2 else "~".join(sorted(k[0] for k in ids))
+                nb = self._nbase.get(mid)
+                if len(ids) == 2 and nres is not None and nb and len(nb) == 2:  # two sensors: the neighbours say which one moved
+                    nmoved = {i: nres[i] - nb[i] for i in ids}
+                    a, b = sorted(ids, key=lambda i: -abs(nmoved[i]))
+                    if abs(nmoved[a]) > p.max_change and abs(nmoved[b]) < 0.5 * p.max_change:
+                        who = a[0]
                 sig = Signal(detector_id=self.id, emergency="sensor_fault", module_id=mid, severity="warning",
                              subject=who, value=moved[worst],
                              detail=f"{who}: {self.metric} no longer agrees with its redundant sensor "

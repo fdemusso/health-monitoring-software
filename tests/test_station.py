@@ -352,6 +352,32 @@ def test_a_real_fire_is_still_a_fire():
     assert "fire" in kinds and "toxic" not in kinds  # smoke is seen first: CO is still a fraction of a ppm
 
 
+@pytest.mark.parametrize("sensor", ["usl_P_a", "usl_P_b"])
+def test_a_pressure_bias_on_one_of_two_sensors_is_attributed_to_it_by_the_neighbours(sensor):
+    """Two redundant sensors only know that they disagree; modules joined by open hatches are at the same pressure, so the others say
+    which one moved: the substitution is proposed for THAT sensor, never for its healthy partner."""
+    eng = Engine(load_scenario(STATION / "events" / "F-FIS-PERDITA-RAPIDA.yaml"))
+    for _ in range(3600):
+        eng.step()
+    eng.inject(FaultSpec(id="bias", type="bias", targets=[sensor], start_s=0, params={"offset": -0.3}))
+    proposed = []
+    for _ in range(2400):
+        proposed += [e.message for e in eng.step().tick.monitor_events if e.kind == "action_proposed" and "substitute" in e.message]
+    assert proposed and proposed[0].startswith(f"proposed: sensor {sensor} -> substitute")
+
+
+def test_a_drift_on_one_of_two_sensors_without_a_reference_is_announced_not_blocked():
+    eng = Engine(load_scenario(STATION / "events" / "F-FIS-PERDITA-RAPIDA.yaml"))
+    for _ in range(3600):
+        eng.step()
+    eng.inject(FaultSpec(id="drift", type="drift", targets=["usl_ppCO2_a"], start_s=0, params={"rate_per_s": -3.47e-05}))
+    events = []
+    for _ in range(4000):
+        events += eng.step().tick.monitor_events
+    assert any(e.kind == "action_executed" and "sensor_mismatch" in e.message for e in events)
+    assert not any(e.kind == "action_blocked" for e in events)
+
+
 # ---- the workbook's own balances (sheet 11_BILANCI) --------------------------------------------------------------------------
 def test_time_constants_and_heating_rate_of_the_workbook(iss):
     mods = {m.id: m for m in iss.layout.modules}

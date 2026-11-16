@@ -121,6 +121,13 @@ class Responder:
         if spec.do == "hatch" and not target.startswith((ISOLATE, SEARCH)) and len(set(target.split(":"))) == 1:
             return None  # "hab:hab": the playbook step is about the hatch between this module and another: none here
         value_id = spec.value_id
+        if spec.do == "sensor" and spec.command == "substitute" and "~" in target:
+            # two redundant sensors disagree and nothing says which one is wrong: nothing to substitute, the crew is told to check them
+            self._n += 1
+            action = Action(id=f"a{self._n}", emergency_id=em.id, kind="announce", target="crew", command="sensor_mismatch",
+                            reason=f"{target.replace('~', ' and ')} disagree and neither is known to be wrong: check them against a portable instrument")
+            self._execute(t, action, run, events)
+            return action.id
         self._n += 1
         if spec.do == "sensor" and spec.command == "substitute" and value_id in (None, "auto"):
             value_id = next((c for c in self.substitutes.get(target, ()) if c != target), None)
