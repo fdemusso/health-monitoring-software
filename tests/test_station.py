@@ -393,6 +393,19 @@ def test_waking_the_standby_scrubber_is_not_diagnosed_as_a_fault_of_it():
     assert seen == {("equipment", "USL", "arresto_cdra")}  # the real fault, and nothing about CDRA-B in NOD3
 
 
+def test_a_pressure_sensor_flatlining_in_a_depressurized_module_is_not_a_sensor_fault():
+    eng = Engine(load_scenario(STATION / "events" / "F-FIS-PERDITA-RAPIDA.yaml"))
+    for _ in range(3600):
+        eng.step()
+    eng.inject(FaultSpec(id="hole", type="leak", targets=["PRK"], start_s=0, params={"kpa_min": 40.0}, duration_s=3600))
+    kinds = set()
+    for _ in range(1200):
+        tick = eng.step().tick
+        kinds |= {e.kind for e in tick.emergencies}
+    assert tick.modules["PRK"].pressure_kpa < 1.0  # the module is at vacuum: its probe reads a flat line
+    assert "depressurization" in kinds and "sensor_fault" not in kinds
+
+
 # ---- the workbook's own balances (sheet 11_BILANCI) --------------------------------------------------------------------------
 def test_time_constants_and_heating_rate_of_the_workbook(iss):
     mods = {m.id: m for m in iss.layout.modules}

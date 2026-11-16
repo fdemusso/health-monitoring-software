@@ -197,6 +197,9 @@ class Monitor:
 
         if self.config.classifier.group_by == "connected":
             signals = self._merge_leaks(ctx, signals)
+        # a module that is being depressurized has sensors that flatline at vacuum: the leak explains it, it is not a sensor fault
+        signals = [s for s in signals if not (s.emergency == "sensor_fault" and any(
+            tr.kind == "depressurization" and tr.module_id == s.module_id and tr.severity == "critical" for tr in self._tracks.values()))]
         events: list[MonitorEvent] = self._declared
         self._declared = []
         seen: set[tuple[str, str, str]] = set()
