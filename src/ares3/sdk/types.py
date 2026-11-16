@@ -189,6 +189,7 @@ class MonitorEvent(_Frozen):
         "action_expired_executed", "action_expired_discarded", "action_blocked",
         "crew_alerted", "crew_gathered", "crew_evacuating", "crew_assisting", "crew_command_passed",
         "crew_stood_down", "crew_repairing", "crew_repaired", "crew_sealed",
+        "leak_search_started", "leak_cut", "leak_located",
         "mode_changed", "procedure_started", "step_done", "step_failed", "procedure_done", "procedure_escalated",
     ]
     message: str

@@ -20,6 +20,7 @@ from ares3.sdk.types import Action, Emergency, MonitorEvent, PendingAction
 
 Guard = Callable[..., str | None]  # (action, also_closed=...) -> the reason to block an action, or None
 ISOLATE = "isolate:"  # hatch target "isolate:USL": close every closable hatch of that module
+SEARCH = "search:"  # hatch target "search:USL": find the leaking module by bisection (core/leaksearch.py), seeded with USL
 
 
 class Responder:
@@ -117,7 +118,7 @@ class Responder:
         if (spec.in_modules is not None and em.module_id not in spec.in_modules) or em.module_id in spec.except_modules:
             return None
         target = spec.target.replace(MODULE_TEMPLATE, em.module_id).replace(SUBJECT_TEMPLATE, em.subject or "")
-        if spec.do == "hatch" and not target.startswith(ISOLATE) and len(set(target.split(":"))) == 1:
+        if spec.do == "hatch" and not target.startswith((ISOLATE, SEARCH)) and len(set(target.split(":"))) == 1:
             return None  # "hab:hab": the playbook step is about the hatch between this module and another: none here
         value_id = spec.value_id
         self._n += 1
@@ -157,8 +158,9 @@ class Responder:
                 return f"no sensor {a.target}" if a.target else "no sensor named by the emergency"
             if a.command == "substitute" and (a.value_id is None or a.value_id not in self.sensors):
                 return f"no redundant sensor for {a.target}"
-        if a.kind == "hatch" and a.target.startswith(ISOLATE):
-            return None if a.target[len(ISOLATE):] in self.modules else f"no module {a.target[len(ISOLATE):]}"
+        if a.kind == "hatch" and a.target.startswith((ISOLATE, SEARCH)):
+            module = a.target.split(":", 1)[1]
+            return None if module in self.modules else f"no module {module}"
         if a.kind == "hatch":
             ends = a.target.split(":")
             if len(ends) != 2 or frozenset(ends) not in self.hatches:
@@ -187,6 +189,12 @@ class Responder:
     def _execute(self, t: float, a: Action, run: list[Action], events: list[MonitorEvent]) -> None:
         if a.kind == "hatch" and a.target.startswith(ISOLATE):
             return self._isolate(t, a, run, events)
+        if a.kind == "hatch" and a.target.startswith(SEARCH):  # the engine hands it to the leak search, which has its own guard
+            self._outcome[a.id] = "executed"
+            run.append(a)
+            events.append(MonitorEvent(t_s=t, kind="action_executed", emergency_id=a.emergency_id, action_id=a.id,
+                                       message=f"hatch {a.target} (find the leak by closing hatches one at a time)"))
+            return
         reason = self.guard(a)
         if reason:
             self._outcome[a.id] = "blocked"

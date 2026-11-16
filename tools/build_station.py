@@ -485,6 +485,9 @@ def build_monitor(subs: dict[str, list[str]]) -> str:
     pressure_targets = ["NOD1", "USL", "NOD2", "NOD3", "COL", "JPM", "CUP", "AL", "SM", "PRK", "lifeboat"]
     swaps = [
         ("targets: [hab, lab, greenhouse, airlock, lifeboat]", f"targets: [{', '.join(pressure_targets)}]"),
+        # rapid leak: through open hatches the modules fall alike, so the module is FOUND by bisection (core/leaksearch.py), then sealed
+        ('target: "hab:{module}", command: close, level: confirm, confirm_timeout_s: 20, on_timeout: execute,\n         reversible: false, reason: isolate the leaking module}',
+         'target: "search:{module}", command: close, level: auto,\n         reversible: false, reason: find the leaking module by closing hatches one at a time and seal it}'),
         ('target: "hab:{module}", command: close', 'target: "isolate:{module}", command: close'),
         ('target: "press_{module}"', 'target: PCA'),
         ('target: "o2gen_{module}"', 'target: OGA'),

@@ -76,12 +76,13 @@ const EVENT_LABEL: Record<MonitorEvent['kind'], string> = {
   crew_alerted: 'Crew alerted', crew_gathered: 'Crew gathered', crew_evacuating: 'Evacuation',
   crew_assisting: 'Assisting', crew_command_passed: 'Command handed over', crew_stood_down: 'Stand down',
   crew_repairing: 'Repairing', crew_repaired: 'Repaired', crew_sealed: 'Lifeboat sealed',
+  leak_search_started: 'Leak search', leak_cut: 'Leak search: hatch cut', leak_located: 'Leak located',
   mode_changed: 'Alert level changed', procedure_started: 'Procedure started', step_done: 'Step done',
   step_failed: 'Step failed', procedure_done: 'Procedure done', procedure_escalated: 'Procedure escalated',
 }
 export const eventLabel = (k: string) => EVENT_LABEL[k as MonitorEvent['kind']] ?? k
 export const eventFamily = (k: string): 'emergency' | 'action' | 'crew' =>
-  k.startsWith('emergency') ? 'emergency' : k.startsWith('action') ? 'action' : 'crew'
+  k.startsWith('emergency') ? 'emergency' : k.startsWith('action') || k.startsWith('leak') ? 'action' : 'crew'
 
 const ACTIVITY: Record<string, string> = {
   sleep: 'Night sleep', nominal: 'Normal activity', work: 'Working', rest: 'Resting', meal: 'Meal',

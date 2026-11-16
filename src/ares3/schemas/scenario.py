@@ -189,8 +189,8 @@ def _validate_monitor(sc: Scenario, modules: set[str], actuators: set[str]) -> N
                 raise ValueError(f"playbook {pb.emergency}: unknown module {a.target}")
             if a.do == "actuator" and a.target not in actuators:
                 raise ValueError(f"playbook {pb.emergency}: unknown actuator {a.target}")
-            if a.do == "hatch" and a.target.startswith("isolate:"):
-                if a.target[len("isolate:"):] not in modules:
+            if a.do == "hatch" and a.target.startswith(("isolate:", "search:")):
+                if a.target.split(":", 1)[1] not in modules:
                     raise ValueError(f"playbook {pb.emergency}: unknown module in {a.target!r}")
             elif a.do == "hatch":
                 ends = a.target.split(":")

@@ -288,25 +288,29 @@ def test_isolating_a_leaking_module_closes_its_hatches_but_not_the_lifeboat():
     assert all(eng.world.hatch_by_id[f"V-NOD2-CQ{i}"].open for i in range(1, 5))
 
 
-def test_isolated_leak_does_not_spread_to_the_neighbours_nor_send_the_crew_away():
-    """USL leaks at 4 kPa/min. Isolated at once, the rest of the station only shared the first minutes' dip: no emergency of its
-    own there, and the crew stays at its haven even when the sealed module's reserve time runs below 10 minutes."""
+@pytest.mark.parametrize("module", ["USL", "NOD1", "COL"])
+def test_the_leak_is_found_by_bisection_and_only_its_module_is_sealed(module):
+    """A 4 kPa/min hole. Through open hatches every module falls alike, so the monitor cannot name the leaking one from the rates:
+    the search cuts the station in two, watches which side keeps falling, and ends with only that module sealed (the hatches it
+    closed on the way are open again), nobody evacuated, and the rest of the station at its pressure."""
     sc = load_scenario(STATION / "events" / "F-FIS-PERDITA-RAPIDA.yaml")
     eng = Engine(sc)
-    for _ in range(300):  # a calm start: the detectors' windows are full when the hole opens
+    for _ in range(3600):  # a calm hour: the pressure windows hold a normal station
         eng.step()
-    eng.inject(FaultSpec(id="hole", type="leak", targets=["USL"], start_s=0, params={"kpa_min": 4.0}, duration_s=1800))
-    events, opened, p_usl = [], set(), 101.0
-    for _ in range(600):
+    eng.inject(FaultSpec(id="hole", type="leak", targets=[module], start_s=0, params={"kpa_min": 4.0}, duration_s=1800))
+    events = []
+    for _ in range(700):
         tick = eng.step().tick
         events += tick.monitor_events
-        opened |= {e.module_id for e in tick.emergencies if e.kind == "depressurization"}
-        p_usl = tick.modules["USL"].pressure_kpa
-    assert p_usl < 90.0  # the hole is still open: USL keeps falling, sealed off
-    assert opened == {"USL"}
-    assert not eng.world.hatch_by_id["H-USL-NOD2"].open
+    located = [e for e in events if e.kind == "leak_located"]
+    assert len(located) == 1 and f"located in {module}" in located[0].message
+    assert sum(e.kind == "leak_cut" and "closed to tell" in e.message for e in events) <= 5
     assert "crew_evacuating" not in {e.kind for e in events}
-    assert all(n.module_id != "lifeboat" for n in tick.npcs.values())
+    closed = {frozenset((h.a, h.b)) for h in eng.world.hatches if not h.open and h.closable and "lifeboat" not in (h.a, h.b)}
+    around = {frozenset((h.a, h.b)) for h in eng.world.hatches if module in (h.a, h.b) and h.closable}
+    assert closed == around  # the module is sealed; the cuts made elsewhere were undone
+    assert all(m.pressure_kpa > 95.0 for k, m in tick.modules.items() if k not in (module, "eva", "lifeboat"))
+    assert tick.modules[module].pressure_kpa < 85.0  # the hole is still open, sealed off
 
 
 # ---- the workbook's own balances (sheet 11_BILANCI) --------------------------------------------------------------------------

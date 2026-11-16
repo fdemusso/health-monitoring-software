@@ -29,6 +29,7 @@ from .alarms import AlarmMonitor
 from .clock import SimClock
 from .constants import SPECIES
 from .faults import FaultInjector, label_row
+from .leaksearch import SEARCH, SEARCH_REASON, LeakSearch
 from .metabolism import build_catalog
 from .monitor import Monitor
 from .npc import NPC
@@ -73,6 +74,8 @@ class Engine:
             {m.id for m in scenario.layout.modules},
             frozenset(frozenset((h.a, h.b)) for h in scenario.layout.hatches if h.closable),
             {s.id for s in scenario.layout.sensors}, scenario.monitor.substitutes)
+        self.leak_search = LeakSearch([m.id for m in scenario.layout.modules], [(h.a, h.b, h.closable) for h in scenario.layout.hatches],
+                                      {m.id for m in scenario.layout.modules if m.return_vehicle}, self._guard)
         cr0 = scenario.monitor.crew_response
         self.procedures = ProcedureRunner(scenario.monitor.procedures, self.responder,
                                           follow=cr0 is not None and cr0.npc_follows_procedures,
@@ -338,6 +341,14 @@ class Engine:
 
         emergencies, monitor_events = self.monitor.step(self._ctx(tick, by_target), observations)  # 9
         actions, response_events = self.responder.step(t, emergencies)
+        for a in [a for a in actions if a.kind == "hatch" and a.target.startswith(SEARCH)]:  # a leak search starts: it runs from here on
+            actions.remove(a)
+            response_events += self.leak_search.start(t, a.emergency_id, a.target[len(SEARCH):], tick)
+        hunt_actions, hunt_events, healthy = self.leak_search.step(t, tick, observations)
+        actions += hunt_actions
+        response_events += hunt_events
+        for mid in healthy:  # the modules the search cleared only shared the dip of the leak: their pressure windows must not read it as one
+            self.monitor.forget(mid, "depressurization")
         procs, proc_events, proc_actions = self.procedures.step(t, emergencies, observations, tick.npcs, self._crew_roles)
         actions += proc_actions
         tick = self._snapshot(tuple(f.id for f in active), self.alarms.evaluate(t, tick.modules), emergencies,
@@ -378,8 +389,8 @@ class Engine:
             elif a.kind == "hatch":
                 x, y = a.target.split(":")
                 self._queued_hatches.append((x, y, a.command == "open"))
-                if a.command == "close" and any(e.id == a.emergency_id and e.severity == "critical" and e.kind == "depressurization"
-                                                for e in emergencies):
+                if a.command == "close" and not a.reason.startswith(SEARCH_REASON) and any(
+                        e.id == a.emergency_id and e.severity == "critical" and e.kind == "depressurization" for e in emergencies):
                     # the modules joined to the leak by open hatches only shared its dip: their pressure windows must not read it as a leak of their own
                     for mid in self._open_group(x) - {x}:
                         self.monitor.forget(mid, "depressurization")
