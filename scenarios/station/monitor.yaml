@@ -159,9 +159,12 @@ detectors:
     emergency: fire
     metric: smoke
     params: {max: 0.5, window_s: 0}   # mg/m3 of particulates
+  # CO with no smoke is a release of something that is not clean, not a flame: a TOXIC atmosphere (ISS: "a spill or release of a
+  # hazardous material in the cabin air" [SpaceOps 2023, 3.3]). A real fire shows its smoke first (18 s, CO is still 0.3 ppm), and
+  # then the fire playbook runs by itself. Cutting the power of seven modules and discharging extinguishers for a gas leak did not help.
   - id: combustion_co
     kind: "ares3.plugins.monitor.detectors:Threshold"
-    emergency: fire
+    emergency: toxic
     metric: CO
     params: {max: 25.0, window_s: 0}   # ppm
 
@@ -302,6 +305,16 @@ playbooks:
     actions:
       - {do: announce, target: crew, command: equipment_alert, level: auto}
       - {do: actuator, target: CDRA-B, command: "on", level: auto, reason: wake the standby scrubber}
+  # Toxic atmosphere (critical). ISS vehicle response [SpaceOps 2023, 3.3.2]: the intermodular fans are stopped so that the
+  # contaminant does not spread to the other modules; the crew keeps away and, if the release cannot be contained, the module that
+  # holds it is isolated until a plan is made with the ground (3.3.3). The module is found by the CO that keeps rising on one side.
+  - emergency: toxic
+    severity: critical
+    actions:
+      - {do: announce, target: crew, command: toxic_atmosphere, level: auto}
+      - {do: ventilation, target: "{module}", command: "off", level: auto, reason: fans off so that the contaminant does not spread}
+      - {do: hatch, target: "search:{module}", command: close, level: auto,
+         reversible: false, reason: find the module that holds the release by closing hatches one at a time and seal it}
   # ISS fire response: attack oxygen (no airflow, no gas introduction) and heat; the crew then discharges the extinguisher.
   - emergency: fire
     actions:

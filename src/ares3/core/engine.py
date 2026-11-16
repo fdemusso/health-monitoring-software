@@ -343,7 +343,8 @@ class Engine:
         actions, response_events = self.responder.step(t, emergencies)
         for a in [a for a in actions if a.kind == "hatch" and a.target.startswith(SEARCH)]:  # a leak search starts: it runs from here on
             actions.remove(a)
-            response_events += self.leak_search.start(t, a.emergency_id, a.target[len(SEARCH):], tick)
+            toxic = any(e.id == a.emergency_id and e.kind == "toxic" for e in emergencies)  # a release is traced by its CO, a leak by its pressure
+            response_events += self.leak_search.start(t, a.emergency_id, a.target[len(SEARCH):], tick, "CO" if toxic else "P")
         hunt_actions, hunt_events, healthy = self.leak_search.step(t, tick, observations)
         actions += hunt_actions
         response_events += hunt_events
@@ -370,6 +371,10 @@ class Engine:
                 if sealed:
                     events.append(MonitorEvent(t_s=t, kind="crew_repaired", message=f"leak patched in {mid}: {', '.join(sealed)}"))
                     self.monitor.forget(mid)
+            for mid in crew.source_repairs:  # the engineer secures the source of a release: it stops
+                for fid in [f.id for f in self.injector.active(t) if f.type == "co_source" and mid in f.targets and f.params.get("repairable", True)]:
+                    self.injector.stop(fid, t)
+                self.monitor.forget(mid)
             for mid in crew.repairs:  # the engineer brings the offline actuators of the module back
                 acts = {a.id for a in self.scenario.layout.actuators if a.module == mid}
                 fixed = [f.id for f in self.injector.active(t) if f.type == "actuator_offline" and acts & set(f.targets)]

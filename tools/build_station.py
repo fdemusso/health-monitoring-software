@@ -488,6 +488,9 @@ def build_monitor(subs: dict[str, list[str]]) -> str:
         # rapid leak: through open hatches the modules fall alike, so the module is FOUND by bisection (core/leaksearch.py), then sealed
         ('target: "hab:{module}", command: close, level: confirm, confirm_timeout_s: 20, on_timeout: execute,\n         reversible: false, reason: isolate the leaking module}',
          'target: "search:{module}", command: close, level: auto,\n         reversible: false, reason: find the leaking module by closing hatches one at a time and seal it}'),
+        # toxic release: the module is found by the CO that keeps rising on one side of a cut
+        ('target: "hab:{module}", command: close, level: auto,\n         reversible: false, reason: isolate the module that holds the release}',
+         'target: "search:{module}", command: close, level: auto,\n         reversible: false, reason: find the module that holds the release by closing hatches one at a time and seal it}'),
         ('target: "hab:{module}", command: close', 'target: "isolate:{module}", command: close'),
         ('target: "press_{module}"', 'target: PCA'),
         ('target: "o2gen_{module}"', 'target: OGA'),

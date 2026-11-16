@@ -1,4 +1,4 @@
-"""Leak search by bisection: finds the module that leaks by cutting the station in two, one hatch at a time.
+"""Leak search by bisection: finds the module that leaks (or that holds a release) by cutting the station in two, one hatch at a time.
 
 Through open hatches every module falls at almost the same rate, so no reading says which one has the hole. What does say is a
 cut: close a hatch and the side that keeps falling is the one that leaks. The station's hatches form a tree (a closed hatch splits
@@ -11,6 +11,9 @@ the air in two), so each cut halves the candidates and a search takes about log2
 2. watch the SENSED pressure of both sides until their slopes differ clearly (or ``MAX_OBSERVE_S``): the side that falls more keeps
    the leak, the other one is healthy (the monitor forgets its pressure history, it only shared the dip);
 3. when one unit is left, seal it (every closable hatch around it) and reopen the hatches the search had closed elsewhere.
+
+The same search finds the source of a toxic release (``toxic`` emergency): there the SENSED CO of the two sides is watched and the side
+where it keeps rising holds the source. ISS: the module that contains the spill is isolated [SpaceOps 2023, 3.3.3].
 
 Modules joined by a hatch that cannot be closed (the cabins on NOD2) are one unit: nothing can tell them apart.
 The class only decides; the engine applies the returned actions on the next tick, like every command.
@@ -85,6 +88,7 @@ class LeakSearch:
         self._prior = ""
         self._cands: set[str] = set()  # units where the leak may be
         self._closed: list[frozenset[str]] = []  # hatches the search closed
+        self._metric = "P"
         self._cut: tuple[str, str] | None = None
         self._sides: tuple[set[str], set[str]] = (set(), set())
         self._t_start = self._t_obs = 0.0
@@ -94,10 +98,12 @@ class LeakSearch:
         self._settle_until, self._settling = t + SETTLE_S, healthy
 
     # ---- entry ------------------------------------------------------------------------------------
-    def start(self, t: float, emergency_id: str, module: str, tick: SimulationTick) -> list[MonitorEvent]:
+    def start(self, t: float, emergency_id: str, module: str, tick: SimulationTick, metric: str = "P") -> list[MonitorEvent]:
+        """``metric``: ``P`` (the side that keeps falling leaks) or ``CO`` (the side where it keeps rising holds the source)."""
         if self.active or module not in self._unit or t < self._settle_until:
             return []
         self.reset()
+        self._metric = metric
         self.active, self._emergency, self._prior, self._t_start = True, emergency_id, self._find(module), t
         self._cands = self._group(self._prior, tick)
         return [MonitorEvent(t_s=t, kind="leak_search_started", emergency_id=emergency_id,
@@ -123,7 +129,7 @@ class LeakSearch:
             self._series.clear()
             return acts, events, healthy
         for o in observations:
-            if o.metric == "P":
+            if o.metric == self._metric:
                 u = self._find(o.entity_id) if o.entity_id in self._unit else None
                 if u in self._cands:
                     self._series.setdefault(o.entity_id, []).append((o.t_s, o.value))
@@ -139,10 +145,13 @@ class LeakSearch:
                 self._decide(t, keep, healthy, "no reading", acts, events)
             return acts, events, healthy
         gap = (sa[0] - sb[0]) / math.hypot(sa[1], sb[1]) if math.hypot(sa[1], sb[1]) > 0 else 0.0
+        if self._metric != "P":
+            gap = -gap  # a rising quantity: the side that rises more is the one that holds the source
         if abs(gap) >= Z or waited >= MAX_OBSERVE_S:
-            keep = a_side if gap < 0 else b_side  # the side that falls more
+            keep = a_side if gap < 0 else b_side  # the side that falls more (rises more, for a release)
             healthy = self._modules(b_side if gap < 0 else a_side)
-            self._decide(t, keep, healthy, f"slopes {sa[0] * 60:+.3f} / {sb[0] * 60:+.3f} kPa/min", acts, events)
+            unit = "kPa/min" if self._metric == "P" else "ppm/min"
+            self._decide(t, keep, healthy, f"{self._metric} slopes {sa[0] * 60:+.3f} / {sb[0] * 60:+.3f} {unit}", acts, events)
         return acts, events, healthy
 
     # ---- internals ----------------------------------------------------------------------------------
@@ -256,6 +265,6 @@ class LeakSearch:
                 acts.append(self._action(self._emergency, h.a, h.b, "open", "the leak is sealed off: join the healthy modules again"))
         self._settle(t, {m for u in self._group_after(inside, tick) for m in self._members[u]} - inside)
         events.append(MonitorEvent(t_s=t, kind="leak_located", emergency_id=self._emergency,
-                                   message=f"leak located in {', '.join(sorted(inside))} after {len(self._closed)} cut(s) "
+                                   message=f"{'leak' if self._metric == 'P' else 'source'} located in {', '.join(sorted(inside))} after {len(self._closed)} cut(s) "
                                            f"and {t - self._t_start:.0f} s: sealed"))
         self.reset()

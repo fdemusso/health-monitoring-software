@@ -51,6 +51,7 @@ class CrewOrders:
     close_hatches: list[tuple[str, str]] = field(default_factory=list)  # ... and closes once everyone is aboard
     repairs: list[str] = field(default_factory=list)  # modules where the engineer has finished the repair
     leak_repairs: list[str] = field(default_factory=list)  # modules where the engineer has patched the leak
+    source_repairs: list[str] = field(default_factory=list)  # sealed modules whose toxic source the engineer has secured
     events: list[MonitorEvent] = field(default_factory=list)
 
 
@@ -77,6 +78,8 @@ class CrewResponse:
         self._assisting: dict[str, str] = {}  # medic id -> casualty id (to log each assignment once)
         self._approved: set[str] = set()
         self._repair_since: dict[str, float] = {}  # equipment emergency id -> when the engineer got there
+        self._sealed_since: dict[str, float] = {}  # module with a toxic release -> since when it is sealed off
+        self._secured: set[str] = set()
         self._repaired: set[str] = set()
 
     # ---- helpers ---------------------------------------------------------------------------------
@@ -91,9 +94,19 @@ class CrewResponse:
 
     @staticmethod
     def _sealed_off(tick: SimulationTick, module: str) -> bool:
-        """Every hatch of ``module`` is closed and nobody is inside."""
-        edges = [h for h in tick.hatches if module in (h.a, h.b)]
-        return bool(edges) and not any(h.open for h in edges) and not any(n.module_id == module for n in tick.npcs.values())
+        """Every hatch that can be closed around ``module`` is closed and nobody is inside. Volumes joined to it by a hatch that cannot
+        be closed (the cabins on NOD2) are part of it."""
+        unit, todo = {module}, [module]
+        while todo:
+            m = todo.pop()
+            for h in tick.hatches:
+                if not h.closable and m in (h.a, h.b):
+                    other = h.b if m == h.a else h.a
+                    if other not in unit:
+                        unit.add(other)
+                        todo.append(other)
+        border = [h for h in tick.hatches if h.closable and (h.a in unit) != (h.b in unit)]
+        return bool(border) and not any(h.open for h in border) and not any(n.module_id in unit for n in tick.npcs.values())
 
     def _find_haven(self, tick: SimulationTick, hazards: set[str]) -> str:
         if not self.vehicles:
@@ -141,6 +154,8 @@ class CrewResponse:
     def _reset(self) -> None:
         self._alarm_t = self._clear_t = self._haven = self._gathered_at = self._acting = None
         self._evacuating = self._sealed = False
+        self._sealed_since.clear()
+        self._secured.clear()
         self._react_at.clear()
         self._assisting.clear()
         self._approved.clear()
@@ -231,6 +246,16 @@ class CrewResponse:
                 self._evacuating = True
                 out.events.append(MonitorEvent(t_s=t, kind="crew_evacuating", emergency_id=active[0].id,
                                                message="time to minimum pressure is running out: everyone to the return vehicle"))
+            for e in active:  # a release sealed into its module: the engineer secures the source after a while
+                if e.kind == "toxic" and self._sealed_off(tick, e.module_id):
+                    since = self._sealed_since.setdefault(e.module_id, t)
+                    if t - since >= self.cfg.secure_source_s and e.module_id not in self._secured:
+                        self._secured.add(e.module_id)
+                        out.source_repairs.append(e.module_id)
+                        out.events.append(MonitorEvent(t_s=t, kind="crew_repaired", emergency_id=e.id,
+                                                       message=f"the engineer, in protective equipment, secures the source in {e.module_id}"))
+                else:
+                    self._sealed_since.pop(e.module_id, None)
             failed = next((m for m in sorted(hazards) if fires.get(m) is not None and t - fires[m] >= self.cfg.fire_evacuate_s), None)
             if not self._evacuating and failed is not None:
                 self._evacuating = True

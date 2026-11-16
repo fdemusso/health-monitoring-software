@@ -313,6 +313,45 @@ def test_the_leak_is_found_by_bisection_and_only_its_module_is_sealed(module):
     assert tick.modules[module].pressure_kpa < 85.0  # the hole is still open, sealed off
 
 
+@pytest.mark.parametrize("module", ["USL", "NOD1", "COL"])
+def test_a_co_release_is_a_toxic_atmosphere_found_isolated_and_secured_not_a_fire(module):
+    """CO with no smoke is not a flame: no fire playbook (no power cut, no extinguisher), ONE toxic emergency in the module with the
+    most CO, found by the CO that keeps rising on one side of a cut, sealed in, and the source secured by the engineer."""
+    sc = load_scenario(STATION / "events" / "F-FIS-PERDITA-RAPIDA.yaml")
+    eng = Engine(sc)
+    for _ in range(3600):
+        eng.step()
+    eng.inject(FaultSpec(id="co", type="co_source", targets=[module], start_s=0, params={"mol_s": 3.0e-3}))
+    events, kinds, cohb, off = [], set(), 0.0, set()
+    for _ in range(1500):
+        tick = eng.step().tick
+        events += tick.monitor_events
+        kinds |= {(e.kind, e.module_id) for e in tick.emergencies}
+        off |= set(tick.powered_off)
+        cohb = max(cohb, max(n.vitals["cohb_pct"] for n in tick.npcs.values()))
+    assert kinds == {("toxic", module)}  # no fire, and no toxic emergency in the modules the CO only reached
+    assert not off and not any(e.kind == "action_executed" and "extinguish" in e.message for e in events)
+    located = [e for e in events if e.kind == "leak_located"]
+    assert len(located) == 1 and f"source located in {module}" in located[0].message
+    assert any(e.kind == "crew_repaired" and "secures the source" in e.message for e in events)
+    assert "co" not in {f for f in tick.active_faults}  # the source is stopped
+    assert cohb < 1.0  # nobody breathed it: the crew stayed clear
+    closed = {frozenset((h.a, h.b)) for h in eng.world.hatches if not h.open and h.closable and "lifeboat" not in (h.a, h.b)}
+    assert closed == {frozenset((h.a, h.b)) for h in eng.world.hatches if module in (h.a, h.b) and h.closable}
+
+
+def test_a_real_fire_is_still_a_fire():
+    sc = load_scenario(STATION / "events" / "F-FIS-PERDITA-RAPIDA.yaml")
+    eng = Engine(sc)
+    for _ in range(3600):
+        eng.step()
+    eng.inject(FaultSpec(id="f", type="fire", targets=["COL"], start_s=0, params={"heat_w": 300.0}))
+    kinds = set()
+    for _ in range(120):
+        kinds |= {e.kind for e in eng.step().tick.emergencies}
+    assert "fire" in kinds and "toxic" not in kinds  # smoke is seen first: CO is still a fraction of a ppm
+
+
 # ---- the workbook's own balances (sheet 11_BILANCI) --------------------------------------------------------------------------
 def test_time_constants_and_heating_rate_of_the_workbook(iss):
     mods = {m.id: m for m in iss.layout.modules}

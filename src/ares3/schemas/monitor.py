@@ -210,6 +210,9 @@ class CrewResponseConfig(BaseModel):
     # same for a leak that is not an emergency yet (warning severity: fast/slow leak): they find it and patch it. ESTIMATE:
     # the ISS Zvezda leaks took days of checks and repeated sealing, and not all repairs held
     repair_leak_s: float = Field(default=1800.0, gt=0)
+    # a toxic release whose module is sealed off: after this long the engineer, in protective equipment, secures the source (ISS: the
+    # module is isolated "until another plan can be developed in conjunction with the crew and MCC" [SpaceOps 2023, 3.3.3]). ESTIMATE
+    secure_source_s: float = Field(default=900.0, gt=0)
     gather_met: float = Field(default=2.0, gt=0)  # effort while moving to the safe haven
     # when true an NPC (the acting commander, once at the safe haven) approves pending actions after
     # ``approve_delay_s``; when false only the UI does, and life-saving steps run on their timeout

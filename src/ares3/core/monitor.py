@@ -119,7 +119,8 @@ class Monitor:
         noise decides, but the leaking module accumulates a deficit the others do not); the others are the same leak seen through the
         hatches. A module that already has an open emergency of the group keeps it: through open hatches the pressures fall almost
         alike, so the "fastest" one would otherwise change from tick to tick and every change restarts the confirmation. Only the
-        rate detectors (they carry a TRes) are fused: the pressure floor of a module stays about that module."""
+        rate detectors (they carry a TRes) are fused, and a toxic release (the module with the highest concentration keeps it):
+        the pressure floor of a module stays about that module."""
         parent: dict[str, str] = {}
 
         def find(x: str) -> str:
@@ -131,19 +132,25 @@ class Monitor:
         for h in ctx.tick.hatches:
             if h.open:
                 parent[find(h.a)] = find(h.b)
-        leaks = [s for s in signals if s.emergency == "depressurization" and s.tres_s is not None and s.value is not None]
+        leaks = [s for s in signals if self._fusible(s)]
         tracked = [s for s in leaks if (s.emergency, s.module_id, s.subject or "") in self._tracks]
         best: dict[tuple[str, str], Signal] = {}
         for s in (*tracked, *leaks):  # the modules already tracked decide first; a group without one takes the fastest
             key = (s.detector_id, find(s.module_id))
             if key not in best or (self._depth(s) < self._depth(best[key]) and (s in tracked) == (best[key] in tracked)):
                 best[key] = s
-        return [s for s in signals if not (s.emergency == "depressurization" and s.tres_s is not None and s.value is not None)
-                or best[(s.detector_id, find(s.module_id))] is s]
+        return [s for s in signals if not self._fusible(s) or best[(s.detector_id, find(s.module_id))] is s]
+
+    @staticmethod
+    def _fusible(s: Signal) -> bool:
+        """A rate detector's leak signal, or a toxic release: one event seen through the open hatches by several modules."""
+        return s.value is not None and ((s.emergency == "depressurization" and s.tres_s is not None) or s.emergency == "toxic")
 
     @staticmethod
     def _depth(s: Signal) -> float:
-        """How far the module's pressure fell (more negative = more); the slope when the detector reports no net change."""
+        """Which module of a group holds the event (lower = more): the pressure that fell most; the highest concentration for a release."""
+        if s.emergency == "toxic":
+            return -s.value
         return s.drop_kpa if s.drop_kpa is not None else s.value
 
     def declare(self, kind: str, module_id: str, t: float, by: str | None) -> str:
