@@ -23,6 +23,8 @@ export interface BackendHello {
   dt_s: number;
   paused: boolean;
   speed: number;
+  /** `operator` (connected with the token: may pause and change the speed) or `viewer` (visitor). */
+  role: 'operator' | 'viewer';
   /** `warming`: the server is running the simulation ahead (`--warmup-h`); no ticks and no commands until `ready`. */
   state: 'warming' | 'live';
   /** The crew procedures of the scenario (static). */
@@ -59,6 +61,11 @@ type ServerMessage =
   | { type: 'ready' }
   | ({ type: 'result'; id: number } & CommandResult);
 
+/** How often the watchdog looks, how long a running simulation may stay silent before the socket is declared dead, and the backoff cap. */
+const WATCHDOG_MS = 3000;
+const SILENCE_MS = 8000;
+const MAX_BACKOFF_MS = 10000;
+
 export interface WebSocketBackendOptions {
   /** Default `ws://127.0.0.1:8765`, what `ares3 serve` listens on. */
   url?: string;
@@ -87,6 +94,10 @@ export class WebSocketBackend implements VitalsSource {
   private waiting = new Map<number, (r: CommandResult) => void>();
   private nextId = 1;
   private timer: ReturnType<typeof setTimeout> | null = null;
+  private watchdog: ReturnType<typeof setInterval> | null = null;
+  private lastMessageAt = 0;
+  private attempt = 0;
+  private paused = false;
   private closed = true;
 
   constructor(options: WebSocketBackendOptions = {}) {
@@ -119,31 +130,87 @@ export class WebSocketBackend implements VitalsSource {
 
   private open(): void {
     this.closed = false;
+    this.timer = null;
     const socket = new WebSocket(this.url);
     this.socket = socket;
-    socket.onopen = () => this.options.onConnection?.(true);
-    socket.onmessage = (ev: MessageEvent<string>) => this.onMessage(JSON.parse(ev.data) as ServerMessage);
-    socket.onclose = () => {
-      this.options.onConnection?.(false);
-      for (const resolve of this.waiting.values()) resolve({ ok: false, error: 'connection closed' });
-      this.waiting.clear();
-      this.socket = null;
-      if (!this.closed && this.reconnectMs > 0) this.timer = setTimeout(() => this.open(), this.reconnectMs);
+    this.lastMessageAt = Date.now();
+    socket.onopen = () => {
+      this.lastMessageAt = Date.now();
+      this.options.onConnection?.(true);
     };
+    socket.onmessage = (ev: MessageEvent<string>) => {
+      this.lastMessageAt = Date.now();
+      this.attempt = 0;
+      this.onMessage(JSON.parse(ev.data) as ServerMessage);
+    };
+    socket.onclose = () => this.dropped(socket);
+    if (!this.watchdog) {
+      this.watchdog = setInterval(() => this.checkAlive(), WATCHDOG_MS);
+      window.addEventListener('online', this.wake);
+      document.addEventListener('visibilitychange', this.wake);
+    }
   }
+
+  /** The socket is gone (closed, or declared dead by the watchdog): fail the pending commands and schedule a reconnect with backoff. */
+  private dropped(socket: WebSocket): void {
+    if (this.socket !== socket) return;
+    socket.onopen = socket.onmessage = socket.onclose = null;
+    this.options.onConnection?.(false);
+    for (const resolve of this.waiting.values()) resolve({ ok: false, error: 'connection closed' });
+    this.waiting.clear();
+    this.socket = null;
+    if (this.closed || this.reconnectMs <= 0) return;
+    // exponential backoff with jitter, so a restarted tunnel is not hit by every client at once
+    const delay = Math.min(this.reconnectMs * 2 ** this.attempt++, MAX_BACKOFF_MS) * (0.75 + Math.random() * 0.5);
+    this.timer = setTimeout(() => this.open(), delay);
+  }
+
+  /**
+   * A tunnel that dies silently leaves the browser socket "open" until the server's ping times out (30 s and more). While the
+   * simulation runs it sends a frame several times a second, so a long silence means the connection is dead: drop it and reconnect.
+   * A paused simulation (or an idle one) legitimately sends nothing, so it is not checked.
+   */
+  private checkAlive(): void {
+    const socket = this.socket;
+    if (!socket || socket.readyState !== WebSocket.OPEN || this.paused) return;
+    if (Date.now() - this.lastMessageAt < SILENCE_MS) return;
+    socket.close();
+    this.dropped(socket);
+  }
+
+  /** The tab came back or the network returned: do not wait for the backoff timer, and test a connection that may have died meanwhile. */
+  private readonly wake = (): void => {
+    if (this.closed || document.visibilityState === 'hidden') return;
+    if (this.socket === null) {
+      if (this.timer) clearTimeout(this.timer);
+      this.attempt = 0;
+      this.open();
+    } else if (this.socket.readyState === WebSocket.OPEN && !this.paused) {
+      // a throttled background tab missed its frames: judge it by the silence from now on, not by the time it spent hidden
+      this.lastMessageAt = Date.now();
+    }
+  };
 
   private close(): void {
     this.closed = true;
     if (this.timer) clearTimeout(this.timer);
+    if (this.watchdog) {
+      clearInterval(this.watchdog);
+      this.watchdog = null;
+      window.removeEventListener('online', this.wake);
+      document.removeEventListener('visibilitychange', this.wake);
+    }
     this.socket?.close();
   }
 
   private onMessage(msg: ServerMessage): void {
     if (msg.type === 'tick') {
+      this.paused = msg.paused;
       this.options.onStatus?.({ paused: msg.paused, speed: msg.speed });
       const tick = msg.wearables ? { ...msg.tick, wearables: msg.wearables } : msg.tick;
       for (const listener of this.listeners) listener(tick);
     } else if (msg.type === 'hello') {
+      this.paused = msg.paused;
       this.options.onHello?.(msg);
       if (msg.state === 'live') this.options.onWarming?.(null);
     } else if (msg.type === 'warming') {

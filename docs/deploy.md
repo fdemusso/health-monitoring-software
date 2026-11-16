@@ -73,6 +73,9 @@ Test from another computer (no UI needed):
 uv run python tools/demo_client.py --url wss://ares-api.daado.dev --token <ARES3_TOKEN> --fault none --seconds 5
 ```
 
+`cloudflared` runs with `--protocol http2` (TCP): over QUIC (UDP 7844) the tunnel's connections kept timing out
+(`no recent network activity`) on the home line, cutting the visitors' WebSockets. To go back, drop the flag.
+
 ## 3. Dashboard (Cloudflare Workers)
 
 ```bash
