@@ -13,7 +13,7 @@ services:
       - serve
       - scenarios/station/nominal.yaml
       - --host=0.0.0.0
-      - --speed=10
+      - --speed=5
       - --pause-when-idle            # nobody connected: the simulation stands still (0 % CPU); it resumes with the first visitor
       - --fps=${ARES3_FPS:-5}        # frames per second to each client: ~1 Mbit/s per viewer at 10, about half at 5
       - --warmup-h=4                 # ~1 min at start: the ML is ready and the charts start full

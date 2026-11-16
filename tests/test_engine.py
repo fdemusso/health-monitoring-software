@@ -85,7 +85,7 @@ def test_export_chunks_and_manifest(nominal, tmp_path):
     assert list(df.columns)[:6] == ["tick", "timestamp", "sensor_id", "entity_id", "metric", "value"]
     assert len(df) == 3600 * len(sc.layout.sensors)
     assert (df["anomaly_type"] == "nominal").all()
-    wide = pd.read_parquet(sorted((tmp_path / "wide").glob("part-*.parquet"))[0])
+    wide = pd.read_parquet(min((tmp_path / "wide").glob("part-*.parquet")))
     assert "hab_ppCO2" in wide.columns and len(wide) == 1800
     assert json.loads((tmp_path / "manifest.json").read_text())["long_rows"] == len(df)
 

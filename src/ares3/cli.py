@@ -117,7 +117,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("scenario")
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8765)
-    s.add_argument("--speed", type=float, default=10.0, help="simulated seconds per real second")
+    s.add_argument("--speed", type=float, default=5.0, help="simulated seconds per real second")
     s.add_argument("--fps", type=float, default=10.0, help="maximum frames per second sent to clients")
     s.add_argument("--paused", action="store_true", help="start paused")
     s.add_argument("--token", help="secret that makes a client an operator (?token=...); others only watch. Default: $ARES3_TOKEN, "

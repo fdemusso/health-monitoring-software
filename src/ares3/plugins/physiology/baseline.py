@@ -14,6 +14,7 @@ desaturation, circadian drift of hr.
 from __future__ import annotations
 
 import math
+from itertools import pairwise
 
 from pydantic import BaseModel, ConfigDict
 
@@ -32,7 +33,7 @@ def spo2_from_pio2(pio2_mmhg: float) -> float:
     pts = SPO2_VS_PIO2
     if pio2_mmhg <= pts[0][0]:
         return pts[0][1]
-    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+    for (x0, y0), (x1, y1) in pairwise(pts):
         if pio2_mmhg <= x1:
             return y0 + (y1 - y0) * (pio2_mmhg - x0) / (x1 - x0)
     return pts[-1][1]
