@@ -289,28 +289,83 @@ def test_isolating_a_leaking_module_closes_its_hatches_but_not_the_lifeboat():
 
 
 @pytest.mark.parametrize("module", ["USL", "NOD1", "COL"])
-def test_the_leak_is_found_by_bisection_and_only_its_module_is_sealed(module):
+def test_the_leak_is_found_by_closing_the_hatches_and_only_its_module_is_sealed(module):
     """A 4 kPa/min hole. Through open hatches every module falls alike, so the monitor cannot name the leaking one from the rates:
-    the search cuts the station in two, watches which side keeps falling, and ends with only that module sealed (the hatches it
-    closed on the way are open again), nobody evacuated, and the rest of the station at its pressure."""
+    the search closes the hatches between the modules, watches which one keeps falling, and ends with only that module sealed (the
+    hatches it closed to look are open again), nobody evacuated, and the rest of the station at its pressure. All along it is ONE
+    emergency: the modules that only shared the fall open none of their own."""
     sc = load_scenario(STATION / "events" / "F-FIS-PERDITA-RAPIDA.yaml")
     eng = Engine(sc)
     for _ in range(3600):  # a calm hour: the pressure windows hold a normal station
         eng.step()
     eng.inject(FaultSpec(id="hole", type="leak", targets=[module], start_s=0, params={"kpa_min": 4.0}, duration_s=1800))
-    events = []
+    events, leaks = [], {}
     for _ in range(700):
         tick = eng.step().tick
         events += tick.monitor_events
+        leaks.update({e.id: e.module_id for e in tick.emergencies if e.kind == "depressurization"})
     located = [e for e in events if e.kind == "leak_located"]
     assert len(located) == 1 and f"located in {module}" in located[0].message
-    assert sum(e.kind == "leak_cut" and "closed to tell" in e.message for e in events) <= 5
+    assert sum(e.kind == "leak_cut" and "closed to tell" in e.message for e in events) <= 2  # a second round only for the hatches the crew was behind
+    assert list(leaks.values()) == [module]  # one emergency, and it ends in the module that leaks
+    assert sum("announce crew -> depressurization" in e.message for e in events) == 1  # so one playbook
     assert "crew_evacuating" not in {e.kind for e in events}
     closed = {frozenset((h.a, h.b)) for h in eng.world.hatches if not h.open and h.closable and "lifeboat" not in (h.a, h.b)}
     around = {frozenset((h.a, h.b)) for h in eng.world.hatches if module in (h.a, h.b) and h.closable}
     assert closed == around  # the module is sealed; the cuts made elsewhere were undone
     assert all(m.pressure_kpa > 95.0 for k, m in tick.modules.items() if k not in (module, "eva", "lifeboat"))
     assert tick.modules[module].pressure_kpa < 85.0  # the hole is still open, sealed off
+
+
+@pytest.mark.parametrize("start_h", [1.5, 6.0])
+def test_a_leak_in_the_hub_of_the_return_vehicle_is_one_emergency_and_the_crew_retreats_into_the_vehicle(start_h):
+    """NOD2 holds the cabins and the return vehicle, and three hatches drain into it: it is the module the rates name worst (the
+    first one blamed is COL). At night the crew sleeps in its cabins. Still ONE emergency, which moves to NOD2 when the search
+    finds it; the crew retreats into the vehicle, whose own fans stay on and which opens no emergency for the air it lost
+    through its hatch while they passed."""
+    sc = load_scenario(STATION / "nominal.yaml")
+    eng = Engine(sc.model_copy(update={"file": sc.file.model_copy(update={"start_time_of_day_h": start_h})}))
+    for _ in range(3600):
+        eng.step()
+    eng.inject(FaultSpec(id="hole", type="leak", targets=["NOD2"], start_s=0, params={"kpa_min": 4.0}, duration_s=1800))
+    events, leaks, worst = [], {}, 0.0
+    for _ in range(420):
+        tick = eng.step().tick
+        events += tick.monitor_events
+        for e in tick.emergencies:
+            if e.kind == "depressurization":
+                leaks.setdefault(e.id, []).append(e.module_id)
+        worst = max(worst, max(n.vitals["health_state"] for n in tick.npcs.values()))
+    assert len(leaks) == 1  # it was six: COL, NOD3, USL, JPM, NOD2 and the vehicle, most of them with a playbook of their own
+    (where,) = leaks.values()
+    assert where[0] != "NOD2" and where[-1] == "NOD2"  # blamed elsewhere first, then where the search found it
+    assert sum("announce crew -> depressurization" in e.message for e in events) == 1
+    confirmed = next(e for e in events if e.kind == "emergency_confirmed")
+    located = [e for e in events if e.kind == "leak_located"]
+    assert len(located) == 1 and "located in CQ1, CQ2, CQ3, CQ4, NOD2" in located[0].message
+    assert located[0].t_s - confirmed.t_s <= 60.0  # it took 124 s and more with one hatch at a time
+    assert any(e.kind == "action_executed" and "ventilation NOD2 -> off" in e.message for e in events)  # the playbook followed it
+    assert "crew_sealed" in {e.kind for e in events} and {n.module_id for n in tick.npcs.values()} == {"lifeboat"}
+    assert tick.modules["lifeboat"].fans_on and tick.modules["lifeboat"].pressure_kpa > 95.0 and worst == 0.0
+    closed = {frozenset((h.a, h.b)) for h in eng.world.hatches if not h.open}
+    assert closed == {frozenset(p) for p in (("USL", "NOD2"), ("NOD2", "COL"), ("NOD2", "JPM"), ("NOD2", "lifeboat"))}
+
+
+def test_a_slow_leak_in_the_hub_is_patched_where_it_is_not_where_the_monitor_blamed():
+    """A leak that is only a warning starts no search: the monitor names a module (COL), the hole is in NOD2. The engineer's time is
+    for FINDING it in the air that falls together, so the leak he patches is the real one."""
+    eng = Engine(load_scenario(STATION / "nominal.yaml"))
+    for _ in range(3600):
+        eng.step()
+    eng.inject(FaultSpec(id="hole", type="leak", targets=["NOD2"], start_s=0, params={"kpa_min": 1.0}))
+    events, blamed = [], set()
+    for _ in range(3300):
+        tick = eng.step().tick
+        events += tick.monitor_events
+        blamed |= {e.module_id for e in tick.emergencies if e.kind == "depressurization"}
+    assert blamed and "NOD2" not in blamed  # the premise: the monitor's guess was wrong
+    assert any(e.kind == "crew_repaired" and "leak patched in NOD2" in e.message for e in events)
+    assert "hole" not in tick.active_faults
 
 
 @pytest.mark.parametrize("module", ["USL", "NOD1", "COL"])

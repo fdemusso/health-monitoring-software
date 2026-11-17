@@ -103,3 +103,31 @@ def test_hatch_closes_once_the_crew_has_left_the_module(station):
     eng = _eng_with_leak(station, "lab", start_h=7.5)  # with the crew response on, eng and med leave the lab first
     _, log = _run_until(eng, lambda r: not _hatch(eng, "hab", "lab").open)
     assert not any(e.kind == "action_blocked" and "cut" in e.message for e in log)
+
+
+def test_the_steps_about_the_module_follow_an_emergency_that_moves():
+    """The leak search finds the hole in another module than the one first blamed: the fans go back on there and off where the
+    emergency now is. What is not about the module (gas introduction, the announcement, the search) does not run twice."""
+    from ares3.core.responder import Responder
+    from ares3.schemas.monitor import ActionSpec, Playbook
+    from ares3.sdk.types import Emergency
+
+    pb = Playbook(emergency="depressurization", severity="critical", actions=[
+        ActionSpec(do="actuator", target="PCA", command="off"),
+        ActionSpec(do="ventilation", target="{module}", command="off"),
+        ActionSpec(do="announce", target="crew", command="depressurization"),
+        ActionSpec(do="hatch", target="search:{module}", command="close", reversible=False)])
+    r = Responder([pb], {"PCA"}, set(), lambda a, **kw: None, {"COL", "NOD2"})
+
+    def em(module, state="confirmed"):
+        return Emergency(id="e1", kind="depressurization", module_id=module, severity="critical", state=state,
+                         t_open_s=0.0, t_update_s=0.0)
+
+    def did(t, emergency):
+        return [(a.kind, a.target, a.command) for a in r.step(t, (emergency,))[0]]
+
+    assert did(0.0, em("COL")) == [("actuator", "PCA", "off"), ("ventilation", "COL", "off"),
+                                   ("announce", "crew", "depressurization"), ("hatch", "search:COL", "close")]
+    assert did(1.0, em("NOD2")) == [("ventilation", "COL", "on"), ("ventilation", "NOD2", "off")]
+    assert did(2.0, em("NOD2")) == []
+    assert set(did(3.0, em("NOD2", "cleared"))) == {("actuator", "PCA", "auto"), ("ventilation", "NOD2", "on")}

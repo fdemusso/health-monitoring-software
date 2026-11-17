@@ -43,6 +43,7 @@ from .world import World
 _ZERO = {sp: 0.0 for sp in SPECIES}
 AIR_MOLAR_KG = 0.02896  # dry air [SI]; a leak is quoted in kg of air per day
 SELF_CHANGE_S = 6 * 3600.0  # the ML features look back up to 6 h: a step the system made itself stays in them that long
+VEHICLE_SETTLE_S = 30.0  # ESTIMATE: the vehicle's pressure probe lags by seconds (tau 5 s): its reading settles this long after the hatch is shut
 
 
 @dataclass(frozen=True)
@@ -91,6 +92,7 @@ class Engine:
         self._queued_extinguish: list[str] = []  # modules where the crew discharges an extinguisher
         self._fire_left_kj: dict[str, float] = {}  # fuel left per fire fault id
         self._queued_hatches: list[tuple[str, str, bool]] = []  # monitor actions, applied at the start of the next tick
+        self._vehicle_settle: dict[str, float] = {}  # return vehicle the crew has just sealed -> until when its pressure history is not kept
         cr = scenario.monitor.crew_response
         self.crew_response = (CrewResponse(cr, scenario.crew.members, scenario.layout.modules, sf.seed)
                               if cr is not None else None)
@@ -340,6 +342,10 @@ class Engine:
             if self.clock.tick % max(1, round(1.0 / (s.rate_hz * dt))) == 0:
                 rows.append(self._row(obs, s, tick, active))
 
+        for mid, until in self._vehicle_settle.items():
+            if t <= until:  # the step its pressure made while the crew passed through the hatch is not a leak of the vehicle, nor a noisy probe
+                self.monitor.forget(mid, "depressurization")
+                self.monitor.forget(mid, "sensor_fault")
         emergencies, monitor_events = self.monitor.step(self._ctx(tick, by_target), observations)  # 9
         actions, response_events = self.responder.step(t, emergencies)
         for a in [a for a in actions if a.kind == "hatch" and a.target.startswith(SEARCH)]:  # a leak search starts: it runs from here on
@@ -351,6 +357,11 @@ class Engine:
         response_events += hunt_events
         for mid in healthy:  # the modules the search cleared only shared the dip of the leak: their pressure windows must not read it as one
             self.monitor.forget(mid, "depressurization")
+        if self.leak_search.located is not None:
+            self.monitor.locate(*self.leak_search.located)
+        # while the search runs it says where the event is: the monitor opens no emergency of its own in the modules it looks at
+        self.monitor.follow_search(self.leak_search.emergency_id if self.leak_search.active else None,
+                                   frozenset(self.leak_search.candidates), frozenset(self.leak_search.scope))
         procs, proc_events, proc_actions = self.procedures.step(t, emergencies, observations, tick.npcs, self._crew_roles)
         actions += proc_actions
         tick = self._snapshot(tuple(f.id for f in active), self.alarms.evaluate(t, tick.modules), emergencies,
@@ -363,15 +374,25 @@ class Engine:
                 self.responder.approve(action_id, by)
             self._queued_hatches += [(a, b, True) for a, b in crew.open_hatches]
             self._queued_hatches += [(a, b, False) for a, b in crew.close_hatches]
+            for a, b in crew.close_hatches:  # the vehicle is sealed: while its hatch was open it took the pressure of the station
+                for mid in (a, b):
+                    if self.world.modules[mid].spec.return_vehicle:
+                        self._vehicle_settle[mid] = t + VEHICLE_SETTLE_S
             events = list(crew.events)
             for mid in crew.leak_repairs:  # the engineer patches the hole: the leak stops
+                # through open hatches every module falls alike: the module the monitor names is a guess, and the time the engineer
+                # takes (``repair_leak_s``) is for FINDING the hole in the air that falls together, then patching it
+                group = self._open_group(mid)
                 sealed = [f.id for f in self.injector.active(t)
-                          if f.type == "leak" and mid in f.targets and f.params.get("repairable", True)]
+                          if f.type == "leak" and group & set(f.targets) and f.params.get("repairable", True)]
                 for fid in sealed:
                     self.injector.stop(fid, t)
                 if sealed:
-                    events.append(MonitorEvent(t_s=t, kind="crew_repaired", message=f"leak patched in {mid}: {', '.join(sealed)}"))
+                    where = sorted({m for f in self.injector.faults if f.id in sealed for m in f.targets if m in group})
+                    events.append(MonitorEvent(t_s=t, kind="crew_repaired", message=f"leak patched in {', '.join(where)}: {', '.join(sealed)}"))
                     self.monitor.forget(mid)
+                    for m in group - {mid}:  # they shared the fall
+                        self.monitor.forget(m, "depressurization")
             for mid in crew.source_repairs:  # the engineer secures the source of a release: it stops
                 for fid in [f.id for f in self.injector.active(t) if f.type == "co_source" and mid in f.targets and f.params.get("repairable", True)]:
                     self.injector.stop(fid, t)

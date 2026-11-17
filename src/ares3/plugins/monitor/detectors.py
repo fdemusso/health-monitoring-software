@@ -268,7 +268,12 @@ class Variance(BaseDetector):
         self._latched: dict[tuple[str, str], Signal] = {}  # the monitor's debounce wants the signal on every tick, not every every_s
 
     def forget(self, entity_id: str) -> None:
-        pass  # a sensor fault is not repaired by the crew: nothing to drop
+        """Something real moved the quantity in a step there (a hatch opened onto another pressure, a repair): the differences it
+        left in the window are not the sensor's noise. The window starts again; the baseline the sensor learned stays."""
+        for key in self._sp:
+            if key[1] == entity_id:
+                self._sp[key] = _Spread(self.params.window_s)
+                self._latched.pop(key, None)
 
     def detect(self, ctx: StepContext, observations: list[Observation]) -> list[Signal]:
         p = self.params

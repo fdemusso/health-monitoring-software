@@ -292,7 +292,7 @@ playbooks:
       - {do: announce, target: crew, command: depressurization, level: auto}
       # heavy step: seal the leaking module from the hab. Never a hatch between the crew and the lifeboat.
       - {do: hatch, target: "search:{module}", command: close, level: auto,
-         reversible: false, reason: find the leaking module by closing hatches one at a time and seal it}
+         reversible: false, reason: find the leaking module by closing the hatches between the modules and seal it}
   # Fast or slow leak (warning): no group alarm and gas introduction stays on (it makes up the loss while the crew looks for it).
   # The crew checks the leak by closing the hatch to the suspect module; nothing is forced if nobody answers.
   - emergency: depressurization
@@ -314,7 +314,7 @@ playbooks:
       - {do: announce, target: crew, command: toxic_atmosphere, level: auto}
       - {do: ventilation, target: "{module}", command: "off", level: auto, reason: fans off so that the contaminant does not spread}
       - {do: hatch, target: "search:{module}", command: close, level: auto,
-         reversible: false, reason: find the module that holds the release by closing hatches one at a time and seal it}
+         reversible: false, reason: find the module that holds the release by closing the hatches between the modules and seal it}
   # ISS fire response: attack oxygen (no airflow, no gas introduction) and heat; the crew then discharges the extinguisher.
   - emergency: fire
     actions:

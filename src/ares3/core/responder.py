@@ -20,7 +20,7 @@ from ares3.sdk.types import Action, Emergency, MonitorEvent, PendingAction
 
 Guard = Callable[..., str | None]  # (action, also_closed=...) -> the reason to block an action, or None
 ISOLATE = "isolate:"  # hatch target "isolate:USL": close every closable hatch of that module
-SEARCH = "search:"  # hatch target "search:USL": find the leaking module by bisection (core/leaksearch.py), seeded with USL
+SEARCH = "search:"  # hatch target "search:USL": find the leaking module by closing hatches (core/leaksearch.py), seeded with USL
 
 
 class Responder:
@@ -36,6 +36,7 @@ class Responder:
         self.substitutes = substitutes or {}  # faulty sensor -> redundant sensors that see the same air, best first
         self.guard = guard
         self._started: set[tuple[str, str]] = set()  # (emergency id, severity) whose playbooks already ran
+        self._where: dict[str, str] = {}  # emergency id -> the module its playbook ran for
         self._pending: dict[str, tuple[PendingAction, ActionSpec]] = {}
         self._forced: dict[str, list[tuple[str, str]]] = {}  # emergency id -> (kind, target) forced, restored on clear
         self._unpowered: dict[str, list[str]] = {}  # emergency id -> modules whose power the playbook cut
@@ -68,8 +69,13 @@ class Responder:
         for em in emergencies:
             if em.state == "confirmed" and (em.id, em.severity) not in self._started:
                 self._started.add((em.id, em.severity))  # a worse severity later runs its own playbook once more
+                self._where[em.id] = em.module_id
                 self._start(t, em, run, events)
+            elif em.state == "confirmed" and self._where[em.id] != em.module_id:
+                self._move(t, em, self._where[em.id], run, events)
+                self._where[em.id] = em.module_id
             elif em.state == "cleared":
+                self._where.pop(em.id, None)
                 self._finish(t, em, run, events)
 
         for aid, by in self._approved.items():
@@ -110,6 +116,26 @@ class Responder:
         specs = [s for pb in self.playbooks if pb.emergency == em.kind and pb.severity in (None, em.severity)
                  for s in pb.actions]
         for spec in specs:
+            self.run_spec(t, em, spec, run, events)
+
+    def _move(self, t: float, em: Emergency, old: str, run: list[Action], events: list[MonitorEvent]) -> None:
+        """The emergency is about another module than the one its playbook ran for (the leak search found where the event really
+        is; a person in trouble moved): the reversible steps about ``{module}`` (fans, an actuator of the module) are undone in the
+        old one and run for the new one. Hatches and power are not repeated: the search seals the module itself."""
+        specs = [s for pb in self.playbooks if pb.emergency == em.kind and pb.severity in (None, em.severity) for s in pb.actions
+                 if MODULE_TEMPLATE in s.target and s.do in ("actuator", "ventilation")]
+        forced = self._forced.get(em.id, [])
+        for spec in specs:
+            entry = (spec.do, spec.target.replace(MODULE_TEMPLATE, old))
+            if entry in forced:
+                forced.remove(entry)
+                self._n += 1
+                a = Action(id=f"a{self._n}", emergency_id=em.id, kind=spec.do, target=entry[1],
+                           command="auto" if spec.do == "actuator" else "on",
+                           reason=f"the emergency is in {em.module_id}, not here: back to automatic control")
+                run.append(a)
+                events.append(MonitorEvent(t_s=t, kind="action_executed", emergency_id=em.id, action_id=a.id,
+                                           message=self._describe(a)))
             self.run_spec(t, em, spec, run, events)
 
     def run_spec(self, t: float, em: Emergency, spec: ActionSpec, run: list[Action], events: list[MonitorEvent]) -> str | None:
@@ -200,7 +226,7 @@ class Responder:
             self._outcome[a.id] = "executed"
             run.append(a)
             events.append(MonitorEvent(t_s=t, kind="action_executed", emergency_id=a.emergency_id, action_id=a.id,
-                                       message=f"hatch {a.target} (find the leak by closing hatches one at a time)"))
+                                       message=f"hatch {a.target} (find the leak by closing the hatches between the modules)"))
             return
         reason = self.guard(a)
         if reason:

@@ -129,3 +129,64 @@ def test_a_medical_emergency_follows_the_person_instead_of_restarting_in_each_mo
         modules.append((em[0].module_id, em[0].state))
     assert len(ids) == 1  # one emergency for the person
     assert modules[100] == ("USL", "confirmed") and modules[300] == ("NOD1", "confirmed") and modules[599] == ("COL", "confirmed")
+
+
+def test_while_a_leak_search_runs_the_event_is_one_emergency_that_follows_the_search(station):
+    """Every hatch the search closes makes a new group of modules, each with the dip still in its windows: without the search as
+    the arbiter each group opened an emergency (and ran a playbook) of its own."""
+    from types import SimpleNamespace
+
+    from ares3.core.monitor import Monitor
+    from ares3.schemas.monitor import DetectorSpec
+    from ares3.sdk import BaseDetector, Signal
+
+    class Fake(BaseDetector):
+        falling = ()  # (module, net fall of its pressure in kPa)
+
+        def detect(self, ctx, observations):
+            return [Signal(detector_id="fake", emergency="depressurization", module_id=m, severity="critical", value=-0.01,
+                           tres_s=900.0, drop_kpa=d) for m, d in self.falling]
+
+    mon = Monitor(station.monitor, ["COL", "USL", "NOD2", "NOD1"], 1)
+    fake = Fake.from_config("fake", {}, None, metric="P", targets=[])
+    mon.detectors, mon._rank = [fake], {"fake": 0}
+    mon.specs = {"fake": DetectorSpec(id="fake", kind="x:y", emergency="depressurization", confirm_s=5, clear_s=300)}
+    seen, opened = {}, 0
+
+    def step(t):
+        nonlocal opened
+        em, events = mon.step(SimpleNamespace(tick=SimpleNamespace(t_sim_s=float(t), hatches=(), npcs={})), [])
+        opened += sum(e.kind == "emergency_opened" for e in events)
+        for e in em:
+            seen[e.id] = (e.module_id, e.state)
+        return em
+
+    fake.falling = (("COL", -0.5), ("USL", -0.4))  # before any search two modules that do not share air are two emergencies
+    for t in range(10):
+        em = step(t)
+    first = next(e.id for e in em if e.module_id == "COL")
+    assert {e.module_id: e.state for e in em} == {"COL": "confirmed", "USL": "confirmed"}
+
+    # the search starts from COL and closes hatches: every module is on its own air now, and each one still shows the fall
+    scope = frozenset({"COL", "USL", "NOD2", "NOD1"})
+    mon.follow_search(first, frozenset({"COL", "USL", "NOD2"}), scope)  # NOD1 was cleared by the search
+    fake.falling = (("COL", -0.6), ("USL", -0.5), ("NOD2", -0.7), ("NOD1", -0.5))
+    em = step(10)
+    assert {(e.module_id, e.state) for e in em} == {("COL", "confirmed"), ("USL", "cleared")}  # the one in USL was the same event
+    for t in range(11, 20):
+        em = step(t)
+    assert [(e.id, e.module_id) for e in em] == [(first, "COL")]  # COL is still a candidate: the emergency stays there
+
+    mon.follow_search(first, frozenset({"USL", "NOD2"}), scope)  # the search clears COL: the emergency goes where the fall is deepest
+    fake.falling = (("USL", -0.6), ("NOD2", -1.5), ("NOD1", -0.5))
+    for t in range(20, 30):
+        em = step(t)
+    assert [(e.id, e.module_id, e.state) for e in em] == [(first, "NOD2", "confirmed")]
+
+    mon.locate(first, "NOD2", frozenset({"NOD2"}))
+    mon.follow_search(None)
+    fake.falling = (("NOD2", -3.0),)
+    for t in range(30, 40):
+        em = step(t)
+    assert [(e.id, e.module_id, e.state) for e in em] == [(first, "NOD2", "confirmed")]
+    assert opened == 2 and len(seen) == 2  # nothing was opened after the search began

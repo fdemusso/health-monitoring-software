@@ -71,6 +71,8 @@ class Monitor:
         self._tracks: dict[tuple[str, str, str], _Track] = {}
         self._count = 0
         self._declared: list[MonitorEvent] = []  # events of manual alarms, flushed by the next step
+        self._search: tuple[str, frozenset[str], frozenset[str]] | None = None  # a leak search is running: (its emergency, candidates, scope)
+        self._absorbed: list[_Track] = []  # tracks that turned out to be the event of another one: reported once more, as cleared
         self._explained: dict[str, float] = {}  # module -> until when a change made by the system itself explains the ML equipment diagnosis
         self.scores: dict[str, float] = {}  # score of each detector that has one (the ML ones), over its limit, after the last step
         self.mode: MonitorMode = "passive"  # state of the whole system after the last step
@@ -111,6 +113,59 @@ class Monitor:
         for det in self.detectors:
             if emergency is None or self.specs[det.id].emergency == emergency:
                 det.forget(module_id)
+
+    def follow_search(self, emergency_id: str | None, candidates: frozenset[str] = frozenset(), scope: frozenset[str] = frozenset()) -> None:
+        """A leak search runs for ``emergency_id`` (None: no search): the search, not the detectors, says where that event is.
+        ``scope`` are the modules that shared it when the search started, ``candidates`` the ones that may still hold it."""
+        self._search = (emergency_id, frozenset(candidates), frozenset(scope)) if emergency_id else None
+
+    def locate(self, emergency_id: str, module_id: str, unit: frozenset[str]) -> None:
+        """The search ended: the event of ``emergency_id`` is in ``unit``. The emergency is about ``module_id`` from now on, unless
+        it already names a module of the unit."""
+        key = next((k for k, tr in self._tracks.items() if tr.id == emergency_id), None)
+        if key is not None and self._tracks[key].module_id not in unit:
+            self._move(key, module_id)
+
+    def _move(self, key: tuple[str, str, str], module_id: str) -> None:
+        """The emergency under ``key`` is about ``module_id`` from now on (same id, same history). One of the same kind that was
+        already open there is the same event: it ends."""
+        tr = self._tracks.pop(key)
+        other = self._tracks.pop((key[0], module_id, key[2]), None)
+        if other is not None:
+            self._absorbed.append(other)
+        tr.module_id = module_id
+        self._tracks[(key[0], module_id, key[2])] = tr
+
+    def _follow(self, signals: list[Signal]) -> list[Signal]:
+        """While a leak search runs, the event it looks for is ONE emergency, wherever the detectors see it. Every hatch the search
+        closes makes a new group of modules, each with the dip still in its windows, and each would open an emergency (and run a
+        playbook) of its own. So the signals of the candidates all go to the emergency of the search (one per detector, the deepest);
+        the emergency keeps its module while that is a candidate and moves to the deepest candidate when the search clears it. The
+        modules the search has cleared only shared the event: their rate / concentration signals are dropped (a pressure floor stays
+        about its module), and an emergency that was open there for the same event ends."""
+        eid, cands, scope = self._search
+        key = next((k for k, tr in self._tracks.items() if tr.id == eid), None)
+        if key is None:
+            return signals
+        tr = self._tracks[key]
+        mine = [s for s in signals if s.emergency == tr.kind and s.module_id in cands and not s.subject]
+        if tr.module_id not in cands and mine:
+            self._move(key, min(mine, key=lambda s: (not self._fusible(s), self._depth(s))).module_id)
+        out: list[Signal] = []
+        best: dict[str, Signal] = {}
+        for s in signals:
+            if s.emergency != tr.kind or s.module_id not in scope or s.subject:
+                out.append(s)
+            elif s.module_id in cands:
+                if s.detector_id not in best or self._depth(s) < self._depth(best[s.detector_id]):
+                    best[s.detector_id] = s
+            elif not self._fusible(s):
+                out.append(s)
+        alive = {(s.emergency, s.module_id, s.subject or "") for s in out}
+        for k, other in list(self._tracks.items()):
+            if other is not tr and other.kind == tr.kind and other.module_id in scope and not other.subject and k not in alive:
+                self._absorbed.append(self._tracks.pop(k))
+        return out + [s.model_copy(update={"module_id": tr.module_id}) for s in best.values()]
 
     def _timing(self, spec: DetectorSpec, signal: Signal | None = None) -> tuple[float, float]:
         c: ClassifierConfig = self.config.classifier
@@ -160,6 +215,12 @@ class Monitor:
             return -s.value
         return s.drop_kpa if s.drop_kpa is not None else s.value
 
+    def _emergency(self, tr: _Track, state: str, t: float, seen: bool) -> Emergency:
+        return Emergency(id=tr.id, kind=tr.kind, module_id=tr.module_id, severity=tr.severity, state=state,
+                         t_open_s=tr.t_open_s, t_update_s=t, detectors=tuple(sorted(tr.detectors)),
+                         tres_s=tr.tres_s if seen else None, detail=tr.detail, subject=tr.subject,
+                         cause=tr.cause, evidence=tr.evidence, alert_class=self.config.classifier.alert_class(tr.kind, tr.severity, tr.cause))
+
     def declare(self, kind: str, module_id: str, t: float, by: str | None) -> str:
         """A crew member raises the alarm by hand: confirmed at once, closed after ``clear_s`` unless detectors back it."""
         key = (kind, module_id, "")
@@ -195,6 +256,8 @@ class Monitor:
                 else:
                     signals.append(s.model_copy(update={"emergency": spec.emergency, "severity": spec.severity}))
 
+        if self._search is not None:
+            signals = self._follow(signals)
         if self.config.classifier.group_by == "connected":
             signals = self._merge_leaks(ctx, signals)
         # a module that is being depressurized has sensors that flatline at vacuum: the leak explains it, it is not a sensor fault
@@ -238,6 +301,11 @@ class Monitor:
                 tr.evidence = s.evidence
 
         out: list[Emergency] = []
+        for tr in self._absorbed:  # it was the event of another emergency (a leak search said so): over at once
+            events.append(MonitorEvent(t_s=t, kind="emergency_cleared", emergency_id=tr.id,
+                                       message=f"{tr.kind} cleared in {tr.module_id}: the same event as the one being searched"))
+            out.append(self._emergency(tr, "cleared", t, False))
+        self._absorbed = []
         for key, tr in list(self._tracks.items()):
             cleared = key not in seen and t - tr.last_signal_s >= tr.clear_s
             if not tr.confirmed and key in seen and t - tr.streak_start_s >= tr.confirm_s:
@@ -249,11 +317,7 @@ class Monitor:
                 events.append(MonitorEvent(t_s=t, kind="emergency_cleared", emergency_id=tr.id,
                                            message=f"{tr.kind} cleared in {tr.module_id}"))
                 del self._tracks[key]
-            state = "cleared" if cleared else ("confirmed" if tr.confirmed else "suspected")
-            out.append(Emergency(id=tr.id, kind=tr.kind, module_id=tr.module_id, severity=tr.severity, state=state,
-                                 t_open_s=tr.t_open_s, t_update_s=t, detectors=tuple(sorted(tr.detectors)),
-                                 tres_s=tr.tres_s if key in seen else None, detail=tr.detail, subject=tr.subject,
-                                 cause=tr.cause, evidence=tr.evidence, alert_class=self.config.classifier.alert_class(tr.kind, tr.severity, tr.cause)))
+            out.append(self._emergency(tr, "cleared" if cleared else ("confirmed" if tr.confirmed else "suspected"), t, key in seen))
             tr.seen_prev = key in seen
             tr.tres_s, tr.detectors = None, set()  # recomputed from the next tick's signals
         self._update_mode(t, [e for e in out if e.state != "cleared"], events)
