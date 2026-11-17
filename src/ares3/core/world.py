@@ -20,6 +20,8 @@ CP_AIR_MOLAR = 29.1  # J/(mol K)
 RHO_CP_STP = 1200.0  # J/(m3 K) of air at 101.3 kPa (scaled with pressure)
 # Combustion products are removed by the air-revitalisation filters / catalytic oxidiser. ESTIMATES: first-order, owner Mario.
 CONTAMINANT_TAU_S = {"co_mol": 900.0, "smoke_mg": 300.0}
+# A module the crew is purging (a portable scrubber and the fans, once the source is secured): the same removal, ESTIMATE ~6x faster.
+PURGE_TAU_S = {"co_mol": 150.0, "smoke_mg": 60.0}
 FANS_OFF_DIFFUSION = 0.1  # with the fans off the modules only exchange air by slow diffusion. ESTIMATE
 
 
@@ -99,6 +101,7 @@ class World:
         self.hatch_by_id = {h.id: h for h in self.hatches}
         # cumulative booking of every transfer, mol (species-keyed) or kg: "<source>:<species>"
         self.ledger: dict[str, float] = {}
+        self.purge: set[str] = set()  # modules whose contaminants are being purged (core only: the crew's decision)
 
     # ---- mutation (core only) -------------------------------------------------------------
     def book(self, source: str, species: str, dn: float) -> None:
@@ -151,6 +154,8 @@ class World:
     def _decay(self, dt: float) -> None:
         for m in self.modules.values():
             for key, tau in CONTAMINANT_TAU_S.items():
+                if m.spec.id in self.purge:
+                    tau = PURGE_TAU_S[key]
                 setattr(m, key, getattr(m, key) * math.exp(-dt / tau))
 
     def _bulk_flow(self, dt: float) -> None:

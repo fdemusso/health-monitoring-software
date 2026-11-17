@@ -111,6 +111,8 @@ When the leak search has sealed the leaking module, one crew member picked at ra
 emergency ends with "the module is closed off") or `crew_evacuating` (the closed module cuts somebody off from the lifeboat: every
 hatch opens and the crew leaves).
 
+For a sealed release of CO (`toxic`) the offer is the same entry with `action.command: "secure"` and the text "cmd wants to go in with a mask and secure the source of the CO in USL: accept or refuse". Accepted: `crew_repairing` (in a mask), the hatches stay closed, and `crew_repaired` ("the air in USL is clear: its hatches are open again") when the purged module is clean. Refused: `crew_contained` ("...stays closed and the crew keeps away until the air is clear"), the emergency stays open until the CO decays.
+
 ## History for the charts (`history`) and backend start
 
 Right after `hello` the backend sends ONCE `{"type": "history", "samples": [{"t_sim_s", "npcs", "modules"}, ...]}`: the last 6 simulated

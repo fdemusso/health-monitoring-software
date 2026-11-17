@@ -232,6 +232,9 @@ class CrewResponseConfig(BaseModel):
     # nobody goes into a sealed module whose air is below this inspired O2 (NASA-STD-3001 hypoxia limit of the ISS profile [F47]): no breathing
     # apparatus is modelled (docs/reference/depressurization-sources.md)
     repair_min_pio2_mmhg: float = Field(default=122.0, gt=0)
+    # the same for a release of CO that the search has sealed: the volunteer goes in wearing a mask and secures the source; the mask is the
+    # PBA, whose oxygen lasts 7 minutes (docs/reference/depressurization-sources.md), so the work is kept inside that (ESTIMATE)
+    repair_toxic_s: float = Field(default=300.0, gt=0)
 
 
 class MonitorConfig(BaseModel):

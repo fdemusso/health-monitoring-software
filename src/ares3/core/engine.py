@@ -100,6 +100,7 @@ class Engine:
         vehicles = {m.id for m in scenario.layout.modules if m.return_vehicle}
         self.recovery = (LeakRecovery(cr, scenario.crew.members, [(h.a, h.b) for h in scenario.layout.hatches], vehicles, sf.seed)
                          if cr is not None and cr.leak_repair else None)  # what the crew does with a leak the search has sealed
+        self._masked: set[str] = set()  # crew in a mask (securing a release of CO): they do not breathe the contaminants of their module
         self._avoid: dict[str, str] = {}  # modules the crew has closed off for good -> where the work that needed them is done
         self._orders: dict = {}  # emergency orders per NPC, applied at the next tick
         self._crew_roles: dict[str, str] = {}
@@ -327,7 +328,10 @@ class Engine:
 
         ctx = self._ctx(tick, by_target)  # 7
         for npc in self.npcs.values():
-            upd = self.physiology[npc.id].step(dt, self._npc_state(npc), tick.modules[npc.block.module], ctx)
+            air = tick.modules[npc.block.module]
+            if npc.id in self._masked:  # the mask is the PBA: what the lungs get is the mask's air, not the module's
+                air = air.model_copy(update={"co_ppm": 0.0, "smoke_mg_m3": 0.0})
+            upd = self.physiology[npc.id].step(dt, self._npc_state(npc), air, ctx)
             npc.vitals, npc.latent = dict(upd.vitals), dict(upd.latent)
         tick = self._snapshot(tuple(f.id for f in active))
         ctx = self._ctx(tick, by_target)
@@ -377,6 +381,8 @@ class Engine:
             crew = self.crew_response.step(t, tick, fires, volunteers=rec.orders if rec else None, evacuate=rec.evacuate if rec else None)
             self._orders, self._crew_roles, self._crew_phases = crew.orders, crew.roles, crew.phases
             if rec is not None:
+                self._masked = rec.masked
+                self.world.purge.update(rec.purge)
                 self._queued_hatches += [(a, b, True) for a, b in rec.open_hatches]
                 for unit, stand_in in rec.contain:  # left closed for good: no power, no reading, and the schedules go elsewhere
                     for mid in unit:
@@ -406,7 +412,7 @@ class Engine:
                     self.monitor.forget(mid)
                     for m in group - {mid}:  # they shared the fall
                         self.monitor.forget(m, "depressurization")
-            for mid in crew.source_repairs:  # the engineer secures the source of a release: it stops
+            for mid in [*crew.source_repairs, *(rec.secures if rec else ())]:  # the engineer (or a volunteer in a mask) secures the source of a release: it stops
                 for fid in [f.id for f in self.injector.active(t) if f.type == "co_source" and mid in f.targets and f.params.get("repairable", True)]:
                     self.injector.stop(fid, t)
                 self.monitor.forget(mid)
