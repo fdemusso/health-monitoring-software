@@ -103,8 +103,10 @@ class Monitor:
     def explain_change(self, module_id: str, until_s: float) -> None:
         """The system itself (a playbook step, a repair) changed an actuator in ``module_id``: the step it caused in the telemetry is
         not a fault, so a NEW ML diagnosis of an equipment fault there is not trusted until ``until_s`` (its features look 6 h back);
-        one that is already open goes on."""
+        one that is already open goes on. The stage A subsystems that are abnormal now are held too (``AnomalyDetector.forget``): the step
+        stays in their windows as long."""
         self._explained[module_id] = max(until_s, self._explained.get(module_id, 0.0))
+        self.forget(module_id, "anomaly")
 
     def forget(self, module_id: str, emergency: str | None = None) -> None:
         """A repair was done in ``module_id``: the detectors drop their history there, so the emergency it caused clears

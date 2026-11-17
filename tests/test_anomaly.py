@@ -21,12 +21,15 @@ HOURS = 3600
 KEYS = ["x_a", "x_b", "x_c"]
 
 
-def _stream(seed, seconds, fault_at=None):
-    """Three sensors of one place: a shared slow signal, their own noise; from ``fault_at`` x_a drifts away."""
+def _stream(seed, seconds, fault_at=None, repaired_at=None, again_at=None):
+    """Three sensors of one place: a shared slow signal, their own noise; from ``fault_at`` x_a drifts away (until ``repaired_at``, when
+    it is back at once; from ``again_at`` it drifts again)."""
     rng = np.random.default_rng(seed)
     common = np.cumsum(rng.normal(0, 0.002, seconds))
     for t in range(seconds):
-        drift = 0.0 if fault_at is None or t < fault_at else 4e-5 * (t - fault_at)
+        start = again_at if again_at is not None and t >= again_at else fault_at
+        drift = 0.0 if start is None or t < start or (repaired_at is not None and repaired_at <= t < (again_at or seconds)) \
+            else 4e-5 * (t - start)
         yield t, [("x_a", 5.0 + common[t] + rng.normal(0, 0.05) + drift), ("x_b", 5.2 + common[t] + rng.normal(0, 0.05)),
                   ("x_c", 4.9 + common[t] + rng.normal(0, 0.05))]
 
@@ -58,9 +61,11 @@ def _detector(path):
     return d
 
 
-def _run(det, seed, seconds, fault_at=None):
+def _run(det, seed, seconds, fault_at=None, repaired_at=None, again_at=None, forget_at=None):
     fired = []
-    for t, samples in _stream(seed, seconds, fault_at):
+    for t, samples in _stream(seed, seconds, fault_at, repaired_at, again_at):
+        if t == forget_at:
+            det.forget("m")  # what the monitor does when the crew repairs something
         obs = [Observation(tick=t, t_s=float(t), sensor_id=s, entity_id="m", metric="X", value=v, value_true=v)
                for s, v in samples]
         ctx = SimpleNamespace(tick=SimpleNamespace(t_sim_s=float(t), modules={"m": None}))
@@ -90,3 +95,24 @@ def test_same_stream_gives_the_same_signals(model_path):
     a = _run(_detector(model_path), seed=9, seconds=9 * HOURS, fault_at=5 * HOURS)
     b = _run(_detector(model_path), seed=9, seconds=9 * HOURS, fault_at=5 * HOURS)
     assert [(t, s.detail) for t, s in a] == [(t, s.detail) for t, s in b]
+
+
+def test_after_a_repair_the_abnormal_subsystem_waits_until_the_step_has_left_its_windows(model_path):
+    """The features look 6 h back: the fault and the step of its repair stay in them for hours, and the anomaly with them. A repair
+    holds the subsystem that is abnormal at that moment for the 6 h of the longest window; a new fault after that is
+    seen again."""
+    fault, repaired, again, end = 4 * HOURS, 8 * HOURS, 17 * HOURS, 22 * HOURS
+    before = _run(_detector(model_path), seed=7, seconds=end, fault_at=fault, repaired_at=repaired)
+    assert any(t > repaired + 2 * HOURS for t, _ in before)  # the problem: still "abnormal" hours after the repair
+    det = _detector(model_path)
+    fired = _run(det, seed=7, seconds=end, fault_at=fault, repaired_at=repaired, again_at=again, forget_at=repaired)
+    assert any(fault < t < repaired for t, _ in fired)  # the fault itself was seen
+    assert not [t for t, _ in fired if repaired <= t < again]  # quiet after the repair
+    assert any(t > again for t, _ in fired)  # and not blind to the next one
+
+
+def test_a_repair_does_not_hold_a_subsystem_that_was_quiet(model_path):
+    fault = 9 * HOURS  # a repair somewhere else at 4 h, while this subsystem is normal
+    fired = _run(_detector(model_path), seed=7, seconds=14 * HOURS, fault_at=fault, forget_at=4 * HOURS)
+    assert fired and fired[0][0] > fault and fired[0][0] - fault < 4 * HOURS
+

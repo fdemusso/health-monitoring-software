@@ -21,7 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ares3.sdk import BaseDetector, Observation, Signal, StepContext
 
-from .features import FeatureExtractor, describe, select
+from .features import WINDOWS_S, FeatureExtractor, describe, select
 
 _ROOT = Path(__file__).resolve().parents[5]  # the repository, when the model path is relative and not found from the cwd
 
@@ -97,6 +97,9 @@ class _AnomalyParams(BaseModel):
     model: str  # path of a ``PcaModel`` joblib file (``tools/ml/train_anomaly.py``)
     eval_every_s: float = Field(default=60.0, gt=0)  # slow faults evolve over hours; the tick budget is a few ms
     min_score: float = Field(default=1.0, gt=0)  # the model's limits are already 1.0; raise it to make the detector blunter
+    # after a change the system made itself, how long a subsystem that was abnormal stays quiet: the longest window of the features, a step
+    # stays in them that long (and the score can fall under the limit and rise again while the step slides out of the 6 h window)
+    hold_s: float = Field(default=WINDOWS_S[-1], ge=0)
 
 
 class AnomalyDetector(BaseDetector):
@@ -116,13 +119,22 @@ class AnomalyDetector(BaseDetector):
         self._entity: dict[str, str] = {}
         self._bucket = -1
         self._latched: Signal | None = None
+        self._t = 0.0
+        self._held_until = -1.0  # after a change the system made itself: no signal until then
         self.last_score = 0.0
 
     def forget(self, entity_id: str) -> None:
-        self._latched = None  # a repair was done there: wait for the next evaluation
+        """The system itself changed something (a repair, a command to an actuator: ``Monitor.forget`` / ``Monitor.explain_change``).
+        If this subsystem is abnormal NOW, what it shows is the episode being dealt with: its features look 6 h back, so they keep the
+        fault AND the step of the change (a scrubber's telemetry coming back to life) for that long, and the anomaly stayed open for 7 h
+        after a CDRA was repaired. So no signal for ``hold_s`` after the last such change. The cost: a NEW fault of this subsystem in that
+        time is left to the rules and to stage B. A subsystem that is quiet at the change keeps judging."""
+        self._latched = None
+        if self.last_score >= self.params.min_score or self._t < self._held_until:
+            self._held_until = self._t + self.params.hold_s
 
     def detect(self, ctx: StepContext, observations: list[Observation]) -> list[Signal]:
-        t = ctx.tick.t_sim_s
+        t = self._t = ctx.tick.t_sim_s
         mine = [o for o in observations if o.sensor_id in self._mine]
         for o in mine:
             self._entity[o.sensor_id] = o.entity_id
@@ -133,7 +145,7 @@ class AnomalyDetector(BaseDetector):
             x = self._fx.compute(t)[self._cols]
             self.last_score = self.model.score(x)
             self._latched = None
-            if self.last_score >= self.params.min_score:
+            if self.last_score >= self.params.min_score and t >= self._held_until:
                 parts, sensor = self.model.explain(x)
                 entity = self._entity.get(sensor, "")  # a module; the telemetry of an actuator is about "the station"
                 self._latched = Signal(detector_id=self.id, emergency="anomaly",
