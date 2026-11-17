@@ -427,9 +427,17 @@ def _classes() -> dict:
     return yaml.safe_load((ROOT / "tools" / "ml" / "classes.yaml").read_text(encoding="utf-8"))
 
 
+def _live_classes() -> dict:
+    """The classes as the live monitor uses them: a class whose emergency a RULE already opens (``DIAGNOSIS_RULE_FIRST``) opens only an
+    ``anomaly`` (caution, no playbook) when the ML alone sees it, with the timing of stage A (x ``DIAGNOSIS_CONFIRM_X``: 900 s to confirm):
+    the class then says "something moves slowly", and a minute of it is not enough."""
+    return {label: {**c, "emergency": "anomaly", "severity": "warning", "alert_class": "caution", "confirm_s": 450}
+            if label in DIAGNOSIS_RULE_FIRST else c for label, c in _classes().items()}
+
+
 def diagnosis_classes() -> str:
     """What the crew sees (alert class) for each diagnosed fault: ``kind:severity:cause`` lines of ``classifier.classes``."""
-    return "".join(f"    {c['emergency']}:{c['severity']}:{label}: {c['alert_class']}\n" for label, c in _classes().items())
+    return "".join(f"    {c['emergency']}:{c['severity']}:{label}: {c['alert_class']}\n" for label, c in _live_classes().items())
 
 
 # tools/ml/sweep_diagnoser.py on the runs the model never saw: at min_proba 0.6 and the confirm_s of classes.yaml the stage B raised
@@ -440,13 +448,18 @@ DIAGNOSIS_CONFIRM_X = 2.0
 # 5 days (a thermometer with a noisier unit, a quiet CO2 probe): the rules (`Variance`, `RedundancyResidual`) already cover the sensor
 # faults, so the live monitor listens to the ML only for the other families. The model keeps the sensor classes (model card, research).
 DIAGNOSIS_LIVE_FAMILIES = ("physical", "actuator", "medical")
+# A fire is the smoke rule's (it sees one in ~20 s, the ML a minute later at best). On 3-day station runs the ML's fire class, alone,
+# opened 6 CRITICAL fires where nothing burned (a CO source that took the cabin to 4 ppm; the air pressure rising behind a stuck PCA valve),
+# each one cutting the power of a module and discharging an extinguisher: its evidence was the noise of the smoke probes, out of the
+# distribution it was trained on. What only the ML sees opens an `anomaly` (caution, no playbook): the crew looks, nothing irreversible runs.
+DIAGNOSIS_RULE_FIRST = ("incendio",)
 
 
 def diagnosis_table() -> str:
     """The ``diagnosis`` table: label of the catalog -> the emergency it opens and its confirmation time (plan D7)."""
     table = {label: {"emergency": c["emergency"], "severity": c["severity"], "confirm_s": c["confirm_s"] * DIAGNOSIS_CONFIRM_X,
                      "clear_s": 2 * c["confirm_s"] * DIAGNOSIS_CONFIRM_X}
-             for label, c in _classes().items() if c["family"] in DIAGNOSIS_LIVE_FAMILIES}
+             for label, c in _live_classes().items() if c["family"] in DIAGNOSIS_LIVE_FAMILIES}
     return ("\n# Stage B (ML diagnosis): which fault the `ml_diagnosis` detector recognised -> the emergency it opens (kind, severity, how long it must hold).\n"
             "# Generated from tools/ml/classes.yaml. The alert class (colour) of each is in `classifier.classes`.\n"
             + yaml.safe_dump({"diagnosis": table}, sort_keys=False, width=140, default_flow_style=None))

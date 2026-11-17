@@ -74,3 +74,33 @@ def test_fire_cuts_the_power_of_an_ordinary_module_at_once_and_asks_before_a_vit
         if res.tick.powered_off:
             break
     assert res.tick.powered_off == ("USL",)
+
+
+def test_a_fire_seen_only_by_the_ml_opens_a_caution_not_the_fire_playbook(station_scenario):
+    """The fire is the smoke rule's. The ML's fire class, alone (3-day runs: a slow CO source, a pressure rising behind a stuck valve,
+    with no smoke at all), opened CRITICAL fires that cut the power of a module and discharged an extinguisher. Now it is an anomaly:
+    the crew is told what the ML sees, nothing irreversible runs."""
+    from types import SimpleNamespace
+
+    from ares3.core.monitor import Monitor
+    from ares3.core.responder import Responder
+    from ares3.sdk import BaseDetector, Signal
+
+    class Diagnosis(BaseDetector):
+        def detect(self, ctx, observations):
+            return [Signal(detector_id="ml_diagnosis", emergency="anomaly", module_id="CQ1", severity="warning", value=1.0,
+                           cause="incendio", detail="incendio (100%): Fire: smoke, carbon monoxide and a local rise of temperature")]
+
+    cfg = station_scenario.monitor
+    mon = Monitor(cfg, [m.id for m in station_scenario.layout.modules], 1)
+    mon.detectors = [Diagnosis.from_config("ml_diagnosis", {}, None, metric=None, targets=[])]
+    resp = Responder(cfg.playbooks, {a.id for a in station_scenario.layout.actuators},
+                     {frozenset((h.a, h.b)) for h in station_scenario.layout.hatches}, lambda a, **kw: None,
+                     {m.id for m in station_scenario.layout.modules})
+    acts, kinds = [], set()
+    for t in range(120):
+        em, _ = mon.step(SimpleNamespace(tick=SimpleNamespace(t_sim_s=float(t), hatches=(), npcs={})), [])
+        kinds |= {(e.kind, e.cause, e.alert_class) for e in em}
+        acts += resp.step(float(t), em)[0]
+    assert kinds == {("anomaly", "incendio", "caution")}
+    assert not acts and mon.mode == "alert"  # no fans off, no power cut, no extinguisher: the crew looks

@@ -21,7 +21,7 @@ classifier:
     depressurization:warning:perdita_prk: warning
     depressurization:critical:depress_rapida: emergency
     equipment:warning:portello_bloccato: warning
-    fire:critical:incendio: emergency
+    anomaly:warning:incendio: caution
     equipment:warning:degrado_cdra: caution
     equipment:warning:arresto_cdra: warning
     equipment:warning:guasto_riscaldatore_cdra: caution
@@ -551,7 +551,7 @@ diagnosis:
   perdita_prk: {emergency: depressurization, severity: warning, confirm_s: 3600.0, clear_s: 7200.0}
   depress_rapida: {emergency: depressurization, severity: critical, confirm_s: 60.0, clear_s: 120.0}
   portello_bloccato: {emergency: equipment, severity: warning, confirm_s: 600.0, clear_s: 1200.0}
-  incendio: {emergency: fire, severity: critical, confirm_s: 10.0, clear_s: 20.0}
+  incendio: {emergency: anomaly, severity: warning, confirm_s: 900.0, clear_s: 1800.0}
   degrado_cdra: {emergency: equipment, severity: warning, confirm_s: 3600.0, clear_s: 7200.0}
   arresto_cdra: {emergency: equipment, severity: warning, confirm_s: 1800.0, clear_s: 3600.0}
   guasto_riscaldatore_cdra: {emergency: equipment, severity: warning, confirm_s: 3600.0, clear_s: 7200.0}
