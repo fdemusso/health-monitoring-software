@@ -72,7 +72,8 @@ class Monitor:
         self._count = 0
         self._declared: list[MonitorEvent] = []  # events of manual alarms, flushed by the next step
         self._search: tuple[str, frozenset[str], frozenset[str]] | None = None  # a leak search is running: (its emergency, candidates, scope)
-        self._absorbed: list[_Track] = []  # tracks that turned out to be the event of another one: reported once more, as cleared
+        self._absorbed: list[tuple[_Track, str]] = []  # tracks that ended at once (the event of another one, a module closed off): reported once more, as cleared, with why
+        self._contained: set[str] = set()  # modules the crew has closed off for good: nothing in them is read any more
         self._explained: dict[str, float] = {}  # module -> until when a change made by the system itself explains the ML equipment diagnosis
         self.scores: dict[str, float] = {}  # score of each detector that has one (the ML ones), over its limit, after the last step
         self.mode: MonitorMode = "passive"  # state of the whole system after the last step
@@ -121,6 +122,15 @@ class Monitor:
         ``scope`` are the modules that shared it when the search started, ``candidates`` the ones that may still hold it."""
         self._search = (emergency_id, frozenset(candidates), frozenset(scope)) if emergency_id else None
 
+    def contain(self, modules: frozenset[str]) -> None:
+        """The crew has closed ``modules`` off for good (a sealed leak nobody patches): the detectors' signals about them are dropped from
+        now on, and the emergencies open there end at once (their ``clear_s`` can be half an hour, with the whole crew in alarm)."""
+        self._contained |= set(modules)
+        for key, tr in list(self._tracks.items()):
+            if tr.module_id in modules and tr.kind != "medical":
+                del self._tracks[key]
+                self._absorbed.append((tr, "the module is closed off"))
+
     def locate(self, emergency_id: str, module_id: str, unit: frozenset[str]) -> None:
         """The search ended: the event of ``emergency_id`` is in ``unit``. The emergency is about ``module_id`` from now on, unless
         it already names a module of the unit."""
@@ -134,7 +144,7 @@ class Monitor:
         tr = self._tracks.pop(key)
         other = self._tracks.pop((key[0], module_id, key[2]), None)
         if other is not None:
-            self._absorbed.append(other)
+            self._absorbed.append((other, "the same event as the one being searched"))
         tr.module_id = module_id
         self._tracks[(key[0], module_id, key[2])] = tr
 
@@ -166,7 +176,7 @@ class Monitor:
         alive = {(s.emergency, s.module_id, s.subject or "") for s in out}
         for k, other in list(self._tracks.items()):
             if other is not tr and other.kind == tr.kind and other.module_id in scope and not other.subject and k not in alive:
-                self._absorbed.append(self._tracks.pop(k))
+                self._absorbed.append((self._tracks.pop(k), "the same event as the one being searched"))
         return out + [s.model_copy(update={"module_id": tr.module_id}) for s in best.values()]
 
     def _timing(self, spec: DetectorSpec, signal: Signal | None = None) -> tuple[float, float]:
@@ -258,6 +268,8 @@ class Monitor:
                 else:
                     signals.append(s.model_copy(update={"emergency": spec.emergency, "severity": spec.severity}))
 
+        if self._contained:  # a module the crew has closed off is not read any more (a person in it would still be: a medical signal follows the person)
+            signals = [s for s in signals if s.emergency == "medical" or s.module_id not in self._contained]
         if self._search is not None:
             signals = self._follow(signals)
         if self.config.classifier.group_by == "connected":
@@ -303,9 +315,9 @@ class Monitor:
                 tr.evidence = s.evidence
 
         out: list[Emergency] = []
-        for tr in self._absorbed:  # it was the event of another emergency (a leak search said so): over at once
+        for tr, why in self._absorbed:  # it was the event of another emergency (a leak search said so), or its module is closed off: over at once
             events.append(MonitorEvent(t_s=t, kind="emergency_cleared", emergency_id=tr.id,
-                                       message=f"{tr.kind} cleared in {tr.module_id}: the same event as the one being searched"))
+                                       message=f"{tr.kind} cleared in {tr.module_id}: {why}"))
             out.append(self._emergency(tr, "cleared", t, False))
         self._absorbed = []
         for key, tr in list(self._tracks.items()):

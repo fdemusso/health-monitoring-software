@@ -33,6 +33,9 @@ class NPC:
                 return b
         return self.blocks[-1]  # tod_h == 24.0 can only come from float rounding
 
-    def update(self, tod_h: float, catalog: dict[str, ActivityClass], ref_mass_kg: float) -> None:
+    def update(self, tod_h: float, catalog: dict[str, ActivityClass], ref_mass_kg: float, avoid: dict[str, str] | None = None) -> None:
+        """``avoid``: modules the crew no longer enters (closed off after a leak) -> the module their work is carried out in instead."""
         self.block = self.override or self.block_at(tod_h)
+        if avoid and self.block.module in avoid:
+            self.block = self.block.model_copy(update={"module": avoid[self.block.module]})
         self.rates = rates_for(self.block, catalog, self.spec.body_mass_kg, ref_mass_kg)

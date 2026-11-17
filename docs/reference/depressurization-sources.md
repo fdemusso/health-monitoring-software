@@ -57,6 +57,12 @@ Crew `[ICES-2025-126]`:
   sealed (`seal_vehicle`, event `crew_sealed`), so it keeps its own air while the station loses its own;
 - the vehicle hatch stays closed in normal operations and opens only while someone goes through it.
 
+After the search has sealed the module the crew decides (`core/leakrecovery.py`): a volunteer patches the leak from inside (offered only
+while PIO2 >= 122 mmHg), or the module stays closed and the crew works around it, or, if the closed module cuts somebody off from the
+return vehicle, every hatch is opened and the crew evacuates through it. Measured on the station with USL at 0 kPa and its hatches opened:
+the rest of the station falls to ~85 kPa (PIO2 118-124 mmHg) for a few seconds while the volume equalizes, which is why the PBA is not
+modelled for the transit (ESTIMATE of the thresholds, to review with Mario).
+
 Not modelled: the PBA mask (7 minutes of oxygen), the fact that a hatch closed under a large pressure difference
 is hard to reopen, locating the leak with the HDI (here the leak check is enough).
 

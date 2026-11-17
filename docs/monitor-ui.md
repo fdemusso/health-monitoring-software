@@ -100,6 +100,17 @@ The procedure does not reopen by itself; if the emergency flares up again, a new
 * `Action.kind = "sensor"` (`command: substitute`, `target` = faulty sensor, `value_id` = substitute): from then on the control loops
   (CDRA, OGA...) read the substitute. `confirm` step with `on_timeout: discard`; it cancels itself when the emergency is closed.
 
+## Leak repair offer (`repair` action)
+
+When the leak search has sealed the leaking module, one crew member picked at random offers to go in and patch it. It is an ordinary
+`pending_actions` entry with `action.kind: "repair"`, `action.target` = the sealed module, `action.value_id` = who volunteers and
+`action.reason` = "cmd wants to repair the leak in USL: accept or refuse" (show it as is). Accept = `approve_action`, refuse =
+`reject_action`; no answer within `deadline_s` (300 s) counts as a refusal (`on_timeout: discard`). The offer is withdrawn (an
+`action_rejected` event by the system) if the air of the module can no longer be breathed first. Events: `crew_volunteers` (the offer),
+`crew_repairing` / `crew_repaired` (accepted), then either `crew_contained` (the module stays closed, the crew works around it; its
+emergency ends with "the module is closed off") or `crew_evacuating` (the closed module cuts somebody off from the lifeboat: every
+hatch opens and the crew leaves).
+
 ## History for the charts (`history`) and backend start
 
 Right after `hello` the backend sends ONCE `{"type": "history", "samples": [{"t_sim_s", "npcs", "modules"}, ...]}`: the last 6 simulated

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
 
-from ares3.schemas.monitor import MODULE_TEMPLATE, SUBJECT_TEMPLATE, ActionSpec, Playbook
+from ares3.schemas.monitor import MODULE_TEMPLATE, SUBJECT_TEMPLATE, ActionKind, ActionSpec, Playbook
 from ares3.sdk.types import Action, Emergency, MonitorEvent, PendingAction
 
 Guard = Callable[..., str | None]  # (action, also_closed=...) -> the reason to block an action, or None
@@ -56,6 +56,20 @@ class Responder:
         if action_id not in self._pending:
             raise KeyError(f"no pending action {action_id}")
         self._rejected[action_id] = by
+
+    def propose(self, t: float, emergency_id: str, kind: ActionKind, target: str, command: str, *, value_id: str | None = None,
+                reason: str = "", confirm_s: float = 300.0, events: list[MonitorEvent]) -> str:
+        """A request that is not a step of a playbook (the crew's offer to patch a sealed module, ``core/leakrecovery.py``): it waits for
+        an answer like any ``confirm`` step and is DISCARDED when nobody answers. Returns the action id; ``outcome`` says how it ended."""
+        self._n += 1
+        spec = ActionSpec(do=kind, target=target, command=command, value_id=value_id, level="confirm", confirm_timeout_s=confirm_s,
+                          on_timeout="discard", reason=reason)
+        action = Action(id=f"a{self._n}", emergency_id=emergency_id, kind=kind, target=target, command=command, value_id=value_id,
+                        level="confirm", reason=reason)
+        self._pending[action.id] = (PendingAction(action=action, t_proposed_s=t, deadline_s=t + confirm_s, on_timeout="discard"), spec)
+        events.append(MonitorEvent(t_s=t, kind="action_proposed", emergency_id=emergency_id, action_id=action.id,
+                                   message=f"proposed: {self._describe(action)} (confirm within {confirm_s:.0f} s)"))
+        return action.id
 
     @property
     def pending(self) -> tuple[PendingAction, ...]:
@@ -184,7 +198,7 @@ class Responder:
     def _unknown_target(self, a: Action) -> str | None:
         if a.kind == "actuator" and a.target not in self.actuators:
             return f"no actuator {a.target}"
-        if a.kind in ("ventilation", "extinguish", "power") and a.target not in self.modules:
+        if a.kind in ("ventilation", "extinguish", "power", "repair") and a.target not in self.modules:
             return f"no module {a.target}"
         if a.kind == "sensor":
             if a.target not in self.sensors:

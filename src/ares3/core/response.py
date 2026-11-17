@@ -81,6 +81,7 @@ class CrewResponse:
         self._sealed_since: dict[str, float] = {}  # module with a toxic release -> since when it is sealed off
         self._secured: set[str] = set()
         self._repaired: set[str] = set()
+        self._evacuate_why: str | None = None  # the leak recovery found the return vehicle cut off: everyone goes, whatever TRes says
 
     # ---- helpers ---------------------------------------------------------------------------------
     def _graph(self, tick: SimulationTick) -> dict[str, set[str]]:
@@ -154,6 +155,7 @@ class CrewResponse:
     def _reset(self) -> None:
         self._alarm_t = self._clear_t = self._haven = self._gathered_at = self._acting = None
         self._evacuating = self._sealed = False
+        self._evacuate_why = None
         self._sealed_since.clear()
         self._secured.clear()
         self._react_at.clear()
@@ -207,9 +209,19 @@ class CrewResponse:
             (out.leak_repairs if leak(em) else out.repairs).append(em.module_id)
 
     # ---- one tick --------------------------------------------------------------------------------
-    def step(self, t: float, tick: SimulationTick, fires: dict[str, float | None] | None = None) -> CrewOrders:
-        """``fires``: modules where a fire burns now -> when the extinguisher was last discharged there (None: not yet)."""
-        fires = fires or {}
+    def step(self, t: float, tick: SimulationTick, fires: dict[str, float | None] | None = None, *,
+             volunteers: dict[str, ActivityBlock] | None = None, evacuate: str | None = None) -> CrewOrders:
+        """``fires``: modules where a fire burns now -> when the extinguisher was last discharged there (None: not yet). ``volunteers``: orders
+        of the crew members who went to patch a leak (core/leakrecovery.py), over every other order; ``evacuate``: why everyone must go to
+        the return vehicle (latched until the all-clear, like the evacuation for TRes)."""
+        if evacuate and self._evacuate_why is None:
+            self._evacuate_why = evacuate
+        out = self._step(t, tick, fires or {})
+        for nid, block in (volunteers or {}).items():
+            out.orders[nid], out.phases[nid] = block, "repair"
+        return out
+
+    def _step(self, t: float, tick: SimulationTick, fires: dict[str, float | None]) -> CrewOrders:
         out = CrewOrders()
         active: list[Emergency] = [e for e in tick.emergencies if e.state == "confirmed" and e.severity == "critical"
                                    and e.kind in self.cfg.gather_on]
@@ -256,6 +268,9 @@ class CrewResponse:
                                                        message=f"the engineer, in protective equipment, secures the source in {e.module_id}"))
                 else:
                     self._sealed_since.pop(e.module_id, None)
+            if not self._evacuating and self._evacuate_why is not None:
+                self._evacuating = True
+                out.events.append(MonitorEvent(t_s=t, kind="crew_evacuating", emergency_id=active[0].id, message=self._evacuate_why))
             failed = next((m for m in sorted(hazards) if fires.get(m) is not None and t - fires[m] >= self.cfg.fire_evacuate_s), None)
             if not self._evacuating and failed is not None:
                 self._evacuating = True

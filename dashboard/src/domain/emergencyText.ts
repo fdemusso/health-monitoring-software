@@ -76,6 +76,7 @@ const EVENT_LABEL: Record<MonitorEvent['kind'], string> = {
   crew_alerted: 'Crew alerted', crew_gathered: 'Crew gathered', crew_evacuating: 'Evacuation',
   crew_assisting: 'Assisting', crew_command_passed: 'Command handed over', crew_stood_down: 'Stand down',
   crew_repairing: 'Repairing', crew_repaired: 'Repaired', crew_sealed: 'Lifeboat sealed',
+  crew_volunteers: 'Volunteer for the repair', crew_contained: 'Module closed off',
   leak_search_started: 'Leak search', leak_cut: 'Leak search: hatch cut', leak_located: 'Leak located',
   mode_changed: 'Alert level changed', procedure_started: 'Procedure started', step_done: 'Step done',
   step_failed: 'Step failed', procedure_done: 'Procedure done', procedure_escalated: 'Procedure escalated',

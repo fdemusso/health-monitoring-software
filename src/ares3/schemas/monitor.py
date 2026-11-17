@@ -25,8 +25,9 @@ AlertClass = Literal["emergency", "warning", "caution", "advisory"]
 MonitorMode = Literal["passive", "alert", "reaction"]
 CrewRole = Literal["incident_commander", "systems", "medical", "sensing"]
 # ``power`` cuts / restores the electrical supply of a module (the ISS answers smoke by removing power from the racks [R3]);
-# ``sensor`` makes the control loops read a redundant sensor instead of a faulty one ("substitute")
-ActionKind = Literal["actuator", "hatch", "announce", "ventilation", "extinguish", "power", "sensor"]
+# ``sensor`` makes the control loops read a redundant sensor instead of a faulty one ("substitute"); ``repair`` is a crew member's offer to
+# patch the leak of a sealed module (core/leakrecovery.py: ``value_id`` is who volunteers, the crew answers accept / refuse)
+ActionKind = Literal["actuator", "hatch", "announce", "ventilation", "extinguish", "power", "sensor", "repair"]
 ActionLevel = Literal["auto", "confirm"]
 OnTimeout = Literal["execute", "discard"]
 
@@ -221,6 +222,16 @@ class CrewResponseConfig(BaseModel):
     # the NPC with the step's role closes the ``instruction`` / ``question`` steps of a procedure after its ``duration_s`` when
     # nobody from the UI has: runs without a UI stay complete (and the decisions of the crew end up in the log)
     npc_follows_procedures: bool = True
+    # A leak that the search has sealed in its module (core/leakrecovery.py): a crew member picked at random offers to go in and patch it
+    # (the crew accepts or refuses on screen; no answer in ``repair_offer_s`` is a refusal). Refused: the crew stays on the station and works
+    # around the closed module if every member can still reach the return vehicle, else all the hatches are opened and the crew evacuates.
+    leak_repair: bool = True
+    repair_offer_s: float = Field(default=300.0, gt=0)
+    # time to patch a breach from inside, with the module open to the station (ESTIMATE: the ISS Zvezda leaks took days, a breach found at once is a patch)
+    repair_breach_s: float = Field(default=600.0, gt=0)
+    # nobody goes into a sealed module whose air is below this inspired O2 (NASA-STD-3001 hypoxia limit of the ISS profile [F47]): no breathing
+    # apparatus is modelled (docs/reference/depressurization-sources.md)
+    repair_min_pio2_mmhg: float = Field(default=122.0, gt=0)
 
 
 class MonitorConfig(BaseModel):

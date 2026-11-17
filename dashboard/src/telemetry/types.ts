@@ -179,7 +179,7 @@ export interface Emergency {
 export interface Action {
   id: string;
   emergency_id: string;
-  kind: 'actuator' | 'hatch' | 'announce' | 'ventilation' | 'extinguish' | 'power' | 'sensor';
+  kind: 'actuator' | 'hatch' | 'announce' | 'ventilation' | 'extinguish' | 'power' | 'sensor' | 'repair';
   /** Already resolved: an actuator id, `a:b` for a hatch, a module id. */
   target: string;
   command: string;
@@ -251,7 +251,7 @@ export interface MonitorEvent {
     | 'action_executed' | 'action_proposed' | 'action_approved' | 'action_rejected'
     | 'action_expired_executed' | 'action_expired_discarded' | 'action_blocked'
     | 'crew_alerted' | 'crew_gathered' | 'crew_evacuating' | 'crew_assisting' | 'crew_command_passed'
-    | 'crew_stood_down' | 'crew_repairing' | 'crew_repaired' | 'crew_sealed'
+    | 'crew_stood_down' | 'crew_repairing' | 'crew_repaired' | 'crew_sealed' | 'crew_volunteers' | 'crew_contained'
     | 'leak_search_started' | 'leak_cut' | 'leak_located'
     | 'mode_changed' | 'procedure_started' | 'step_done' | 'step_failed' | 'procedure_done' | 'procedure_escalated';
   message: string;

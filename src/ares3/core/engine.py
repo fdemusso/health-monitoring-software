@@ -29,6 +29,7 @@ from .alarms import AlarmMonitor
 from .clock import SimClock
 from .constants import SPECIES
 from .faults import FaultInjector, label_row
+from .leakrecovery import LeakRecovery
 from .leaksearch import SEARCH, SEARCH_REASON, LeakSearch
 from .metabolism import build_catalog
 from .monitor import Monitor
@@ -96,6 +97,10 @@ class Engine:
         cr = scenario.monitor.crew_response
         self.crew_response = (CrewResponse(cr, scenario.crew.members, scenario.layout.modules, sf.seed)
                               if cr is not None else None)
+        vehicles = {m.id for m in scenario.layout.modules if m.return_vehicle}
+        self.recovery = (LeakRecovery(cr, scenario.crew.members, [(h.a, h.b) for h in scenario.layout.hatches], vehicles, sf.seed)
+                         if cr is not None and cr.leak_repair else None)  # what the crew does with a leak the search has sealed
+        self._avoid: dict[str, str] = {}  # modules the crew has closed off for good -> where the work that needed them is done
         self._orders: dict = {}  # emergency orders per NPC, applied at the next tick
         self._crew_roles: dict[str, str] = {}
         self._crew_phases: dict[str, str] = {}
@@ -137,7 +142,7 @@ class Engine:
     # ---- helpers ------------------------------------------------------------------------------
     def _seed_npcs(self) -> None:
         for npc in self.npcs.values():
-            npc.update(self.clock.time_of_day_h, self.catalog, self.env.reference_body_mass_kg)
+            npc.update(self.clock.time_of_day_h, self.catalog, self.env.reference_body_mass_kg, self._avoid)
             self.world.modules[npc.block.module].occupants.append(npc.id)
         tick = self._snapshot(active_faults=())
         for npc in self.npcs.values():
@@ -259,7 +264,7 @@ class Engine:
 
         for npc in self.npcs.values():  # 2
             npc.override = self._orders.get(npc.id)
-            npc.update(self.clock.time_of_day_h, self.catalog, self.env.reference_body_mass_kg)
+            npc.update(self.clock.time_of_day_h, self.catalog, self.env.reference_body_mass_kg, self._avoid)
             w.modules[npc.block.module].occupants.append(npc.id)
 
         for npc in self.npcs.values():  # 3: crew exchange
@@ -368,8 +373,16 @@ class Engine:
                               (*monitor_events, *response_events, *proc_events), self.responder.pending, self.monitor.mode, procs, self.monitor.scores)
         if self.crew_response is not None:  # orders take effect on the next tick, like every command
             fires = {m: self._extinguished_t.get(m) for f in active if f.type == "fire" for m in f.targets}
-            crew = self.crew_response.step(t, tick, fires)
+            rec = self.recovery.step(t, tick, self.leak_search.located, self.responder) if self.recovery is not None else None
+            crew = self.crew_response.step(t, tick, fires, volunteers=rec.orders if rec else None, evacuate=rec.evacuate if rec else None)
             self._orders, self._crew_roles, self._crew_phases = crew.orders, crew.roles, crew.phases
+            if rec is not None:
+                self._queued_hatches += [(a, b, True) for a, b in rec.open_hatches]
+                for unit, stand_in in rec.contain:  # left closed for good: no power, no reading, and the schedules go elsewhere
+                    for mid in unit:
+                        self._queued_power.append((mid, False))
+                        self._avoid[mid] = stand_in
+                    self.monitor.contain(unit)
             for action_id, by in crew.approvals:
                 self.responder.approve(action_id, by)
             self._queued_hatches += [(a, b, True) for a, b in crew.open_hatches]
@@ -378,8 +391,8 @@ class Engine:
                 for mid in (a, b):
                     if self.world.modules[mid].spec.return_vehicle:
                         self._vehicle_settle[mid] = t + VEHICLE_SETTLE_S
-            events = list(crew.events)
-            for mid in crew.leak_repairs:  # the engineer patches the hole: the leak stops
+            events = [*crew.events, *(rec.events if rec else ())]
+            for mid in [*crew.leak_repairs, *(rec.repairs if rec else ())]:  # the engineer patches the hole: the leak stops
                 # through open hatches every module falls alike: the module the monitor names is a guess, and the time the engineer
                 # takes (``repair_leak_s``) is for FINDING the hole in the air that falls together, then patching it
                 group = self._open_group(mid)
