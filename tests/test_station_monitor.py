@@ -104,3 +104,35 @@ def test_a_fire_seen_only_by_the_ml_opens_a_caution_not_the_fire_playbook(statio
         acts += resp.step(float(t), em)[0]
     assert kinds == {("anomaly", "incendio", "caution")}
     assert not acts and mon.mode == "alert"  # no fans off, no power cut, no extinguisher: the crew looks
+
+
+def test_a_diagnosis_that_names_the_cause_replaces_the_crew_baseline_and_a_rule_still_wins(station_scenario):
+    """The monitor keeps the cause of the detector listed first. The crew baseline names none ("out of their own baseline"), so it
+    is listed after the diagnosis: before, it came first and an atrial fibrillation stayed `crew_baseline` for ever. A rule that names
+    a cause (SpO2 -> hypoxia) is still listed before both."""
+    from types import SimpleNamespace
+
+    from ares3.core.monitor import Monitor
+    from ares3.sdk import BaseDetector, Signal
+
+    class Fake(BaseDetector):
+        since = 0
+
+        def detect(self, ctx, observations):
+            if ctx.tick.t_sim_s < self.since:
+                return []
+            kind = "anomaly" if self.id == "ml_diagnosis" else "medical"  # the diagnoser's signal; the table says what it opens
+            cause = {"ml_crew_slow": "crew_baseline", "ml_diagnosis": "atrial_fibrillation_suspected"}.get(self.id)
+            return [Signal(detector_id=self.id, emergency=kind, module_id="USL", severity="warning", subject="eng", value=1.0, cause=cause)]
+
+    fakes = {i: Fake.from_config(i, {}, None, metric=None, targets=[]) for i in ("low_spo2", "ml_diagnosis", "ml_crew_slow")}
+    fakes["ml_diagnosis"].since, fakes["low_spo2"].since = 100, 200
+    mon = Monitor(station_scenario.monitor, [m.id for m in station_scenario.layout.modules], 1, ["eng"])
+    mon.detectors = list(fakes.values())
+    causes = {}
+    for t in range(260):
+        em, _ = mon.step(SimpleNamespace(tick=SimpleNamespace(t_sim_s=float(t), hatches=(), npcs={})), [])
+        causes[t] = next(e.cause for e in em if e.kind == "medical")
+    assert causes[50] == "crew_baseline"
+    assert causes[150] == "atrial_fibrillation_suspected"  # the diagnosis names it
+    assert causes[250] == "hypoxia"  # a rule that names a cause wins over the ML

@@ -468,7 +468,8 @@ def diagnosis_table() -> str:
 def ml_detectors() -> str:
     """The ML detectors of the station, listed LAST so that a rule that names a cause (SpO2 -> hypoxia) wins over them.
     Stage A: one anomaly detector per subsystem of tools/ml/groups.yaml (tools/ml/train_anomaly.py, models/station_v1/), no playbook:
-    the system goes to ALERT. Stage B: one diagnosis detector (tools/ml/train_diagnoser.py) whose table is `diagnosis`."""
+    the system goes to ALERT. Stage B: one diagnosis detector (tools/ml/train_diagnoser.py) whose table is `diagnosis`. The crew baseline
+    comes last: it names no cause, and the monitor keeps the cause of the detector listed first."""
     groups = yaml.safe_load((ROOT / "tools" / "ml" / "groups.yaml").read_text(encoding="utf-8"))
     lines = ["  # Stage A (ML, unsupervised, trained on nominal days only): is something abnormal in this subsystem? One PCA per subsystem on",
              "  # features of the sensed values (plugins/monitor/ml/features.py); the score is T2 / SPE over the limit learned on separate",
@@ -477,19 +478,21 @@ def ml_detectors() -> str:
     for g in groups:
         lines.append(f'  - {{id: ml_{g}, kind: "ares3.plugins.monitor.ml.anomaly:AnomalyDetector", emergency: anomaly, severity: warning,\n'
                      f'     params: {{model: "models/station_v1/detector_{g}.joblib"}}, confirm_s: 900, clear_s: 1800}}')
+    lines += ["  # Stage B (ML, supervised on the labelled fault catalog): WHICH fault, where, how sure and why. One classifier per family",
+              "  # (physical / actuator / sensor / medical); the probability must reach min_proba (the medical classes have their own, tuned on",
+              "  # validation). The MEDICAL family speaks only while the crew baseline below flags somebody, and names that person (gate_board):",
+              "  # the baseline knows who, the diagnosis knows what. What it opens is in the `diagnosis` table below.",
+              '  - {id: ml_diagnosis, kind: "ares3.plugins.monitor.ml.diagnoser:DiagnosisDetector", emergency: diagnosis,',
+              f'     params: {{model: "models/station_v2/diagnoser.joblib", min_proba: {DIAGNOSIS_MIN_PROBA}, gate_board: crew}}}}']
     lines += ["  # Crew stage A (ML, tools/ml/train_crew.py, models/station_v2/): each person's vitals against what the programme of the day predicts",
               "  # (plugins/monitor/ml/crew_baseline.py). slow: the smoothed statistic over its limit for 10 min; fast: the heart rate far from the expected",
-              "  # one for 2 min (an acute arrhythmia). They publish who they flag on the board `crew`, which the medical diagnosis below reads.",
+              "  # one for 2 min (an acute arrhythmia). They publish who they flag on the board `crew`, which the medical diagnosis above reads.",
+              "  # They name NO cause (`crew_baseline`), so they come after the diagnosis: the monitor keeps the cause of the detector listed",
+              "  # first, and a diagnosis that names one (atrial fibrillation, fever, ...) must replace \"out of their own baseline\".",
               '  - {id: ml_crew_slow, kind: "ares3.plugins.monitor.ml.crew_baseline:CrewBaselineDetector", emergency: medical, severity: warning,',
               '     params: {model: "models/station_v2/crew_baseline.joblib", mode: slow, board: crew}, confirm_s: 600, clear_s: 1200}',
               '  - {id: ml_crew_fast, kind: "ares3.plugins.monitor.ml.crew_baseline:CrewBaselineDetector", emergency: medical, severity: warning,',
               '     params: {model: "models/station_v2/crew_baseline.joblib", mode: fast, board: crew}, confirm_s: 120, clear_s: 600}']
-    lines += ["  # Stage B (ML, supervised on the labelled fault catalog): WHICH fault, where, how sure and why. One classifier per family",
-              "  # (physical / actuator / sensor / medical); the probability must reach min_proba (the medical classes have their own, tuned on",
-              "  # validation). The MEDICAL family speaks only while the crew baseline above flags somebody, and names that person (gate_board):",
-              "  # the baseline knows who, the diagnosis knows what. What it opens is in the `diagnosis` table below.",
-              '  - {id: ml_diagnosis, kind: "ares3.plugins.monitor.ml.diagnoser:DiagnosisDetector", emergency: diagnosis,',
-              f'     params: {{model: "models/station_v2/diagnoser.joblib", min_proba: {DIAGNOSIS_MIN_PROBA}, gate_board: crew}}}}']
     return "\n".join(lines) + "\n"
 
 

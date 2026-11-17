@@ -252,19 +252,21 @@ detectors:
      params: {model: "models/station_v1/detector_thermal_humidity.joblib"}, confirm_s: 900, clear_s: 1800}
   - {id: ml_ventilation, kind: "ares3.plugins.monitor.ml.anomaly:AnomalyDetector", emergency: anomaly, severity: warning,
      params: {model: "models/station_v1/detector_ventilation.joblib"}, confirm_s: 900, clear_s: 1800}
+  # Stage B (ML, supervised on the labelled fault catalog): WHICH fault, where, how sure and why. One classifier per family
+  # (physical / actuator / sensor / medical); the probability must reach min_proba (the medical classes have their own, tuned on
+  # validation). The MEDICAL family speaks only while the crew baseline below flags somebody, and names that person (gate_board):
+  # the baseline knows who, the diagnosis knows what. What it opens is in the `diagnosis` table below.
+  - {id: ml_diagnosis, kind: "ares3.plugins.monitor.ml.diagnoser:DiagnosisDetector", emergency: diagnosis,
+     params: {model: "models/station_v2/diagnoser.joblib", min_proba: 0.9, gate_board: crew}}
   # Crew stage A (ML, tools/ml/train_crew.py, models/station_v2/): each person's vitals against what the programme of the day predicts
   # (plugins/monitor/ml/crew_baseline.py). slow: the smoothed statistic over its limit for 10 min; fast: the heart rate far from the expected
-  # one for 2 min (an acute arrhythmia). They publish who they flag on the board `crew`, which the medical diagnosis below reads.
+  # one for 2 min (an acute arrhythmia). They publish who they flag on the board `crew`, which the medical diagnosis above reads.
+  # They name NO cause (`crew_baseline`), so they come after the diagnosis: the monitor keeps the cause of the detector listed
+  # first, and a diagnosis that names one (atrial fibrillation, fever, ...) must replace "out of their own baseline".
   - {id: ml_crew_slow, kind: "ares3.plugins.monitor.ml.crew_baseline:CrewBaselineDetector", emergency: medical, severity: warning,
      params: {model: "models/station_v2/crew_baseline.joblib", mode: slow, board: crew}, confirm_s: 600, clear_s: 1200}
   - {id: ml_crew_fast, kind: "ares3.plugins.monitor.ml.crew_baseline:CrewBaselineDetector", emergency: medical, severity: warning,
      params: {model: "models/station_v2/crew_baseline.joblib", mode: fast, board: crew}, confirm_s: 120, clear_s: 600}
-  # Stage B (ML, supervised on the labelled fault catalog): WHICH fault, where, how sure and why. One classifier per family
-  # (physical / actuator / sensor / medical); the probability must reach min_proba (the medical classes have their own, tuned on
-  # validation). The MEDICAL family speaks only while the crew baseline above flags somebody, and names that person (gate_board):
-  # the baseline knows who, the diagnosis knows what. What it opens is in the `diagnosis` table below.
-  - {id: ml_diagnosis, kind: "ares3.plugins.monitor.ml.diagnoser:DiagnosisDetector", emergency: diagnosis,
-     params: {model: "models/station_v2/diagnoser.joblib", min_proba: 0.9, gate_board: crew}}
 
 # NPC reaction: ISS Warn -> Gather -> Work. Roles/succession by crew PROFILE. Timings are ESTIMATES.
 crew_response:
