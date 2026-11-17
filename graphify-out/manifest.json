@@ -15,34 +15,29 @@
     "semantic_hash": "029f4905006c1fffd96bc863e2d98d3e"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\package.json": {
-    "mtime": 1794649792.998234,
-    "ast_hash": "126f67be9abb4a1136bae30fba615605",
-    "semantic_hash": "126f67be9abb4a1136bae30fba615605"
-  },
-  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\App.tsx": {
-    "mtime": 1790943633.0,
-    "ast_hash": "cc2d27ab86eb7bf11cab50e70fac54a4",
-    "semantic_hash": "cc2d27ab86eb7bf11cab50e70fac54a4"
+    "mtime": 1794767905.6950872,
+    "ast_hash": "8fc32fbfd159c91a68a62750e732d5f1",
+    "semantic_hash": "8fc32fbfd159c91a68a62750e732d5f1"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\BodyHologram\\BodyHologram.tsx": {
-    "mtime": 1790942817.0,
-    "ast_hash": "713adc212ce939795f4dc20e40315e54",
-    "semantic_hash": "713adc212ce939795f4dc20e40315e54"
+    "mtime": 1794746546.83222,
+    "ast_hash": "bcc6842262db6aa2132509718cd67681",
+    "semantic_hash": "bcc6842262db6aa2132509718cd67681"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\BodyHologram\\BodyHologram.types.ts": {
-    "mtime": 1790943625.0,
-    "ast_hash": "1b20f041a30ed2b215a05558b534f53e",
-    "semantic_hash": "1b20f041a30ed2b215a05558b534f53e"
+    "mtime": 1794767905.7072475,
+    "ast_hash": "55b05f79d9a91c978df826329080c643",
+    "semantic_hash": "55b05f79d9a91c978df826329080c643"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\BodyHologram\\index.ts": {
-    "mtime": 1790943610.0,
-    "ast_hash": "85d9862ed70b4dc55e2739762e7414d7",
-    "semantic_hash": "85d9862ed70b4dc55e2739762e7414d7"
+    "mtime": 1794767905.7087862,
+    "ast_hash": "f932ed250f276f2b3b90ac050280d67b",
+    "semantic_hash": "f932ed250f276f2b3b90ac050280d67b"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\BodyHologram\\organVisuals.ts": {
-    "mtime": 1790942733.0,
-    "ast_hash": "03d94338ea4b88070e4dd69548403001",
-    "semantic_hash": "03d94338ea4b88070e4dd69548403001"
+    "mtime": 1794746546.83222,
+    "ast_hash": "506b3139590453cd30866401e611e654",
+    "semantic_hash": "506b3139590453cd30866401e611e654"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\BodyHologram\\useBodyHologram.ts": {
     "mtime": 1790943621.0,
@@ -53,11 +48,6 @@
     "mtime": 1790942745.0,
     "ast_hash": "00c2457d5c17cddfb511c09838c0d944",
     "semantic_hash": "00c2457d5c17cddfb511c09838c0d944"
-  },
-  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\index.ts": {
-    "mtime": 1790943614.0,
-    "ast_hash": "8007a9a8f99796c91a5fe81969a42218",
-    "semantic_hash": "8007a9a8f99796c91a5fe81969a42218"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\data\\anatomy.json": {
     "mtime": 1790940951.0,
@@ -70,9 +60,9 @@
     "semantic_hash": "7335d6ff54489f032099da79833afdf3"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\main.tsx": {
-    "mtime": 1790940556.0,
-    "ast_hash": "787e5a07efeb2bf6209d5937195f2f68",
-    "semantic_hash": "787e5a07efeb2bf6209d5937195f2f68"
+    "mtime": 1794846928.9491627,
+    "ast_hash": "5b29ba3432a9ebb70a2c250c38605bd9",
+    "semantic_hash": "5b29ba3432a9ebb70a2c250c38605bd9"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\telemetry\\contracts.ts": {
     "mtime": 1794649811.4014523,
@@ -80,29 +70,29 @@
     "semantic_hash": "7c5120f9246657f626e2fc0eff0e6d3a"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\telemetry\\index.ts": {
-    "mtime": 1794649812.3561258,
-    "ast_hash": "9ae55aace4e33009665556b4b08992fe",
-    "semantic_hash": "9ae55aace4e33009665556b4b08992fe"
+    "mtime": 1794771100.2899902,
+    "ast_hash": "a5529e2f5f001bc10e1d4cb538c5121b",
+    "semantic_hash": "a5529e2f5f001bc10e1d4cb538c5121b"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\telemetry\\types.ts": {
-    "mtime": 1794649807.7274363,
-    "ast_hash": "812f07ad11e16d8b55d7d63f109974dc",
-    "semantic_hash": "812f07ad11e16d8b55d7d63f109974dc"
+    "mtime": 1794850107.6977062,
+    "ast_hash": "051f28154b0f7bd9dd44af0a6ff2f55e",
+    "semantic_hash": "051f28154b0f7bd9dd44af0a6ff2f55e"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\types\\anatomy.ts": {
-    "mtime": 1790942752.0,
-    "ast_hash": "29988bcfc594c61c786694a423f88946",
-    "semantic_hash": "29988bcfc594c61c786694a423f88946"
+    "mtime": 1794767905.7494216,
+    "ast_hash": "7a76050d7136e6c4a6bf87ebf61476d8",
+    "semantic_hash": "7a76050d7136e6c4a6bf87ebf61476d8"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\tsconfig.app.json": {
-    "mtime": 1790940556.0,
-    "ast_hash": "5f2dafd737dea8a4ddcbb10f5113ac5a",
-    "semantic_hash": "5f2dafd737dea8a4ddcbb10f5113ac5a"
+    "mtime": 1794746546.8709848,
+    "ast_hash": "36d89e958533f532f4a10d6a2ef11640",
+    "semantic_hash": "36d89e958533f532f4a10d6a2ef11640"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\tsconfig.json": {
-    "mtime": 1790940556.0,
-    "ast_hash": "a3d39fa780ebff65444de257f291ce6c",
-    "semantic_hash": "a3d39fa780ebff65444de257f291ce6c"
+    "mtime": 1794746546.8714907,
+    "ast_hash": "7a6cce9e183a194b0d2e89e795c76f3e",
+    "semantic_hash": "7a6cce9e183a194b0d2e89e795c76f3e"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\tsconfig.node.json": {
     "mtime": 1790940556.0,
@@ -115,9 +105,9 @@
     "semantic_hash": "b99165c3a51ae1cdcb74bbed9e043939"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\vite.config.ts": {
-    "mtime": 1790940556.0,
-    "ast_hash": "5d54447744c19ccd28638a5c668d15ea",
-    "semantic_hash": "5d54447744c19ccd28638a5c668d15ea"
+    "mtime": 1794769466.5944557,
+    "ast_hash": "3897b801bab89874a34e9f69decac4fb",
+    "semantic_hash": "3897b801bab89874a34e9f69decac4fb"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\__init__.py": {
     "mtime": 1794647632.1229992,
@@ -125,9 +115,9 @@
     "semantic_hash": "9cf6aa54a2d126f11be36ab21a356b95"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\cli.py": {
-    "mtime": 1794647913.0843432,
-    "ast_hash": "f7ca50f41194142f92e2ef60f047e010",
-    "semantic_hash": "f7ca50f41194142f92e2ef60f047e010"
+    "mtime": 1794850931.8986433,
+    "ast_hash": "e0e46600ce48ab9a29b2b408490b68a9",
+    "semantic_hash": "e0e46600ce48ab9a29b2b408490b68a9"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\core\\__init__.py": {
     "mtime": 1794647906.150183,
@@ -135,9 +125,9 @@
     "semantic_hash": "a801b1c3eac07d83eabdca1f977b12a0"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\core\\alarms.py": {
-    "mtime": 1794647826.6636596,
-    "ast_hash": "77744eb70aa9eefe2a88d03b555632b5",
-    "semantic_hash": "77744eb70aa9eefe2a88d03b555632b5"
+    "mtime": 1794709081.9003477,
+    "ast_hash": "9e1389509477948e0dc1edf548148684",
+    "semantic_hash": "9e1389509477948e0dc1edf548148684"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\core\\clock.py": {
     "mtime": 1794647641.4882321,
@@ -150,14 +140,14 @@
     "semantic_hash": "885029d8647813831f193daae252253b"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\core\\engine.py": {
-    "mtime": 1794648130.116137,
-    "ast_hash": "390a6babf5b6a4ca4362df3dc0db3110",
-    "semantic_hash": "390a6babf5b6a4ca4362df3dc0db3110"
+    "mtime": 1794863272.0852718,
+    "ast_hash": "bcf4e51646b6850a071e9d3f44672017",
+    "semantic_hash": "bcf4e51646b6850a071e9d3f44672017"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\core\\faults.py": {
-    "mtime": 1794647822.4492798,
-    "ast_hash": "c448d1b23c30d9591d4ce572527b0e94",
-    "semantic_hash": "c448d1b23c30d9591d4ce572527b0e94"
+    "mtime": 1794708434.4690056,
+    "ast_hash": "3d4b37b34f3664edb7c78e159176b127",
+    "semantic_hash": "3d4b37b34f3664edb7c78e159176b127"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\core\\metabolism.py": {
     "mtime": 1794647788.7711315,
@@ -165,9 +155,9 @@
     "semantic_hash": "620e18ed0fc8904cdfa8916920ee3e3a"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\core\\npc.py": {
-    "mtime": 1794647791.672733,
-    "ast_hash": "f5dfc9f32b758c8d43c43630999067e4",
-    "semantic_hash": "f5dfc9f32b758c8d43c43630999067e4"
+    "mtime": 1794677481.1235578,
+    "ast_hash": "f778e1e8e40f00c1f447c00221634d85",
+    "semantic_hash": "f778e1e8e40f00c1f447c00221634d85"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\core\\rng.py": {
     "mtime": 1794647638.6905377,
@@ -175,9 +165,9 @@
     "semantic_hash": "164ef60372d631a071f7df2250200513"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\core\\world.py": {
-    "mtime": 1794647942.7498043,
-    "ast_hash": "e4a6c3514049f22e9ec3a7199c9afac2",
-    "semantic_hash": "e4a6c3514049f22e9ec3a7199c9afac2"
+    "mtime": 1794708889.1657877,
+    "ast_hash": "cbfda6474aad711a556cde25e8a51f0d",
+    "semantic_hash": "cbfda6474aad711a556cde25e8a51f0d"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\export\\__init__.py": {
     "mtime": 1794648437.689316,
@@ -210,9 +200,9 @@
     "semantic_hash": "92d3b2d342ded1978120324ee21b00f4"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\plugins\\physiology\\baseline.py": {
-    "mtime": 1794648409.0418139,
-    "ast_hash": "5da27dbe0cdfbc863fb093899427978b",
-    "semantic_hash": "5da27dbe0cdfbc863fb093899427978b"
+    "mtime": 1794850905.271162,
+    "ast_hash": "bc41159f26d857c910b8a0758297b505",
+    "semantic_hash": "bc41159f26d857c910b8a0758297b505"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\plugins\\sensors\\__init__.py": {
     "mtime": 1794647866.886809,
@@ -220,59 +210,59 @@
     "semantic_hash": "3fa9204693c08f5e97f1691e6bc1fb0e"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\plugins\\sensors\\standard.py": {
-    "mtime": 1794648406.6102293,
-    "ast_hash": "6bc46a0cb06f23eb4f0ab13df648fabd",
-    "semantic_hash": "6bc46a0cb06f23eb4f0ab13df648fabd"
+    "mtime": 1794679571.0872216,
+    "ast_hash": "d8e2b2b89000b23419dba505c13630cd",
+    "semantic_hash": "d8e2b2b89000b23419dba505c13630cd"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\schemas\\__init__.py": {
-    "mtime": 1794648437.689316,
-    "ast_hash": "1ddca9b8d800397fc0d07fa5be76a229",
-    "semantic_hash": "1ddca9b8d800397fc0d07fa5be76a229"
+    "mtime": 1794676390.7300472,
+    "ast_hash": "64563a3e012dc786646b63649d1c433d",
+    "semantic_hash": "64563a3e012dc786646b63649d1c433d"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\schemas\\crew.py": {
-    "mtime": 1794647775.39795,
-    "ast_hash": "f9cc5ca958247d961e360433607608b1",
-    "semantic_hash": "f9cc5ca958247d961e360433607608b1"
+    "mtime": 1794657329.8055356,
+    "ast_hash": "074200be180a6144374daccb8dcfcfdc",
+    "semantic_hash": "074200be180a6144374daccb8dcfcfdc"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\schemas\\environment.py": {
-    "mtime": 1794647942.7487993,
-    "ast_hash": "e87667eb45054732db794f9ab0984be9",
-    "semantic_hash": "e87667eb45054732db794f9ab0984be9"
+    "mtime": 1794708434.4705155,
+    "ast_hash": "545f968a2b8e613d4c8cf67cc674a746",
+    "semantic_hash": "545f968a2b8e613d4c8cf67cc674a746"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\schemas\\faults.py": {
-    "mtime": 1794647677.5587454,
-    "ast_hash": "f5dc04e2bf7af17b2d8a617636f5dcd4",
-    "semantic_hash": "f5dc04e2bf7af17b2d8a617636f5dcd4"
+    "mtime": 1794708434.472234,
+    "ast_hash": "65ae46c43c9017ba9c1eba26807c3d45",
+    "semantic_hash": "65ae46c43c9017ba9c1eba26807c3d45"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\schemas\\layout.py": {
-    "mtime": 1794648389.9289663,
-    "ast_hash": "8237a651190aae0d15dd697139f8856d",
-    "semantic_hash": "8237a651190aae0d15dd697139f8856d"
+    "mtime": 1794709081.8998423,
+    "ast_hash": "a1cee1d8add21514dbdd0f0c7dfd3111",
+    "semantic_hash": "a1cee1d8add21514dbdd0f0c7dfd3111"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\schemas\\scenario.py": {
-    "mtime": 1794648354.7611113,
-    "ast_hash": "859a3463b96d01886450941c8983d980",
-    "semantic_hash": "859a3463b96d01886450941c8983d980"
+    "mtime": 1794850099.729628,
+    "ast_hash": "4e8e69e0b7282f02893c2a1bd63fb145",
+    "semantic_hash": "4e8e69e0b7282f02893c2a1bd63fb145"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\sdk\\__init__.py": {
-    "mtime": 1794648437.689316,
-    "ast_hash": "e2f1c59000e539437856e020749605b4",
-    "semantic_hash": "e2f1c59000e539437856e020749605b4"
+    "mtime": 1794676390.7300472,
+    "ast_hash": "80db3dfde6eda857f3d1836851b91d97",
+    "semantic_hash": "80db3dfde6eda857f3d1836851b91d97"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\sdk\\base.py": {
-    "mtime": 1794647724.41691,
-    "ast_hash": "1f0b5bc13ec70f688f0d2d97d3518fbb",
-    "semantic_hash": "1f0b5bc13ec70f688f0d2d97d3518fbb"
+    "mtime": 1794708434.4738576,
+    "ast_hash": "94651c9c9fac6509df195e8defd7a70b",
+    "semantic_hash": "94651c9c9fac6509df195e8defd7a70b"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\sdk\\context.py": {
-    "mtime": 1794647714.9826918,
-    "ast_hash": "3160e330e290ce5123f62af57a03a541",
-    "semantic_hash": "3160e330e290ce5123f62af57a03a541"
+    "mtime": 1794708434.4753675,
+    "ast_hash": "69f1c454c9f9e43ebd034893514b9eb8",
+    "semantic_hash": "69f1c454c9f9e43ebd034893514b9eb8"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\sdk\\metrics.py": {
-    "mtime": 1794647778.4200492,
-    "ast_hash": "e698e6747566e499bc1d00870b349ee2",
-    "semantic_hash": "e698e6747566e499bc1d00870b349ee2"
+    "mtime": 1794708434.4753675,
+    "ast_hash": "8a5627e737ea63c21d29e1e0b7fae6f4",
+    "semantic_hash": "8a5627e737ea63c21d29e1e0b7fae6f4"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\sdk\\registry.py": {
     "mtime": 1794647726.8994231,
@@ -280,34 +270,34 @@
     "semantic_hash": "9404d0487f1a24eeb6e6f60e48ae8649"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\sdk\\types.py": {
-    "mtime": 1794647712.3687687,
-    "ast_hash": "c20cd240ca46b39b7d3b561d5044637d",
-    "semantic_hash": "c20cd240ca46b39b7d3b561d5044637d"
+    "mtime": 1794850099.7291229,
+    "ast_hash": "d75febd4b82fe5778037a9e072870e08",
+    "semantic_hash": "d75febd4b82fe5778037a9e072870e08"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\conftest.py": {
-    "mtime": 1794648090.4222054,
-    "ast_hash": "8f821ede7a1001a040e4a0650c64e704",
-    "semantic_hash": "8f821ede7a1001a040e4a0650c64e704"
+    "mtime": 1794677583.3143241,
+    "ast_hash": "e84a4c03c25a13b9ed084286a0e94c13",
+    "semantic_hash": "e84a4c03c25a13b9ed084286a0e94c13"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_architecture.py": {
-    "mtime": 1794648105.8392563,
-    "ast_hash": "09a25e5456c973e906af18bcc1492293",
-    "semantic_hash": "09a25e5456c973e906af18bcc1492293"
+    "mtime": 1794680758.9608784,
+    "ast_hash": "b431764f2e1fc826b4952f85b2d4630d",
+    "semantic_hash": "b431764f2e1fc826b4952f85b2d4630d"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_engine.py": {
-    "mtime": 1794648437.691662,
-    "ast_hash": "26124271d220a973559d1cfa6ec78b56",
-    "semantic_hash": "26124271d220a973559d1cfa6ec78b56"
+    "mtime": 1794850905.2716708,
+    "ast_hash": "88a458f928ce08f477c465fc9dc55061",
+    "semantic_hash": "88a458f928ce08f477c465fc9dc55061"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\CLAUDE.md": {
-    "mtime": 1794650275.5252101,
-    "ast_hash": "101e242c6bbe152d1f82be29cec63a43",
-    "semantic_hash": "101e242c6bbe152d1f82be29cec63a43"
+    "mtime": 1794932715.9442158,
+    "ast_hash": "5c3e8152b0024b00d66d9c43ef8546c4",
+    "semantic_hash": "5c3e8152b0024b00d66d9c43ef8546c4"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\README.md": {
-    "mtime": 1794649857.6873903,
-    "ast_hash": "9af2edd2a0e70e8c3d276779c1608649",
-    "semantic_hash": "9af2edd2a0e70e8c3d276779c1608649"
+    "mtime": 1794850931.9565713,
+    "ast_hash": "2b4f0fddf375c8fd65006d8d345e53c1",
+    "semantic_hash": "2b4f0fddf375c8fd65006d8d345e53c1"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\README.md": {
     "mtime": 1790940556.0,
@@ -315,14 +305,14 @@
     "semantic_hash": "10495bfcc6c568eca4dab6dd5df795d3"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\THIRD_PARTY_NOTICES.md": {
-    "mtime": 1794649792.7848647,
-    "ast_hash": "2195050b844643458bf7f6e262546268",
-    "semantic_hash": "2195050b844643458bf7f6e262546268"
+    "mtime": 1794774449.1327374,
+    "ast_hash": "d249f068218d023d676de51d68a57e45",
+    "semantic_hash": "d249f068218d023d676de51d68a57e45"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\index.html": {
-    "mtime": 1790940557.0,
-    "ast_hash": "6cd11d61d1fba95c59c5d36e0e2800f4",
-    "semantic_hash": "6cd11d61d1fba95c59c5d36e0e2800f4"
+    "mtime": 1794767905.6930346,
+    "ast_hash": "606f70e569a44df3a6eb7fb0d1f01ca8",
+    "semantic_hash": "606f70e569a44df3a6eb7fb0d1f01ca8"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\docker-compose.yml": {
     "mtime": 1794650007.230813,
@@ -330,34 +320,34 @@
     "semantic_hash": "e7f210d85762a472a2388694aad98b24"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\docs\\USO-DOCKER.md": {
-    "mtime": 1794650018.763163,
-    "ast_hash": "c36405c89b45a2b0363215e8be7942a7",
-    "semantic_hash": "c36405c89b45a2b0363215e8be7942a7"
+    "mtime": 1794777668.9918654,
+    "ast_hash": "32edfdc5b6a9980b34cddfd59246ca72",
+    "semantic_hash": "32edfdc5b6a9980b34cddfd59246ca72"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\docs\\reference\\ambientmonitor\\punti-aperti.md": {
-    "mtime": 1794647631.9651284,
-    "ast_hash": "09237f06b2f513118852e16319f8a925",
-    "semantic_hash": "09237f06b2f513118852e16319f8a925"
+    "mtime": 1794777863.290229,
+    "ast_hash": "7aeb73d9d10398977ba158bbb24c5072",
+    "semantic_hash": "7aeb73d9d10398977ba158bbb24c5072"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\docs\\reference\\ambientmonitor\\verifica-dati.md": {
-    "mtime": 1794647631.9580672,
-    "ast_hash": "c2cae330de41d21ec944d24e1fc5bf03",
-    "semantic_hash": "c2cae330de41d21ec944d24e1fc5bf03"
+    "mtime": 1794777922.2048197,
+    "ast_hash": "8be083134d14a700f0e4bce3f455d8b2",
+    "semantic_hash": "8be083134d14a700f0e4bce3f455d8b2"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\actuators_placeholder.yaml": {
-    "mtime": 1794648677.8663604,
-    "ast_hash": "c06307b35c3d517c80bd7a349981e3a8",
-    "semantic_hash": "c06307b35c3d517c80bd7a349981e3a8"
+    "mtime": 1794657329.7793312,
+    "ast_hash": "bb2b76565c8adda884860dd212865a5f",
+    "semantic_hash": "bb2b76565c8adda884860dd212865a5f"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\base_layout.yaml": {
-    "mtime": 1794648677.8658547,
-    "ast_hash": "c5fcbe153b9172c5f2a2d7f3c4f5f8eb",
-    "semantic_hash": "c5fcbe153b9172c5f2a2d7f3c4f5f8eb"
+    "mtime": 1794675658.227721,
+    "ast_hash": "f45afdd0598716bb2a3da26e10dcfaac",
+    "semantic_hash": "f45afdd0598716bb2a3da26e10dcfaac"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\crew.yaml": {
-    "mtime": 1794648677.8668592,
-    "ast_hash": "d8f916c252c28496cc615138ecd05184",
-    "semantic_hash": "d8f916c252c28496cc615138ecd05184"
+    "mtime": 1794671876.2693973,
+    "ast_hash": "169444e5598d26f6082f89d7d478f848",
+    "semantic_hash": "169444e5598d26f6082f89d7d478f848"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\emergency.yaml": {
     "mtime": 1794648677.867361,
@@ -380,14 +370,14 @@
     "semantic_hash": "57a4b5c43f68c9db1a1683b223124f06"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\nominal.yaml": {
-    "mtime": 1794650116.121674,
+    "mtime": 1794678189.60435,
     "ast_hash": "d8ddeebcecb723a8ed3f7b2e6e947b56",
     "semantic_hash": "d8ddeebcecb723a8ed3f7b2e6e947b56"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\sensors_placeholder.yaml": {
-    "mtime": 1794648677.8663604,
-    "ast_hash": "552b18ddd8a14167c31b2c737213b8e4",
-    "semantic_hash": "552b18ddd8a14167c31b2c737213b8e4"
+    "mtime": 1794679571.0872216,
+    "ast_hash": "980ad4e879e2cc29d1fd7855bf912e0e",
+    "semantic_hash": "980ad4e879e2cc29d1fd7855bf912e0e"
   },
   "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\public\\favicon.svg": {
     "mtime": 1790940556.0,
@@ -413,5 +403,1345 @@
     "mtime": 1790940556.0,
     "ast_hash": "9960a24288958394ac50e57ff638b036",
     "semantic_hash": "9960a24288958394ac50e57ff638b036"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\backend\\package.json": {
+    "mtime": 1794850931.9419467,
+    "ast_hash": "0c267ffca032315b6a71e31a31636e11",
+    "semantic_hash": "0c267ffca032315b6a71e31a31636e11"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\components.json": {
+    "mtime": 1794746546.8231552,
+    "ast_hash": "56715e95e87e85bc0f714ab80bc7b111",
+    "semantic_hash": "56715e95e87e85bc0f714ab80bc7b111"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\knip.json": {
+    "mtime": 1794767439.297373,
+    "ast_hash": "e47def73787215af5ec8b682c9c73259",
+    "semantic_hash": "e47def73787215af5ec8b682c9c73259"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\app\\App.tsx": {
+    "mtime": 1794767960.3458009,
+    "ast_hash": "2f3c68c4aa5f9fc94831db9d28bef350",
+    "semantic_hash": "2f3c68c4aa5f9fc94831db9d28bef350"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\app\\ErrorBoundary.tsx": {
+    "mtime": 1794846927.177482,
+    "ast_hash": "e10dfa4c748759a21e8f678c41ba817e",
+    "semantic_hash": "e10dfa4c748759a21e8f678c41ba817e"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\app\\Shell.tsx": {
+    "mtime": 1794775821.5469823,
+    "ast_hash": "1974d2330d483782b5b461432b53d580",
+    "semantic_hash": "1974d2330d483782b5b461432b53d580"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\app\\WarmupScreen.tsx": {
+    "mtime": 1794768270.3364444,
+    "ast_hash": "cb80d1033cd182b8a7cbc5191b158a69",
+    "semantic_hash": "cb80d1033cd182b8a7cbc5191b158a69"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\app\\feedback.tsx": {
+    "mtime": 1794767479.0064871,
+    "ast_hash": "45f41514b39d115a47d4fcbb55feb140",
+    "semantic_hash": "45f41514b39d115a47d4fcbb55feb140"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\app\\nav\\HoneycombNav.tsx": {
+    "mtime": 1794774218.2582164,
+    "ast_hash": "be6adec305a27a992f1c75f4a6a0258a",
+    "semantic_hash": "be6adec305a27a992f1c75f4a6a0258a"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\app\\nav\\hexGeometry.ts": {
+    "mtime": 1794770278.236245,
+    "ast_hash": "4d71adac5fdc07312a3325d5127fa859",
+    "semantic_hash": "4d71adac5fdc07312a3325d5127fa859"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\app\\shell\\ConnectionBanner.tsx": {
+    "mtime": 1794767479.192929,
+    "ast_hash": "f723847b0e2f470e6bd52c6614473db4",
+    "semantic_hash": "f723847b0e2f470e6bd52c6614473db4"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\app\\shell\\CrewPill.tsx": {
+    "mtime": 1794769891.573033,
+    "ast_hash": "14481bcfec44f97cf8ba36f7d81fddfc",
+    "semantic_hash": "14481bcfec44f97cf8ba36f7d81fddfc"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\app\\shell\\CrewStrip.tsx": {
+    "mtime": 1794769891.5740554,
+    "ast_hash": "d22e61fa59e59762c9bf7b8137ceade8",
+    "semantic_hash": "d22e61fa59e59762c9bf7b8137ceade8"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\app\\shell\\LinkStatus.tsx": {
+    "mtime": 1794769891.5745616,
+    "ast_hash": "3452bcaeae07aaf43764454df99538c5",
+    "semantic_hash": "3452bcaeae07aaf43764454df99538c5"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\app\\shell\\PageSwiper.tsx": {
+    "mtime": 1794767479.0889575,
+    "ast_hash": "d713414628e46070c9532d50784cf6f6",
+    "semantic_hash": "d713414628e46070c9532d50784cf6f6"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\app\\shell\\Pager.tsx": {
+    "mtime": 1794770138.9559362,
+    "ast_hash": "90a27014ddf8ea617d1b9085de35ca16",
+    "semantic_hash": "90a27014ddf8ea617d1b9085de35ca16"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\app\\shell\\ThemeToggle.tsx": {
+    "mtime": 1794767905.7047205,
+    "ast_hash": "1996bbf6da13359325c7a059a44ba818",
+    "semantic_hash": "1996bbf6da13359325c7a059a44ba818"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\app\\ui-context.tsx": {
+    "mtime": 1794771522.7343879,
+    "ast_hash": "5c47c15a1d15d4eec4f741517c402dbe",
+    "semantic_hash": "5c47c15a1d15d4eec4f741517c402dbe"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\CornerBrackets.tsx": {
+    "mtime": 1794746546.8332348,
+    "ast_hash": "8f3a0893db364c3512dd337b55719170",
+    "semantic_hash": "8f3a0893db364c3512dd337b55719170"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\CrewChip.tsx": {
+    "mtime": 1794768485.561865,
+    "ast_hash": "8f1f51a6a9b1646822405b9981746c1d",
+    "semantic_hash": "8f1f51a6a9b1646822405b9981746c1d"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\Sparkline.tsx": {
+    "mtime": 1794746546.8337395,
+    "ast_hash": "c203e6f2a3d65ee18da8bc434131d0fb",
+    "semantic_hash": "c203e6f2a3d65ee18da8bc434131d0fb"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\StatusDot.tsx": {
+    "mtime": 1794767905.7107985,
+    "ast_hash": "b86db25fd8f707cecf9d516844967f31",
+    "semantic_hash": "b86db25fd8f707cecf9d516844967f31"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\ui\\badge.tsx": {
+    "mtime": 1794746546.8357532,
+    "ast_hash": "03fdd64dc9a4aaf10a2d7ba4f9582c99",
+    "semantic_hash": "03fdd64dc9a4aaf10a2d7ba4f9582c99"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\ui\\button.tsx": {
+    "mtime": 1794770138.951413,
+    "ast_hash": "fd34b5445e3cd645e83289eed3ecb91d",
+    "semantic_hash": "fd34b5445e3cd645e83289eed3ecb91d"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\ui\\dialog.tsx": {
+    "mtime": 1794773705.0199275,
+    "ast_hash": "e2c5deceafc40f0447ce063b8c54fd46",
+    "semantic_hash": "e2c5deceafc40f0447ce063b8c54fd46"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\ui\\progress.tsx": {
+    "mtime": 1794746546.837641,
+    "ast_hash": "76faaa180d3431d0962a89aba87f9704",
+    "semantic_hash": "76faaa180d3431d0962a89aba87f9704"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\ui\\scroll-area.tsx": {
+    "mtime": 1794773719.737732,
+    "ast_hash": "c36732c3473883191e6fefae3118c979",
+    "semantic_hash": "c36732c3473883191e6fefae3118c979"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\ui\\sheet.tsx": {
+    "mtime": 1794773705.0189128,
+    "ast_hash": "a81f8b63453279721ed437c93a42000a",
+    "semantic_hash": "a81f8b63453279721ed437c93a42000a"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\ui\\skeleton.tsx": {
+    "mtime": 1794746546.838645,
+    "ast_hash": "91d0c66fe33578cf503aa9c359702c49",
+    "semantic_hash": "91d0c66fe33578cf503aa9c359702c49"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\ui\\status-badge.tsx": {
+    "mtime": 1794746546.8396482,
+    "ast_hash": "76230d993842befe0c9ae7884fd67ade",
+    "semantic_hash": "76230d993842befe0c9ae7884fd67ade"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\components\\ui\\toggle-group.tsx": {
+    "mtime": 1794848637.0859883,
+    "ast_hash": "ab255092b223c238222fb19fa779ef59",
+    "semantic_hash": "ab255092b223c238222fb19fa779ef59"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\dev\\HologramHarness.tsx": {
+    "mtime": 1794746546.8416626,
+    "ast_hash": "a5c43e588789de0f8ee7f34fa99b269e",
+    "semantic_hash": "a5c43e588789de0f8ee7f34fa99b269e"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\domain\\anomalyText.ts": {
+    "mtime": 1794773923.497926,
+    "ast_hash": "15fe92cc4c7a930d87dd9a64c043596d",
+    "semantic_hash": "15fe92cc4c7a930d87dd9a64c043596d"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\domain\\causeText.ts": {
+    "mtime": 1794773874.3705893,
+    "ast_hash": "5ab89cca7c9df6a2d256a624718eff03",
+    "semantic_hash": "5ab89cca7c9df6a2d256a624718eff03"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\domain\\crewConfig.ts": {
+    "mtime": 1794768452.4225998,
+    "ast_hash": "198fc0c7efaed3f35202332a3aeca8a1",
+    "semantic_hash": "198fc0c7efaed3f35202332a3aeca8a1"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\domain\\ecg.ts": {
+    "mtime": 1794772245.0405369,
+    "ast_hash": "befdca6db819b9de9d5dd412f25e07e1",
+    "semantic_hash": "befdca6db819b9de9d5dd412f25e07e1"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\domain\\emergencyText.ts": {
+    "mtime": 1794850107.7083364,
+    "ast_hash": "12b2d0b675cfd786f2b2e39f429592a8",
+    "semantic_hash": "12b2d0b675cfd786f2b2e39f429592a8"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\domain\\limits.ts": {
+    "mtime": 1794768474.43284,
+    "ast_hash": "f9bddb5f373f4a0b6f2b179fdb59ed6b",
+    "semantic_hash": "f9bddb5f373f4a0b6f2b179fdb59ed6b"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\domain\\moduleStatus.ts": {
+    "mtime": 1794746546.8441687,
+    "ast_hash": "a3e6dd39eaf457afb2790904e38547bc",
+    "semantic_hash": "a3e6dd39eaf457afb2790904e38547bc"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\domain\\names.ts": {
+    "mtime": 1794773902.1803803,
+    "ast_hash": "3e1217ed3703b6b8b5878f50de388a4c",
+    "semantic_hash": "3e1217ed3703b6b8b5878f50de388a4c"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\domain\\organAdapter.ts": {
+    "mtime": 1794746546.8441687,
+    "ast_hash": "79ec8cafbb5952fb4c6c8b70df99a706",
+    "semantic_hash": "79ec8cafbb5952fb4c6c8b70df99a706"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\domain\\procedures.ts": {
+    "mtime": 1794771092.278826,
+    "ast_hash": "d12b385804d8cdbf44ec2e6b917cb9df",
+    "semantic_hash": "d12b385804d8cdbf44ec2e6b917cb9df"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\domain\\status.ts": {
+    "mtime": 1794767905.7193775,
+    "ast_hash": "250d3eed510dcbc5831c5267ef6d602e",
+    "semantic_hash": "250d3eed510dcbc5831c5267ef6d602e"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\domain\\units.ts": {
+    "mtime": 1794767905.7213953,
+    "ast_hash": "6930bddc9730796155a52f0a9b278f2d",
+    "semantic_hash": "6930bddc9730796155a52f0a9b278f2d"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\domain\\vitalKeys.ts": {
+    "mtime": 1794746546.845678,
+    "ast_hash": "ed79de512a1673b391b8056b1a69bead",
+    "semantic_hash": "ed79de512a1673b391b8056b1a69bead"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\crew\\ContactEarthButton.tsx": {
+    "mtime": 1794775821.5474806,
+    "ast_hash": "02ee044ae8b1ee3bde74cca4e8485f5d",
+    "semantic_hash": "02ee044ae8b1ee3bde74cca4e8485f5d"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\crew\\CrewColumn.tsx": {
+    "mtime": 1794770138.9574475,
+    "ast_hash": "d1c7826bebfbb2a8a9997a8f0ff013a0",
+    "semantic_hash": "d1c7826bebfbb2a8a9997a8f0ff013a0"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\crew\\CrewDetail.tsx": {
+    "mtime": 1794772620.3865485,
+    "ast_hash": "6503d772918c90a0ab8fc0cc0beb7488",
+    "semantic_hash": "6503d772918c90a0ab8fc0cc0beb7488"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\crew\\CrewDetailDialog.tsx": {
+    "mtime": 1794771741.7804837,
+    "ast_hash": "00c9ed2b681136bd8ae2a646199bb055",
+    "semantic_hash": "00c9ed2b681136bd8ae2a646199bb055"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\crew\\CrewPage.tsx": {
+    "mtime": 1794771519.4712374,
+    "ast_hash": "41a00327711eb56c24be0f05baae6516",
+    "semantic_hash": "41a00327711eb56c24be0f05baae6516"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\crew\\EcgStrip.tsx": {
+    "mtime": 1794772612.4597404,
+    "ast_hash": "7facd56932a4f2e6c60505df646afa52",
+    "semantic_hash": "7facd56932a4f2e6c60505df646afa52"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\crew\\EmergencyDialog.tsx": {
+    "mtime": 1794767905.7264204,
+    "ast_hash": "1e72349c0c27b9713753e9052908ff91",
+    "semantic_hash": "1e72349c0c27b9713753e9052908ff91"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\crew\\HologramFrame.tsx": {
+    "mtime": 1794771891.0283997,
+    "ast_hash": "380639928ecd2ccaece31ab5a0041e1a",
+    "semantic_hash": "380639928ecd2ccaece31ab5a0041e1a"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\crew\\PendingActionCard.tsx": {
+    "mtime": 1794774896.1140385,
+    "ast_hash": "904a5c06e318c86c40c59c23009f28b7",
+    "semantic_hash": "904a5c06e318c86c40c59c23009f28b7"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\crew\\PendingPopover.tsx": {
+    "mtime": 1794774909.2086732,
+    "ast_hash": "9c2bc3a09a302d94e80e59b885516118",
+    "semantic_hash": "9c2bc3a09a302d94e80e59b885516118"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\crew\\ProcedureView.tsx": {
+    "mtime": 1794774655.3176196,
+    "ast_hash": "57d4e421af16b6ba36101f3c9c33997e",
+    "semantic_hash": "57d4e421af16b6ba36101f3c9c33997e"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\crew\\ProtocolsDialog.tsx": {
+    "mtime": 1794771148.0311456,
+    "ast_hash": "9e165c4af0f34fe6c5ff961be889e78b",
+    "semantic_hash": "9e165c4af0f34fe6c5ff961be889e78b"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\crew\\ResponsePanel.tsx": {
+    "mtime": 1794775012.8538692,
+    "ast_hash": "262c6433fdf689ad2c8ca8a67fbcc118",
+    "semantic_hash": "262c6433fdf689ad2c8ca8a67fbcc118"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\crew\\pendingKinds.ts": {
+    "mtime": 1794774896.1135397,
+    "ast_hash": "03b36276fab282aa557a6557d021e3b7",
+    "semantic_hash": "03b36276fab282aa557a6557d021e3b7"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\debug\\DebugPanel.tsx": {
+    "mtime": 1794848637.0869873,
+    "ast_hash": "0dcd4639a9d2b0ef078b00f7843e6414",
+    "semantic_hash": "0dcd4639a9d2b0ef078b00f7843e6414"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\debug\\injectPresets.ts": {
+    "mtime": 1794774429.7187893,
+    "ast_hash": "edc11a3431d82f350b4678e25db6f93e",
+    "semantic_hash": "edc11a3431d82f350b4678e25db6f93e"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\log\\EventLogSheet.tsx": {
+    "mtime": 1794769334.46903,
+    "ast_hash": "4d6264a2bfe0c1214dcd4d8d29d05ee5",
+    "semantic_hash": "4d6264a2bfe0c1214dcd4d8d29d05ee5"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\modules\\ModulesDialog.tsx": {
+    "mtime": 1794768474.435649,
+    "ast_hash": "b98ad9818af6412f22eb2039c359eb3a",
+    "semantic_hash": "b98ad9818af6412f22eb2039c359eb3a"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\status\\AlertBanner.tsx": {
+    "mtime": 1794775467.7603858,
+    "ast_hash": "4a1f1da0194d53766ca2ce8b7832e70e",
+    "semantic_hash": "4a1f1da0194d53766ca2ce8b7832e70e"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\status\\AlertList.tsx": {
+    "mtime": 1794773833.3404653,
+    "ast_hash": "e3f8b8cc6bbe7a968c6095ececef145f",
+    "semantic_hash": "e3f8b8cc6bbe7a968c6095ececef145f"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\status\\AlertsDialog.tsx": {
+    "mtime": 1794767905.7407851,
+    "ast_hash": "59c45fb5f4db436b6b4941e3686147fa",
+    "semantic_hash": "59c45fb5f4db436b6b4941e3686147fa"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\status\\CrewActivity.tsx": {
+    "mtime": 1794773833.3415327,
+    "ast_hash": "33a8fe321e05109c4918c7617e4b5cd8",
+    "semantic_hash": "33a8fe321e05109c4918c7617e4b5cd8"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\status\\EnvironmentPanel.tsx": {
+    "mtime": 1794770138.9549315,
+    "ast_hash": "456879e2e68ae23cfd028b37bd0d0fec",
+    "semantic_hash": "456879e2e68ae23cfd028b37bd0d0fec"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\status\\EvacuationScreen.tsx": {
+    "mtime": 1794775833.1273715,
+    "ast_hash": "af90146c9bc167eb76d13e5a3605effa",
+    "semantic_hash": "af90146c9bc167eb76d13e5a3605effa"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\status\\StatusPage.tsx": {
+    "mtime": 1794773833.3404653,
+    "ast_hash": "f380889f48e753416b429b3c407f2f3d",
+    "semantic_hash": "f380889f48e753416b429b3c407f2f3d"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\status\\VitalsChart.tsx": {
+    "mtime": 1794776611.0470746,
+    "ast_hash": "48db8d3945746526c941cc2d8d2b46dd",
+    "semantic_hash": "48db8d3945746526c941cc2d8d2b46dd"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\features\\status\\alertRows.tsx": {
+    "mtime": 1794768474.4396565,
+    "ast_hash": "69002c11ba9a09f8742491712623d616",
+    "semantic_hash": "69002c11ba9a09f8742491712623d616"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\telemetry\\createBackend.ts": {
+    "mtime": 1794848637.0885012,
+    "ast_hash": "a302862d5049d1f1ccf101ec3767f0dd",
+    "semantic_hash": "a302862d5049d1f1ccf101ec3767f0dd"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\telemetry\\store.ts": {
+    "mtime": 1794848637.0895007,
+    "ast_hash": "ad2661eed1606571c6e5418ec9235543",
+    "semantic_hash": "ad2661eed1606571c6e5418ec9235543"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\telemetry\\useTelemetry.ts": {
+    "mtime": 1794848637.0905063,
+    "ast_hash": "a1290b6a9b431282adfc40500423599d",
+    "semantic_hash": "a1290b6a9b431282adfc40500423599d"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\telemetry\\websocket.ts": {
+    "mtime": 1794846910.4644105,
+    "ast_hash": "10adb36f63a2ad42862bfbc735544e61",
+    "semantic_hash": "10adb36f63a2ad42862bfbc735544e61"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\models\\station_v1\\model_card_anomaly.json": {
+    "mtime": 1794743741.4696887,
+    "ast_hash": "c112ca38a88f75ab6dfea838ead9d70d",
+    "semantic_hash": "c112ca38a88f75ab6dfea838ead9d70d"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\models\\station_v1\\model_card_diagnoser.json": {
+    "mtime": 1794741968.5833423,
+    "ast_hash": "e77ba25afe8f6ba5b3f9cca9e24e49ae",
+    "semantic_hash": "e77ba25afe8f6ba5b3f9cca9e24e49ae"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\models\\station_v2\\eval_crew_test.json": {
+    "mtime": 1794766751.729882,
+    "ast_hash": "e25340c232b998299ddef8a41cabe72f",
+    "semantic_hash": "e25340c232b998299ddef8a41cabe72f"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\models\\station_v2\\eval_crew_val.json": {
+    "mtime": 1794766751.730887,
+    "ast_hash": "62c60803df6381ddae9f37c709fec02d",
+    "semantic_hash": "62c60803df6381ddae9f37c709fec02d"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\models\\station_v2\\eval_medical_test.json": {
+    "mtime": 1794766751.7324128,
+    "ast_hash": "a7963fae5ee0af266b395afc65b12491",
+    "semantic_hash": "a7963fae5ee0af266b395afc65b12491"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\models\\station_v2\\model_card_crew.json": {
+    "mtime": 1794766751.7324128,
+    "ast_hash": "d9b94ba56cf3992da525d70359055d2c",
+    "semantic_hash": "d9b94ba56cf3992da525d70359055d2c"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\models\\station_v2\\model_card_diagnoser.json": {
+    "mtime": 1794766751.7339263,
+    "ast_hash": "8976eee128aa41937e84d6628515003d",
+    "semantic_hash": "8976eee128aa41937e84d6628515003d"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\package.json": {
+    "mtime": 1794767633.5971763,
+    "ast_hash": "0bbac7b631d9da0b913aaceb55c5636f",
+    "semantic_hash": "0bbac7b631d9da0b913aaceb55c5636f"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\core\\leaksearch.py": {
+    "mtime": 1794862882.8461952,
+    "ast_hash": "8d9c194af4bed4b7e8930d091e928818",
+    "semantic_hash": "8d9c194af4bed4b7e8930d091e928818"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\core\\monitor.py": {
+    "mtime": 1794930071.2365658,
+    "ast_hash": "bc8474867fbffbb718ad1768960dc955",
+    "semantic_hash": "bc8474867fbffbb718ad1768960dc955"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\core\\orbit.py": {
+    "mtime": 1794707263.1300411,
+    "ast_hash": "870a3ea7519590192606a54ced00ad5e",
+    "semantic_hash": "870a3ea7519590192606a54ced00ad5e"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\core\\procedures.py": {
+    "mtime": 1794774349.039984,
+    "ast_hash": "cf0afc7497ed2acd6f4b70777a943b02",
+    "semantic_hash": "cf0afc7497ed2acd6f4b70777a943b02"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\core\\responder.py": {
+    "mtime": 1794867044.267665,
+    "ast_hash": "520f52273726fe8e939ffa62ab547d79",
+    "semantic_hash": "520f52273726fe8e939ffa62ab547d79"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\core\\response.py": {
+    "mtime": 1794852801.1613326,
+    "ast_hash": "256e4997d23921fd9179c9a27ade4ff0",
+    "semantic_hash": "256e4997d23921fd9179c9a27ade4ff0"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\plugins\\actuators\\eclss.py": {
+    "mtime": 1794707936.0961714,
+    "ast_hash": "7164deaf2f412623539b0f8b9ea82906",
+    "semantic_hash": "7164deaf2f412623539b0f8b9ea82906"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\plugins\\monitor\\__init__.py": {
+    "mtime": 1794676480.9752598,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\plugins\\monitor\\detectors.py": {
+    "mtime": 1794862886.5856194,
+    "ast_hash": "2f59b5dd46201820af00498a77a4aa31",
+    "semantic_hash": "2f59b5dd46201820af00498a77a4aa31"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\plugins\\monitor\\ml\\__init__.py": {
+    "mtime": 1794731913.5986912,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\plugins\\monitor\\ml\\anomaly.py": {
+    "mtime": 1794930071.2375643,
+    "ast_hash": "c9643003bdfe5481bdbc3980d4c0143e",
+    "semantic_hash": "c9643003bdfe5481bdbc3980d4c0143e"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\plugins\\monitor\\ml\\crew.py": {
+    "mtime": 1794766751.7378433,
+    "ast_hash": "00a8a1a9cc8a5a42654df5872f2d3899",
+    "semantic_hash": "00a8a1a9cc8a5a42654df5872f2d3899"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\plugins\\monitor\\ml\\crew_baseline.py": {
+    "mtime": 1794766751.738343,
+    "ast_hash": "abb0434e765dab00344c027533dd9aa0",
+    "semantic_hash": "abb0434e765dab00344c027533dd9aa0"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\plugins\\monitor\\ml\\diagnoser.py": {
+    "mtime": 1794766751.7393508,
+    "ast_hash": "155104e516b1430e9c8c664e49816aaa",
+    "semantic_hash": "155104e516b1430e9c8c664e49816aaa"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\plugins\\monitor\\ml\\features.py": {
+    "mtime": 1794731929.5098338,
+    "ast_hash": "f4630927acacd19d1d4c1a6a0b7d7e76",
+    "semantic_hash": "f4630927acacd19d1d4c1a6a0b7d7e76"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\plugins\\physiology\\human.py": {
+    "mtime": 1794769285.015544,
+    "ast_hash": "e105331c5bc32424efabff092cf98764",
+    "semantic_hash": "e105331c5bc32424efabff092cf98764"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\plugins\\physiology\\profile.py": {
+    "mtime": 1794657329.802524,
+    "ast_hash": "489a66c2d711f69b57a770bb504c8f3d",
+    "semantic_hash": "489a66c2d711f69b57a770bb504c8f3d"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\plugins\\physiology\\toxicity.py": {
+    "mtime": 1794679571.086218,
+    "ast_hash": "0a2bffd60cc8081b5f1e841474e0e132",
+    "semantic_hash": "0a2bffd60cc8081b5f1e841474e0e132"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\plugins\\sensors\\instruments.py": {
+    "mtime": 1794708756.089246,
+    "ast_hash": "f874749db393f644bd21bec11bf1a369",
+    "semantic_hash": "f874749db393f644bd21bec11bf1a369"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\schemas\\monitor.py": {
+    "mtime": 1794852659.0889904,
+    "ast_hash": "614d029dbd1246e8465831c132535e60",
+    "semantic_hash": "614d029dbd1246e8465831c132535e60"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\sdk\\control.py": {
+    "mtime": 1794733454.078898,
+    "ast_hash": "4af504b55d81068cb207ca5d745a5029",
+    "semantic_hash": "4af504b55d81068cb207ca5d745a5029"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\serve\\__init__.py": {
+    "mtime": 1794680730.7541602,
+    "ast_hash": "42eb7d2ffd58704944e840e50feb0354",
+    "semantic_hash": "42eb7d2ffd58704944e840e50feb0354"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\serve\\cache.py": {
+    "mtime": 1794777532.377103,
+    "ast_hash": "bcab49f8e4185c6d2f7a0feda25da68b",
+    "semantic_hash": "bcab49f8e4185c6d2f7a0feda25da68b"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\serve\\server.py": {
+    "mtime": 1794848637.1025896,
+    "ast_hash": "5f1ae5984310dbb1b5573902a479a7b1",
+    "semantic_hash": "5f1ae5984310dbb1b5573902a479a7b1"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\src\\ares3\\serve\\session.py": {
+    "mtime": 1794848637.103595,
+    "ast_hash": "0ad9435b63f9eafd6fa1e7995336fe26",
+    "semantic_hash": "0ad9435b63f9eafd6fa1e7995336fe26"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_anomaly.py": {
+    "mtime": 1794930050.8622613,
+    "ast_hash": "038a6575921581b6c5388a82ea55732f",
+    "semantic_hash": "038a6575921581b6c5388a82ea55732f"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_crew_baseline.py": {
+    "mtime": 1794766751.7403762,
+    "ast_hash": "46a0f82a0ce8ccfac99e590f44ffb226",
+    "semantic_hash": "46a0f82a0ce8ccfac99e590f44ffb226"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_crew_dataset.py": {
+    "mtime": 1794750660.1155045,
+    "ast_hash": "8a995730bce530445e795766c8c20b3c",
+    "semantic_hash": "8a995730bce530445e795766c8c20b3c"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_crew_response.py": {
+    "mtime": 1794682834.970286,
+    "ast_hash": "fa788ed75c3e74bb8978b38afa2a2a6f",
+    "semantic_hash": "fa788ed75c3e74bb8978b38afa2a2a6f"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_depressurization.py": {
+    "mtime": 1794849398.1410363,
+    "ast_hash": "65c4f102dba692361ca9a4ac4c3fef72",
+    "semantic_hash": "65c4f102dba692361ca9a4ac4c3fef72"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_detectors_rules.py": {
+    "mtime": 1794853477.1614237,
+    "ast_hash": "22659e017f93788f4c5e7ff7ef71dcd2",
+    "semantic_hash": "22659e017f93788f4c5e7ff7ef71dcd2"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_diagnosis.py": {
+    "mtime": 1794735001.185558,
+    "ast_hash": "7a1decf09ce6560dca50a88ca53bf051",
+    "semantic_hash": "7a1decf09ce6560dca50a88ca53bf051"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_events.py": {
+    "mtime": 1794657329.809543,
+    "ast_hash": "a680759ef3702b935917f16f4b1cfed0",
+    "semantic_hash": "a680759ef3702b935917f16f4b1cfed0"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_fire.py": {
+    "mtime": 1794678603.6443212,
+    "ast_hash": "9eee9efb33d4234cd0ebe9c22f310587",
+    "semantic_hash": "9eee9efb33d4234cd0ebe9c22f310587"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_human.py": {
+    "mtime": 1794769280.6050024,
+    "ast_hash": "89239e7238e272a5b4fe7b67309ecea0",
+    "semantic_hash": "89239e7238e272a5b4fe7b67309ecea0"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_inject.py": {
+    "mtime": 1794675533.050625,
+    "ast_hash": "2c251a26a5b0e93ceb0d914d8fecaefa",
+    "semantic_hash": "2c251a26a5b0e93ceb0d914d8fecaefa"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_leaksearch.py": {
+    "mtime": 1794863719.0616894,
+    "ast_hash": "5411f68336b304199bab209d0adc88df",
+    "semantic_hash": "5411f68336b304199bab209d0adc88df"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_make_dataset.py": {
+    "mtime": 1794731221.615122,
+    "ast_hash": "b9b8247a941fb7f6c34c6487a757f2f2",
+    "semantic_hash": "b9b8247a941fb7f6c34c6487a757f2f2"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_medical_family.py": {
+    "mtime": 1794766751.740883,
+    "ast_hash": "cb7fd8f4dda0088242d9d2c724b1828c",
+    "semantic_hash": "cb7fd8f4dda0088242d9d2c724b1828c"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_ml_features.py": {
+    "mtime": 1794731929.5556605,
+    "ast_hash": "ecdd60b8f0232e5ab2ae3e421f736bc5",
+    "semantic_hash": "ecdd60b8f0232e5ab2ae3e421f736bc5"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_ml_metrics.py": {
+    "mtime": 1794735347.6456518,
+    "ast_hash": "a5c85166213e99a0a9e4bc264e83e6d1",
+    "semantic_hash": "a5c85166213e99a0a9e4bc264e83e6d1"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_monitor.py": {
+    "mtime": 1794866544.964452,
+    "ast_hash": "7461df562d9f577ac498244cc81b3eaf",
+    "semantic_hash": "7461df562d9f577ac498244cc81b3eaf"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_monitor_config.py": {
+    "mtime": 1794853089.478037,
+    "ast_hash": "0a5923c8c11025c9e73fc495c2eafdb3",
+    "semantic_hash": "0a5923c8c11025c9e73fc495c2eafdb3"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_power_substitute.py": {
+    "mtime": 1794854533.2113142,
+    "ast_hash": "c20230abb551c6979175bb57bcef090d",
+    "semantic_hash": "c20230abb551c6979175bb57bcef090d"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_procedures.py": {
+    "mtime": 1794774354.5712857,
+    "ast_hash": "120c0aae2e3b3b10d3ffaa918133e704",
+    "semantic_hash": "120c0aae2e3b3b10d3ffaa918133e704"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_procedures_medical.py": {
+    "mtime": 1794766751.7418883,
+    "ast_hash": "842057e4404b1be7944d157d0d5c76c0",
+    "semantic_hash": "842057e4404b1be7944d157d0d5c76c0"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_repair_evacuation.py": {
+    "mtime": 1794680610.8001857,
+    "ast_hash": "f6514570b9a7ef84c2a64b193a0d5f3b",
+    "semantic_hash": "f6514570b9a7ef84c2a64b193a0d5f3b"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_responder.py": {
+    "mtime": 1794866537.4619913,
+    "ast_hash": "4e8063325f4bdc4cadb938b5c6872a03",
+    "semantic_hash": "4e8063325f4bdc4cadb938b5c6872a03"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_serve.py": {
+    "mtime": 1794848637.105614,
+    "ast_hash": "56c6f40fa015a3fd4620b11343b0a7bc",
+    "semantic_hash": "56c6f40fa015a3fd4620b11343b0a7bc"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_station.py": {
+    "mtime": 1794866537.4629958,
+    "ast_hash": "5835ee4a75f1879d124a79cb49083022",
+    "semantic_hash": "5835ee4a75f1879d124a79cb49083022"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_station_monitor.py": {
+    "mtime": 1794932163.5223844,
+    "ast_hash": "bf95aea45b650dbef28f7d0228310970",
+    "semantic_hash": "bf95aea45b650dbef28f7d0228310970"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tests\\test_toxicity.py": {
+    "mtime": 1794679997.529691,
+    "ast_hash": "49e7db5c567a53e9a1b3ad2e4c44dbbd",
+    "semantic_hash": "49e7db5c567a53e9a1b3ad2e4c44dbbd"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\build_station.py": {
+    "mtime": 1794931345.2073872,
+    "ast_hash": "b36df4fe0f1c186d7509a59c1527e478",
+    "semantic_hash": "b36df4fe0f1c186d7509a59c1527e478"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\demo_client.py": {
+    "mtime": 1794743658.8735566,
+    "ast_hash": "9a293ff784b1f86892a67f1f01eab185",
+    "semantic_hash": "9a293ff784b1f86892a67f1f01eab185"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\check_crew_live.py": {
+    "mtime": 1794766751.7433996,
+    "ast_hash": "e963e8ed6015fdcc1d485a4959ad14a6",
+    "semantic_hash": "e963e8ed6015fdcc1d485a4959ad14a6"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\check_crew_parity.py": {
+    "mtime": 1794766751.7449272,
+    "ast_hash": "167ff6ff14c3c683c5ae1a2ea666ab2f",
+    "semantic_hash": "167ff6ff14c3c683c5ae1a2ea666ab2f"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\check_monitor.py": {
+    "mtime": 1794732861.3030796,
+    "ast_hash": "7d21bdd960c9bf7ea73cad3e59842d55",
+    "semantic_hash": "7d21bdd960c9bf7ea73cad3e59842d55"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\crew_data.py": {
+    "mtime": 1794766751.7460732,
+    "ast_hash": "8d2011358a13f2bd43a07bfee0db954f",
+    "semantic_hash": "8d2011358a13f2bd43a07bfee0db954f"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\crew_plan.py": {
+    "mtime": 1794756375.533306,
+    "ast_hash": "6ecb88da0d4ba496eb455dcb9f65b48c",
+    "semantic_hash": "6ecb88da0d4ba496eb455dcb9f65b48c"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\eval_crew.py": {
+    "mtime": 1794766751.7476,
+    "ast_hash": "3d205baa5e757fbd2b61faad01f0b82f",
+    "semantic_hash": "3d205baa5e757fbd2b61faad01f0b82f"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\eval_gated.py": {
+    "mtime": 1794766751.7476,
+    "ast_hash": "fb26602d6e7e509ca1f4238568adf1fb",
+    "semantic_hash": "fb26602d6e7e509ca1f4238568adf1fb"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\eval_medical.py": {
+    "mtime": 1794766751.750116,
+    "ast_hash": "e9829bb6d1976047d8b0872814cb39f8",
+    "semantic_hash": "e9829bb6d1976047d8b0872814cb39f8"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\make_crew_test_monitor.py": {
+    "mtime": 1794766751.7506258,
+    "ast_hash": "6c2e574cd26bbc4636155fad849b82c7",
+    "semantic_hash": "6c2e574cd26bbc4636155fad849b82c7"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\make_dataset.py": {
+    "mtime": 1794756326.3032773,
+    "ast_hash": "2b22444850db6a7c25196c3048228f28",
+    "semantic_hash": "2b22444850db6a7c25196c3048228f28"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\medical.py": {
+    "mtime": 1794766751.7506258,
+    "ast_hash": "b49e8c01a55b38732eb1cb8c29fd4b0b",
+    "semantic_hash": "b49e8c01a55b38732eb1cb8c29fd4b0b"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\metrics.py": {
+    "mtime": 1794735341.8128934,
+    "ast_hash": "3b8fc630949825c0add9a8c15cf75274",
+    "semantic_hash": "3b8fc630949825c0add9a8c15cf75274"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\probe_exposure.py": {
+    "mtime": 1794777840.5601656,
+    "ast_hash": "de32e4b132466c0a0f88a9d7c167fbb3",
+    "semantic_hash": "de32e4b132466c0a0f88a9d7c167fbb3"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\sweep_diagnoser.py": {
+    "mtime": 1794766751.7523592,
+    "ast_hash": "c8763cb5a5853fc2f97f616ff9200f4a",
+    "semantic_hash": "c8763cb5a5853fc2f97f616ff9200f4a"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\train_anomaly.py": {
+    "mtime": 1794739622.3538773,
+    "ast_hash": "9f59459eca0e775a47f9908df58ad830",
+    "semantic_hash": "9f59459eca0e775a47f9908df58ad830"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\train_crew.py": {
+    "mtime": 1794766751.753361,
+    "ast_hash": "e0d617321e00eca900f5006e22a81134",
+    "semantic_hash": "e0d617321e00eca900f5006e22a81134"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\train_diagnoser.py": {
+    "mtime": 1794766751.7543643,
+    "ast_hash": "0c8e883e59062e56a0c6d2c7ebc4e506",
+    "semantic_hash": "0c8e883e59062e56a0c6d2c7ebc4e506"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\npc_report.py": {
+    "mtime": 1794673210.3251977,
+    "ast_hash": "7d67bc2a6f4165f489498ebe9d36f0aa",
+    "semantic_hash": "7d67bc2a6f4165f489498ebe9d36f0aa"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\turbo.json": {
+    "mtime": 1794767633.6971586,
+    "ast_hash": "a65d8c9ee9708900201d69f76006ae83",
+    "semantic_hash": "a65d8c9ee9708900201d69f76006ae83"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\.claude\\note.md": {
+    "mtime": 1794880264.4154394,
+    "ast_hash": "f417e8898462d78b3affc692a139cd25",
+    "semantic_hash": "f417e8898462d78b3affc692a139cd25"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\compose.yaml": {
+    "mtime": 1794832520.5054977,
+    "ast_hash": "2354e1d73eb3b2fd53021a5bee22d88a",
+    "semantic_hash": "2354e1d73eb3b2fd53021a5bee22d88a"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\dashboard\\src\\README.md": {
+    "mtime": 1794777190.1302464,
+    "ast_hash": "a9df67d23124bf6729a86394771856e0",
+    "semantic_hash": "a9df67d23124bf6729a86394771856e0"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\deploy\\docker-compose.yml": {
+    "mtime": 1794850931.8541274,
+    "ast_hash": "1ce86a49ab300c0fc9f2f9bfe3996586",
+    "semantic_hash": "1ce86a49ab300c0fc9f2f9bfe3996586"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\docs\\deploy.md": {
+    "mtime": 1794848637.0925229,
+    "ast_hash": "78f5246a103c534108a4ecf5ed7d3885",
+    "semantic_hash": "78f5246a103c534108a4ecf5ed7d3885"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\docs\\design_system.html": {
+    "mtime": 1794746546.8729992,
+    "ast_hash": "96cf771d0ce5fefced58766d6c5ba068",
+    "semantic_hash": "96cf771d0ce5fefced58766d6c5ba068"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\docs\\modelli-equipaggio-fase2.md": {
+    "mtime": 1794777804.7292714,
+    "ast_hash": "80515ba0e1b53590db24c34f5f950c40",
+    "semantic_hash": "80515ba0e1b53590db24c34f5f950c40"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\docs\\monitor-ui.md": {
+    "mtime": 1794777771.4372616,
+    "ast_hash": "6c794153e666d730d28f6816ba08cc66",
+    "semantic_hash": "6c794153e666d730d28f6816ba08cc66"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\docs\\procedure-mediche.md": {
+    "mtime": 1794766751.6151922,
+    "ast_hash": "6379a0f276020540310cf33d7b9d9ffd",
+    "semantic_hash": "6379a0f276020540310cf33d7b9d9ffd"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\docs\\reference\\depressurization-sources.md": {
+    "mtime": 1794777687.6790116,
+    "ast_hash": "fe01a40c63484821a0231f18a55e8f12",
+    "semantic_hash": "fe01a40c63484821a0231f18a55e8f12"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\docs\\reference\\monitoring-ml-sources.md": {
+    "mtime": 1794777701.4790404,
+    "ast_hash": "87416414e1424a10434dc4f378579698",
+    "semantic_hash": "87416414e1424a10434dc4f378579698"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\docs\\reference\\physiology-sources.md": {
+    "mtime": 1794777716.7691672,
+    "ast_hash": "6764da74e4d6afbc6b72ada72aa33354",
+    "semantic_hash": "6764da74e4d6afbc6b72ada72aa33354"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\docs\\reference\\toxicology-sources.md": {
+    "mtime": 1794777677.3636959,
+    "ast_hash": "024c10a127f36793e88806ffb3435554",
+    "semantic_hash": "024c10a127f36793e88806ffb3435554"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\docs\\station.md": {
+    "mtime": 1794736396.683225,
+    "ast_hash": "5b211e25928387716b2096915910ef86",
+    "semantic_hash": "5b211e25928387716b2096915910ef86"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\piano.md": {
+    "mtime": 1794744932.4625838,
+    "ast_hash": "ad76ef18cd713a77413677ba98635f4c",
+    "semantic_hash": "ad76ef18cd713a77413677ba98635f4c"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\pnpm-workspace.yaml": {
+    "mtime": 1794767664.84908,
+    "ast_hash": "cac4d2e257250658b994cf14d188dea2",
+    "semantic_hash": "cac4d2e257250658b994cf14d188dea2"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\environments\\iss_station.yaml": {
+    "mtime": 1794708719.4600313,
+    "ast_hash": "7e47cb2e1f456edc941c6d65bba84fb1",
+    "semantic_hash": "7e47cb2e1f456edc941c6d65bba84fb1"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\abnormal_exertion_faults.yaml": {
+    "mtime": 1794750315.6748304,
+    "ast_hash": "b1149d330e229fca2223e85ed0d3dd4d",
+    "semantic_hash": "b1149d330e229fca2223e85ed0d3dd4d"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\bradycardia_faults.yaml": {
+    "mtime": 1794750315.5923078,
+    "ast_hash": "a3c7f8a7a014e6d7067d8464c5d493c8",
+    "semantic_hash": "a3c7f8a7a014e6d7067d8464c5d493c8"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\co2_release.yaml": {
+    "mtime": 1794657329.7818687,
+    "ast_hash": "d30228d7ea4b6d45dee2f166f4194da4",
+    "semantic_hash": "d30228d7ea4b6d45dee2f166f4194da4"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\co2_release_faults.yaml": {
+    "mtime": 1794657329.7828753,
+    "ast_hash": "242db419039607efafc757ce91a57871",
+    "semantic_hash": "242db419039607efafc757ce91a57871"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\day_mars.yaml": {
+    "mtime": 1794657329.7833822,
+    "ast_hash": "9985ddf85cc7c7e7903a8e2e34021af4",
+    "semantic_hash": "9985ddf85cc7c7e7903a8e2e34021af4"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\day_nominal.yaml": {
+    "mtime": 1794657329.7843874,
+    "ast_hash": "efaced8f9e4fc68e2d2f4d6c765216e6",
+    "semantic_hash": "efaced8f9e4fc68e2d2f4d6c765216e6"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\debug_station.yaml": {
+    "mtime": 1794677583.2788174,
+    "ast_hash": "a06c43e3cef3804b066043430dc48788",
+    "semantic_hash": "a06c43e3cef3804b066043430dc48788"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\dehydration.yaml": {
+    "mtime": 1794657329.7848945,
+    "ast_hash": "ca8098126f19410e58a160933e9b14d6",
+    "semantic_hash": "ca8098126f19410e58a160933e9b14d6"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\dehydration_faults.yaml": {
+    "mtime": 1794657329.785893,
+    "ast_hash": "d0cd1774652eed4d71736990c95dbf81",
+    "semantic_hash": "d0cd1774652eed4d71736990c95dbf81"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\eva_decompression.yaml": {
+    "mtime": 1794672200.6428194,
+    "ast_hash": "ce4485c96095d360753ce00d84d70288",
+    "semantic_hash": "ce4485c96095d360753ce00d84d70288"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\eva_decompression_fatal.yaml": {
+    "mtime": 1794657329.7868924,
+    "ast_hash": "f2229243d4308e117ceb734f5d376c57",
+    "semantic_hash": "f2229243d4308e117ceb734f5d376c57"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\eva_decompression_faults.yaml": {
+    "mtime": 1794671876.267359,
+    "ast_hash": "eef86950be8a417a01fefc8285f9a14e",
+    "semantic_hash": "eef86950be8a417a01fefc8285f9a14e"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\eva_nominal.yaml": {
+    "mtime": 1794657329.7879016,
+    "ast_hash": "0d57a30a89089da53707b8feeceba7c0",
+    "semantic_hash": "0d57a30a89089da53707b8feeceba7c0"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\fever.yaml": {
+    "mtime": 1794672200.6428194,
+    "ast_hash": "48dbd864001e30cdd9e907591fa01df9",
+    "semantic_hash": "48dbd864001e30cdd9e907591fa01df9"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\fever_faults.yaml": {
+    "mtime": 1794672200.6428194,
+    "ast_hash": "4ed1149049fae72f1867503fc5f64fd0",
+    "semantic_hash": "4ed1149049fae72f1867503fc5f64fd0"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\fibrillation.yaml": {
+    "mtime": 1794657329.7909126,
+    "ast_hash": "36f70a5091e6309b1557d920f0bd3e4a",
+    "semantic_hash": "36f70a5091e6309b1557d920f0bd3e4a"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\fibrillation_faults.yaml": {
+    "mtime": 1794671876.268383,
+    "ast_hash": "7fdcd1e6f6a030ffa348434e6fdaa1c6",
+    "semantic_hash": "7fdcd1e6f6a030ffa348434e6fdaa1c6"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\fire.yaml": {
+    "mtime": 1794678576.307279,
+    "ast_hash": "18728b87578b85d90c42013121d88f71",
+    "semantic_hash": "18728b87578b85d90c42013121d88f71"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\fire_faults.yaml": {
+    "mtime": 1794678576.3428295,
+    "ast_hash": "12881ac5ba609cf8d337a6c46fd3fc51",
+    "semantic_hash": "12881ac5ba609cf8d337a6c46fd3fc51"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\motion_sickness.yaml": {
+    "mtime": 1794657329.7924244,
+    "ast_hash": "07959e83b1eeeabc510ab756fffacd68",
+    "semantic_hash": "07959e83b1eeeabc510ab756fffacd68"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\motion_sickness_faults.yaml": {
+    "mtime": 1794657329.7924244,
+    "ast_hash": "2680333abecaa85b31a200e5327e7b7c",
+    "semantic_hash": "2680333abecaa85b31a200e5327e7b7c"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\respiratory_infection_faults.yaml": {
+    "mtime": 1794750315.6335146,
+    "ast_hash": "6cc5cedc931f34c441c83d4771521413",
+    "semantic_hash": "6cc5cedc931f34c441c83d4771521413"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\scrubber_failure.yaml": {
+    "mtime": 1794657329.7934847,
+    "ast_hash": "83d762e0847e25056bd909f2b59479ca",
+    "semantic_hash": "83d762e0847e25056bd909f2b59479ca"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\scrubber_failure_faults.yaml": {
+    "mtime": 1794657329.7945483,
+    "ast_hash": "33a21d764e7073401dc6de193ec9088b",
+    "semantic_hash": "33a21d764e7073401dc6de193ec9088b"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\slow_leak.yaml": {
+    "mtime": 1794676173.3741548,
+    "ast_hash": "c85c23f770c012dbdfb5c3dea55a9fd3",
+    "semantic_hash": "c85c23f770c012dbdfb5c3dea55a9fd3"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\slow_leak_faults.yaml": {
+    "mtime": 1794683519.203344,
+    "ast_hash": "fb20c6378df2192045f3c67356ce62bc",
+    "semantic_hash": "fb20c6378df2192045f3c67356ce62bc"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\stress.yaml": {
+    "mtime": 1794657329.796582,
+    "ast_hash": "4c00aa61e8c363657d77a5694dec230d",
+    "semantic_hash": "4c00aa61e8c363657d77a5694dec230d"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\stress_faults.yaml": {
+    "mtime": 1794657329.7970812,
+    "ast_hash": "42176a01945bfc3c1357d3125d482366",
+    "semantic_hash": "42176a01945bfc3c1357d3125d482366"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\events\\svt_faults.yaml": {
+    "mtime": 1794750315.5483222,
+    "ast_hash": "a40699ac722662a06bd35b509dfc9e8b",
+    "semantic_hash": "a40699ac722662a06bd35b509dfc9e8b"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\monitor_placeholder.yaml": {
+    "mtime": 1794852672.3604703,
+    "ast_hash": "9843388a373795ef1fbc6a65b5e1ee4d",
+    "semantic_hash": "9843388a373795ef1fbc6a65b5e1ee4d"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\actuators.yaml": {
+    "mtime": 1794931346.128642,
+    "ast_hash": "7749e3b3a500928f885b063f41a8cfab",
+    "semantic_hash": "7749e3b3a500928f885b063f41a8cfab"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\crew.yaml": {
+    "mtime": 1794931346.129141,
+    "ast_hash": "d524a392cbbc179f91dbb5c5b8c1cf4f",
+    "semantic_hash": "d524a392cbbc179f91dbb5c5b8c1cf4f"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-ATT-CCAA-IDROFOBO.yaml": {
+    "mtime": 1794931346.1478271,
+    "ast_hash": "d1deaba82aab37c97554ee4ef60c962f",
+    "semantic_hash": "d1deaba82aab37c97554ee4ef60c962f"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-ATT-CCAA-VENTOLA.yaml": {
+    "mtime": 1794931346.1478271,
+    "ast_hash": "8fddd015174df6e29a460ff0b0c05274",
+    "semantic_hash": "8fddd015174df6e29a460ff0b0c05274"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-ATT-CDRA-ARRESTO.yaml": {
+    "mtime": 1794931346.1429396,
+    "ast_hash": "035689e1ae359b2963167cf5ba81c4e5",
+    "semantic_hash": "035689e1ae359b2963167cf5ba81c4e5"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-ATT-CDRA-DEGRADO.yaml": {
+    "mtime": 1794931346.1429396,
+    "ast_hash": "f82165578419972abbd51a7558fbc027",
+    "semantic_hash": "f82165578419972abbd51a7558fbc027"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-ATT-CDRA-RISCALD.yaml": {
+    "mtime": 1794931346.1447196,
+    "ast_hash": "ec388f6b7bef21f7e49725721b03af0d",
+    "semantic_hash": "ec388f6b7bef21f7e49725721b03af0d"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-ATT-CQFAN-FOD.yaml": {
+    "mtime": 1794931346.1504912,
+    "ast_hash": "c88dcb6be22f11ae178ff38cfb983891",
+    "semantic_hash": "c88dcb6be22f11ae178ff38cfb983891"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-ATT-IMV-ARRESTO.yaml": {
+    "mtime": 1794931346.1493404,
+    "ast_hash": "d4459f3815857d3f673fece6d0f65096",
+    "semantic_hash": "d4459f3815857d3f673fece6d0f65096"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-ATT-IMV-FOD.yaml": {
+    "mtime": 1794931346.1493404,
+    "ast_hash": "374de5ae17fd750c3c25da2be07b6aeb",
+    "semantic_hash": "374de5ae17fd750c3c25da2be07b6aeb"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-ATT-OGA-H2.yaml": {
+    "mtime": 1794931346.1463182,
+    "ast_hash": "8ecc22d9b734e4591cbd06e1f08d8033",
+    "semantic_hash": "8ecc22d9b734e4591cbd06e1f08d8033"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-ATT-OGA-STACK.yaml": {
+    "mtime": 1794931346.1458092,
+    "ast_hash": "6070b2b8de99571a87d4f523ac0e95d3",
+    "semantic_hash": "6070b2b8de99571a87d4f523ac0e95d3"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-ATT-PCA-APERTA.yaml": {
+    "mtime": 1794931346.15305,
+    "ast_hash": "5fbe583780c6a719c301f61d2cd1704b",
+    "semantic_hash": "5fbe583780c6a719c301f61d2cd1704b"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-ATT-PCA-CHIUSA.yaml": {
+    "mtime": 1794931346.1520226,
+    "ast_hash": "4f2b18ad8779b5853d5d58c7e3c1b5f5",
+    "semantic_hash": "4f2b18ad8779b5853d5d58c7e3c1b5f5"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-ATT-TCS-CIRCUITO.yaml": {
+    "mtime": 1794931346.1541338,
+    "ast_hash": "7cecea0390d8527bc6604425643adf87",
+    "semantic_hash": "7cecea0390d8527bc6604425643adf87"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-FIS-INCENDIO.yaml": {
+    "mtime": 1794931346.133639,
+    "ast_hash": "efd68af362e5bdfad35fb86c87ec2625",
+    "semantic_hash": "efd68af362e5bdfad35fb86c87ec2625"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-FIS-PERDITA-PRK.yaml": {
+    "mtime": 1794931346.130639,
+    "ast_hash": "813b04a508e5f7e26acce22295e836b4",
+    "semantic_hash": "813b04a508e5f7e26acce22295e836b4"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-FIS-PERDITA-RAPIDA.yaml": {
+    "mtime": 1794931346.1316392,
+    "ast_hash": "6fbeba17f58cef09553a0da75806f023",
+    "semantic_hash": "6fbeba17f58cef09553a0da75806f023"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-FIS-PORTELLO.yaml": {
+    "mtime": 1794931346.1326406,
+    "ast_hash": "ae5bef3ecbade2b77547da4bb9efe8f7",
+    "semantic_hash": "ae5bef3ecbade2b77547da4bb9efe8f7"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-SEN-BIAS-P.yaml": {
+    "mtime": 1794931346.1346385,
+    "ast_hash": "832b5a9fa6ebc0dff38d52e07dc52b8c",
+    "semantic_hash": "832b5a9fa6ebc0dff38d52e07dc52b8c"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-SEN-BLOCCO.yaml": {
+    "mtime": 1794931346.1371398,
+    "ast_hash": "d3db7c373ffeca5467ca2c619a4ab4e3",
+    "semantic_hash": "d3db7c373ffeca5467ca2c619a4ab4e3"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-SEN-CONDENSA-RH.yaml": {
+    "mtime": 1794931346.1401677,
+    "ast_hash": "eef97211585eacf56c3f6341f3a70b2d",
+    "semantic_hash": "eef97211585eacf56c3f6341f3a70b2d"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-SEN-DERIVA-CO2.yaml": {
+    "mtime": 1794931346.1351388,
+    "ast_hash": "41b48e0665899c73a7d28e12722f866f",
+    "semantic_hash": "41b48e0665899c73a7d28e12722f866f"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-SEN-DROPOUT.yaml": {
+    "mtime": 1794931346.1381385,
+    "ast_hash": "8db8c491ea7f09cee9c3d6dc2b45b3ce",
+    "semantic_hash": "8db8c491ea7f09cee9c3d6dc2b45b3ce"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-SEN-INVECCHIA-O2.yaml": {
+    "mtime": 1794931346.1366384,
+    "ast_hash": "66eb21c7a12f0cd6674ce01b86c221e5",
+    "semantic_hash": "66eb21c7a12f0cd6674ce01b86c221e5"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-SEN-MCA-FILAMENTO.yaml": {
+    "mtime": 1794931346.1416726,
+    "ast_hash": "7912982d80254cf5089985fa2bc7f540",
+    "semantic_hash": "7912982d80254cf5089985fa2bc7f540"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-SEN-MCA-LINEA.yaml": {
+    "mtime": 1794931346.1411731,
+    "ast_hash": "8c5a02aef0a094981c5390df42166e69",
+    "semantic_hash": "8c5a02aef0a094981c5390df42166e69"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\events\\F-SEN-RUMORE.yaml": {
+    "mtime": 1794931346.1391444,
+    "ast_hash": "cfda0a2f1ac1e361fb6ef3e38bd11853",
+    "semantic_hash": "cfda0a2f1ac1e361fb6ef3e38bd11853"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\extras.yaml": {
+    "mtime": 1794708895.431293,
+    "ast_hash": "3f68b3101647de4c62653eea08595236",
+    "semantic_hash": "3f68b3101647de4c62653eea08595236"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\fault_ranges.yaml": {
+    "mtime": 1794931346.1301372,
+    "ast_hash": "856797313d1fd322cac31119e7821115",
+    "semantic_hash": "856797313d1fd322cac31119e7821115"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-ATT-CCAA-IDROFOBO.yaml": {
+    "mtime": 1794931346.1473227,
+    "ast_hash": "92217d211a052157769f45e7686a0f2b",
+    "semantic_hash": "92217d211a052157769f45e7686a0f2b"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-ATT-CCAA-VENTOLA.yaml": {
+    "mtime": 1794931346.1478271,
+    "ast_hash": "219f386e7123915b48b0a7a01464c69f",
+    "semantic_hash": "219f386e7123915b48b0a7a01464c69f"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-ATT-CDRA-ARRESTO.yaml": {
+    "mtime": 1794931346.1429396,
+    "ast_hash": "741df3a343dea2298e127e218ec00a30",
+    "semantic_hash": "741df3a343dea2298e127e218ec00a30"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-ATT-CDRA-DEGRADO.yaml": {
+    "mtime": 1794931346.1416726,
+    "ast_hash": "859ff9b11eec281a52d038b65bb75fa1",
+    "semantic_hash": "859ff9b11eec281a52d038b65bb75fa1"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-ATT-CDRA-RISCALD.yaml": {
+    "mtime": 1794931346.1442125,
+    "ast_hash": "a184c4050d952a39b0b91be2d16c7b30",
+    "semantic_hash": "a184c4050d952a39b0b91be2d16c7b30"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-ATT-CQFAN-FOD.yaml": {
+    "mtime": 1794931346.1504912,
+    "ast_hash": "884a9088375dd208dba7469b40dea2db",
+    "semantic_hash": "884a9088375dd208dba7469b40dea2db"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-ATT-IMV-ARRESTO.yaml": {
+    "mtime": 1794931346.1493404,
+    "ast_hash": "fb4347a60401068697bf00b0f357f2be",
+    "semantic_hash": "fb4347a60401068697bf00b0f357f2be"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-ATT-IMV-FOD.yaml": {
+    "mtime": 1794931346.1488347,
+    "ast_hash": "9ab035b5e363692c27110deb7ed0b924",
+    "semantic_hash": "9ab035b5e363692c27110deb7ed0b924"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-ATT-OGA-H2.yaml": {
+    "mtime": 1794931346.1463182,
+    "ast_hash": "c0332875d66e0b93aa3f04f1398a321c",
+    "semantic_hash": "c0332875d66e0b93aa3f04f1398a321c"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-ATT-OGA-STACK.yaml": {
+    "mtime": 1794931346.1447196,
+    "ast_hash": "c689a8524c6cfd9c7942e6c3bd4bb32a",
+    "semantic_hash": "c689a8524c6cfd9c7942e6c3bd4bb32a"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-ATT-PCA-APERTA.yaml": {
+    "mtime": 1794931346.1520226,
+    "ast_hash": "753a45f2af4cab9587662bf5f74a209d",
+    "semantic_hash": "753a45f2af4cab9587662bf5f74a209d"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-ATT-PCA-CHIUSA.yaml": {
+    "mtime": 1794931346.1515174,
+    "ast_hash": "bca5117787e81ee738eaee935aada50c",
+    "semantic_hash": "bca5117787e81ee738eaee935aada50c"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-ATT-TCS-CIRCUITO.yaml": {
+    "mtime": 1794931346.1541338,
+    "ast_hash": "f42d5d994e45e7952d1903bef381dc72",
+    "semantic_hash": "f42d5d994e45e7952d1903bef381dc72"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-FIS-INCENDIO.yaml": {
+    "mtime": 1794931346.133139,
+    "ast_hash": "ad7db6bf6d503134dce2b8341fca0701",
+    "semantic_hash": "ad7db6bf6d503134dce2b8341fca0701"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-FIS-PERDITA-PRK.yaml": {
+    "mtime": 1794931346.1301372,
+    "ast_hash": "dd7891b98633fab2096a0c862878bcc2",
+    "semantic_hash": "dd7891b98633fab2096a0c862878bcc2"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-FIS-PERDITA-RAPIDA.yaml": {
+    "mtime": 1794931346.1311386,
+    "ast_hash": "cf0e56949159edf855ea6c5452fda485",
+    "semantic_hash": "cf0e56949159edf855ea6c5452fda485"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-FIS-PORTELLO.yaml": {
+    "mtime": 1794931346.1321425,
+    "ast_hash": "e5f1790f00508faf1ce24e5077cfd242",
+    "semantic_hash": "e5f1790f00508faf1ce24e5077cfd242"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-SEN-BIAS-P.yaml": {
+    "mtime": 1794931346.1341398,
+    "ast_hash": "d4a37caf7d02ce088b15a7beec434163",
+    "semantic_hash": "d4a37caf7d02ce088b15a7beec434163"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-SEN-BLOCCO.yaml": {
+    "mtime": 1794931346.1366384,
+    "ast_hash": "ea18b4de160fff7e2072f3aa552a1cbb",
+    "semantic_hash": "ea18b4de160fff7e2072f3aa552a1cbb"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-SEN-CONDENSA-RH.yaml": {
+    "mtime": 1794931346.1391444,
+    "ast_hash": "21ee50537f459e54e171694a0fd02064",
+    "semantic_hash": "21ee50537f459e54e171694a0fd02064"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-SEN-DERIVA-CO2.yaml": {
+    "mtime": 1794931346.1346385,
+    "ast_hash": "5c56467f19ced277ea4da7c0df0bae7a",
+    "semantic_hash": "5c56467f19ced277ea4da7c0df0bae7a"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-SEN-DROPOUT.yaml": {
+    "mtime": 1794931346.1376388,
+    "ast_hash": "b5b88e2df5dcf7051f4636118f9644e0",
+    "semantic_hash": "b5b88e2df5dcf7051f4636118f9644e0"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-SEN-INVECCHIA-O2.yaml": {
+    "mtime": 1794931346.136139,
+    "ast_hash": "dbc41dc17157bbd386459c326474bb20",
+    "semantic_hash": "dbc41dc17157bbd386459c326474bb20"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-SEN-MCA-FILAMENTO.yaml": {
+    "mtime": 1794931346.1416726,
+    "ast_hash": "dc426c90c966bef3c4635f7de1ff20f1",
+    "semantic_hash": "dc426c90c966bef3c4635f7de1ff20f1"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-SEN-MCA-LINEA.yaml": {
+    "mtime": 1794931346.1406734,
+    "ast_hash": "6d602dd512dfe59094c659acdd8e0a5b",
+    "semantic_hash": "6d602dd512dfe59094c659acdd8e0a5b"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\faults\\F-SEN-RUMORE.yaml": {
+    "mtime": 1794931346.1381385,
+    "ast_hash": "007ab3724620d392fdb5722229affaa3",
+    "semantic_hash": "007ab3724620d392fdb5722229affaa3"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\modules.yaml": {
+    "mtime": 1794931346.127139,
+    "ast_hash": "0f39398b8554a4826250c69d078bd589",
+    "semantic_hash": "0f39398b8554a4826250c69d078bd589"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\monitor.yaml": {
+    "mtime": 1794932172.8952796,
+    "ast_hash": "5e00970d8f156d599f14f300cc5e4a83",
+    "semantic_hash": "5e00970d8f156d599f14f300cc5e4a83"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\nominal.yaml": {
+    "mtime": 1794708083.3687434,
+    "ast_hash": "cbf17bd33da7be4ff2d97108aceb3e75",
+    "semantic_hash": "cbf17bd33da7be4ff2d97108aceb3e75"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\scenarios\\station\\sensors.yaml": {
+    "mtime": 1794931346.1276386,
+    "ast_hash": "6c53f391468adc80835f8d67af7aca39",
+    "semantic_hash": "6c53f391468adc80835f8d67af7aca39"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\classes.yaml": {
+    "mtime": 1794766751.7449272,
+    "ast_hash": "234fd168ffbcc4b599f09285c32f9093",
+    "semantic_hash": "234fd168ffbcc4b599f09285c32f9093"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\crew_plan.yaml": {
+    "mtime": 1794777840.5149448,
+    "ast_hash": "8d11342089dddb28a76049a847cebeb0",
+    "semantic_hash": "8d11342089dddb28a76049a847cebeb0"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\tools\\ml\\groups.yaml": {
+    "mtime": 1794743708.8305469,
+    "ast_hash": "c74904dc5417c26053006abce88f8679",
+    "semantic_hash": "c74904dc5417c26053006abce88f8679"
+  },
+  "C:\\Users\\flavi\\Desktop\\health-monitoring-software\\notebooks\\mario\\ARES3_Guida_implementazione.pdf": {
+    "mtime": 1794706538.4643795,
+    "ast_hash": "10c30cec71b058686387909a1e3c790f",
+    "semantic_hash": "10c30cec71b058686387909a1e3c790f"
   }
 }

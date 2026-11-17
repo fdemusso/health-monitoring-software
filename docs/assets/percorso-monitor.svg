@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="650" viewBox="0 0 1140 650" role="img" aria-labelledby="t d">
+  <title id="t">Il percorso di un'informazione nel monitor</title>
+  <desc id="d">Le misure dei sensori entrano nei rilevatori (regole e ML), che producono segnali. Il classificatore con debounce trasforma i segnali in emergenze (sospetta, confermata, chiusa). Da ogni emergenza partono tre risposte: il playbook che mette in sicurezza la macchina, la procedura con la checklist per le persone e la risposta dell'equipaggio.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1e293b; text-anchor: middle; }
+      .title { font-size: 18px; font-weight: 700; }
+      .sub   { font-size: 14px; fill: #475569; }
+      .lbl   { font-size: 13px; fill: #475569; font-style: italic; }
+      .box   { fill: #f8fafc; stroke-width: 2; }
+      .line  { stroke: #475569; stroke-width: 2.5; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1140" height="650" fill="#ffffff"/>
+
+  <!-- misure dei sensori -->
+  <rect x="40" y="20" width="300" height="60" rx="30" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text class="title" x="190" y="46">misure dei sensori</text>
+  <text class="sub" x="190" y="66">Observation.value</text>
+  <line class="line" x1="190" y1="80" x2="190" y2="124" marker-end="url(#arr)"/>
+
+  <!-- riga 1: rilevatori -> segnali -->
+  <rect class="box" x="40" y="130" width="300" height="100" rx="14" stroke="#b45309"/>
+  <text class="title" x="190" y="172" style="fill:#b45309">RILEVATORI</text>
+  <text class="sub" x="190" y="198">regole e ML</text>
+
+  <line class="line" x1="340" y1="180" x2="414" y2="180" marker-end="url(#arr)"/>
+
+  <rect class="box" x="420" y="130" width="300" height="100" rx="14" stroke="#b45309"/>
+  <text class="title" x="570" y="160" style="fill:#b45309">SEGNALI</text>
+  <text class="sub" x="570" y="184">Signal: «prove di un'emergenza</text>
+  <text class="sub" x="570" y="203">di tipo X nel modulo Y»</text>
+
+  <!-- segnali -> classificatore -->
+  <line class="line" x1="570" y1="230" x2="570" y2="284" marker-end="url(#arr)"/>
+
+  <!-- riga 2: classificatore -> emergenza -->
+  <rect class="box" x="420" y="290" width="300" height="100" rx="14" stroke="#9a3412"/>
+  <text class="title" x="570" y="332" style="fill:#9a3412">CLASSIFICATORE</text>
+  <text class="sub" x="570" y="358">con debounce</text>
+
+  <line class="line" x1="720" y1="340" x2="794" y2="340" marker-end="url(#arr)"/>
+
+  <rect class="box" x="800" y="290" width="300" height="100" rx="14" stroke="#be123c"/>
+  <text class="title" x="950" y="332" style="fill:#be123c">EMERGENZA</text>
+  <text class="sub" x="950" y="358">sospetta → confermata → chiusa</text>
+
+  <!-- emergenza -> tre risposte -->
+  <line class="line" x1="950" y1="390" x2="950" y2="430"/>
+  <line class="line" x1="190" y1="430" x2="950" y2="430"/>
+  <line class="line" x1="190" y1="430" x2="190" y2="474" marker-end="url(#arr)"/>
+  <line class="line" x1="570" y1="430" x2="570" y2="474" marker-end="url(#arr)"/>
+  <line class="line" x1="950" y1="430" x2="950" y2="474" marker-end="url(#arr)"/>
+  <text class="lbl" x="1040" y="418">tre risposte in parallelo</text>
+
+  <!-- riga 3: le tre risposte -->
+  <rect class="box" x="40" y="480" width="300" height="120" rx="14" stroke="#0f766e"/>
+  <text class="title" x="190" y="526" style="fill:#0f766e">PLAYBOOK</text>
+  <text class="sub" x="190" y="554">mette in sicurezza</text>
+  <text class="sub" x="190" y="573">la macchina</text>
+
+  <rect class="box" x="420" y="480" width="300" height="120" rx="14" stroke="#4338ca"/>
+  <text class="title" x="570" y="526" style="fill:#4338ca">PROCEDURA</text>
+  <text class="sub" x="570" y="554">checklist</text>
+  <text class="sub" x="570" y="573">per le persone</text>
+
+  <rect class="box" x="800" y="480" width="300" height="120" rx="14" stroke="#475569"/>
+  <text class="title" x="950" y="526" style="font-size:16px">RISPOSTA DELL'EQUIPAGGIO</text>
+  <text class="sub" x="950" y="554">gli NPC: raduna,</text>
+  <text class="sub" x="950" y="573">ripara, assiste</text>
+</svg>

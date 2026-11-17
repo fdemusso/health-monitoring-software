@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="760" viewBox="0 0 1300 760" role="img" aria-labelledby="t d">
+  <title id="t">La stazione simulata</title>
+  <desc id="d">Schema topologico dei 16 volumi d'aria della stazione: nodi, laboratori, moduli di servizio, quattro cabine equipaggio, il lifeboat e la tuta EVA, collegati dai portelli. L'area dei cerchi è proporzionale al volume d'aria libero.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1e293b; text-anchor: middle; }
+      .name  { font-size: 15px; font-weight: 700; }
+      .vol   { font-size: 12px; fill: #475569; }
+      .out   { font-size: 13px; font-weight: 600; }
+      .chip  { font-size: 11.5px; fill: #475569; font-family: "Cascadia Mono", Consolas, "Courier New", monospace; }
+      .note  { font-size: 13px; fill: #475569; text-anchor: start; }
+      .hatch { stroke: #475569; stroke-width: 6; stroke-linecap: round; }
+      .vent  { stroke: #be123c; stroke-width: 2; stroke-dasharray: 5 4; }
+      .gate  { fill: #ffffff; stroke: #475569; stroke-width: 2; }
+      .nod   { fill: #e0e7ff; stroke: #4338ca; stroke-width: 2.5; }
+      .lab   { fill: #ccfbf1; stroke: #0f766e; stroke-width: 2.5; }
+      .srv   { fill: #fef3c7; stroke: #b45309; stroke-width: 2.5; }
+      .cab   { fill: #ffe4e6; stroke: #be123c; stroke-width: 2; }
+      .veh   { fill: #dcfce7; stroke: #15803d; stroke-width: 2.5; }
+    </style>
+  </defs>
+
+  <rect width="1300" height="760" fill="#ffffff"/>
+
+  <text x="40" y="44" style="font-size:24px;font-weight:700;text-anchor:start">La stazione simulata</text>
+  <text class="note" x="40" y="68">16 volumi d'aria</text>
+  <text class="note" x="40" y="86">area dei cerchi ∝ volume libero</text>
+
+  <!-- ===== collegamenti (sotto i cerchi) ===== -->
+  <!-- portelli del nodo centrale -->
+  <line class="hatch" x1="430" y1="370" x2="700" y2="370"/>
+  <line class="hatch" x1="700" y1="370" x2="960" y2="370"/>
+  <line class="hatch" x1="430" y1="370" x2="200" y2="370"/>
+  <line class="hatch" x1="430" y1="370" x2="430" y2="190"/>
+  <line class="hatch" x1="430" y1="190" x2="430" y2="70"/>
+  <line class="hatch" x1="430" y1="370" x2="430" y2="550"/>
+  <line class="hatch" x1="430" y1="550" x2="230" y2="550"/>
+  <!-- portelli di NOD2 -->
+  <line class="hatch" x1="960" y1="370" x2="1130" y2="190"/>
+  <line class="hatch" x1="960" y1="370" x2="1170" y2="320"/>
+  <line class="hatch" x1="960" y1="370" x2="1170" y2="470"/>
+  <!-- bocche di ventilazione verso le cabine -->
+  <line class="vent" x1="960" y1="370" x2="860" y2="590"/>
+  <line class="vent" x1="960" y1="370" x2="930" y2="590"/>
+  <line class="vent" x1="960" y1="370" x2="1000" y2="590"/>
+  <line class="vent" x1="960" y1="370" x2="1070" y2="590"/>
+  <!-- EVA: nessun portello, ci si arriva per programma (dall'airlock) -->
+  <line x1="200" y1="370" x2="70" y2="370" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>
+
+  <!-- portelli chiudibili (maniglie) -->
+  <rect class="gate" x="559" y="359" width="8" height="22" rx="2"/>
+  <rect class="gate" x="831" y="359" width="8" height="22" rx="2"/>
+  <rect class="gate" x="305" y="359" width="8" height="22" rx="2"/>
+  <rect class="gate" x="419" y="276" width="22" height="8" rx="2"/>
+  <rect class="gate" x="419" y="114" width="22" height="8" rx="2"/>
+  <rect class="gate" x="419" y="458" width="22" height="8" rx="2"/>
+  <rect class="gate" x="313" y="539" width="8" height="22" rx="2"/>
+  <rect class="gate" x="1040" y="270" width="8" height="22" rx="2" transform="rotate(-46.6 1044 281)"/>
+  <rect class="gate" x="1052" y="336" width="8" height="22" rx="2" transform="rotate(-13.4 1056 347)"/>
+  <!-- portello del lifeboat: normalmente chiuso -->
+  <rect x="1071" y="414" width="8" height="22" rx="2" transform="rotate(25.5 1075 425)" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+
+  <!-- ===== moduli ===== -->
+  <!-- nodi -->
+  <circle class="nod" cx="430" cy="370" r="42"/>
+  <text class="name" x="430" y="369">NOD1</text><text class="vol" x="430" y="386">59,5 m³</text>
+  <circle class="nod" cx="960" cy="370" r="36"/>
+  <text class="name" x="960" y="369">NOD2</text><text class="vol" x="960" y="386">43,4 m³</text>
+  <circle class="nod" cx="430" cy="550" r="38.5"/>
+  <text class="name" x="430" y="549">NOD3</text><text class="vol" x="430" y="566">49,0 m³</text>
+  <!-- laboratori -->
+  <circle class="lab" cx="700" cy="370" r="46"/>
+  <text class="name" x="700" y="369">USL</text><text class="vol" x="700" y="386">68,9 m³</text>
+  <circle class="lab" cx="1130" cy="190" r="39"/>
+  <text class="name" x="1130" y="189">COL</text><text class="vol" x="1130" y="206">50,0 m³</text>
+  <circle class="lab" cx="1170" cy="320" r="55"/>
+  <text class="name" x="1170" y="315">JPM</text><text class="vol" x="1170" y="333">100,1 m³</text>
+  <!-- servizio -->
+  <circle class="srv" cx="430" cy="190" r="38"/>
+  <text class="name" x="430" y="189">SM</text><text class="vol" x="430" y="206">46,5 m³</text>
+  <circle class="srv" cx="200" cy="370" r="30"/>
+  <text class="name" x="200" y="369">AL</text><text class="vol" x="200" y="385">28,9 m³</text>
+  <circle class="srv" cx="430" cy="70" r="14.5"/>
+  <text class="out" x="456" y="75" style="text-anchor:start">PRK · 7,0 m³</text>
+  <circle class="srv" cx="230" cy="550" r="13.5"/>
+  <text class="out" x="230" y="585">CUP · 6,0 m³</text>
+  <!-- cabine -->
+  <circle class="cab" cx="860" cy="590" r="8"/><text class="out" x="860" y="620">CQ1</text>
+  <circle class="cab" cx="930" cy="590" r="8"/><text class="out" x="930" y="620">CQ2</text>
+  <circle class="cab" cx="1000" cy="590" r="8"/><text class="out" x="1000" y="620">CQ3</text>
+  <circle class="cab" cx="1070" cy="590" r="8"/><text class="out" x="1070" y="620">CQ4</text>
+  <text class="vol" x="965" y="642">cabine equipaggio · 2,1 m³ ciascuna · ventola, non chiudibili</text>
+  <!-- veicolo e tuta -->
+  <circle class="veh" cx="1170" cy="470" r="13.7"/>
+  <text class="out" x="1170" y="505">lifeboat · 6,2 m³</text>
+  <text class="vol" x="1170" y="521">Crew Dragon, mezzo di ritorno</text>
+  <circle class="veh" cx="70" cy="370" r="19"/>
+  <text class="out" x="70" y="410">EVA · 12 m³</text>
+  <text class="vol" x="70" y="426">tuta, per programma</text>
+
+  <!-- macchine di bordo -->
+  <text class="chip" x="442" y="430" style="text-anchor:start">CCAA</text>
+  <text class="chip" x="700" y="434">CDRA-A · PCA · CCAA</text>
+  <text class="chip" x="960" y="324">CCAA</text>
+  <text class="chip" x="430" y="607">CDRA-B (standby) · OGA · TCS · CCAA</text>
+  <text class="chip" x="1130" y="243">CCAA</text>
+  <text class="chip" x="1170" y="347">CCAA</text>
+
+  <!-- ===== legenda ===== -->
+  <g transform="translate(40,664)">
+    <circle class="nod" cx="10" cy="8" r="8"/><text class="note" x="26" y="13">nodi</text>
+    <circle class="lab" cx="90" cy="8" r="8"/><text class="note" x="106" y="13">laboratori</text>
+    <circle class="srv" cx="200" cy="8" r="8"/><text class="note" x="216" y="13">servizio</text>
+    <circle class="cab" cx="300" cy="8" r="8"/><text class="note" x="316" y="13">cabine</text>
+    <circle class="veh" cx="385" cy="8" r="8"/><text class="note" x="401" y="13">veicolo / tuta</text>
+
+    <line class="hatch" x1="0" y1="44" x2="38" y2="44"/><rect class="gate" x="15" y="33" width="8" height="22" rx="2"/>
+    <text class="note" x="50" y="49">portello chiudibile (la ventola IMV è sul portello)</text>
+    <rect x="344" y="33" width="8" height="22" rx="2" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+    <text class="note" x="362" y="49">portello del lifeboat, normalmente chiuso</text>
+    <line class="vent" x1="0" y1="76" x2="38" y2="76"/>
+    <text class="note" x="50" y="81">bocca di ventilazione (CO₂: solo il 7 % dello scambio lava il viso)</text>
+  </g>
+  <text class="note" x="720" y="690">I portelli formano un albero: chiuderne uno divide l'aria della stazione in due parti.</text>
+  <text class="note" x="720" y="710">Gas e calore passano per differenza di pressione, di concentrazione e con le ventole.</text>
+</svg>

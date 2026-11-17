@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="770" viewBox="0 0 1140 770" role="img" aria-labelledby="t d">
+  <title id="t">La catena dei dati e dell'addestramento ML</title>
+  <desc id="d">Gli scenari (stazione, guasto, seme) entrano in make_dataset.py, che scrive features.parquet. Da lì partono quattro addestramenti: stadio A (anomalie), stadio B (diagnosi), baseline dell'equipaggio e famiglia medica del diagnosticatore. Tutti confluiscono in check_monitor.py, che prova il monitor vero su corse intere.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1e293b; text-anchor: middle; }
+      .title { font-size: 17px; font-weight: 700; }
+      .sub   { font-size: 13.5px; fill: #475569; }
+      .tag   { font-size: 13px; font-style: italic; fill: #475569; }
+      .out   { font-size: 12.5px; fill: #1e293b; font-family: "Cascadia Mono", Consolas, "Courier New", monospace; }
+      .box   { fill: #f8fafc; stroke-width: 2; }
+      .line  { stroke: #475569; stroke-width: 2.5; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1140" height="770" fill="#ffffff"/>
+
+  <!-- scenari -->
+  <rect x="420" y="20" width="300" height="60" rx="30" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text class="title" x="570" y="46">scenari</text>
+  <text class="sub" x="570" y="66">stazione + guasto + seme</text>
+  <line class="line" x1="570" y1="80" x2="570" y2="124" marker-end="url(#arr)"/>
+
+  <!-- make_dataset -->
+  <rect class="box" x="270" y="130" width="600" height="90" rx="14" stroke="#334155"/>
+  <text class="title" x="570" y="162">tools/ml/make_dataset.py</text>
+  <text class="sub" x="570" y="186">un processo per corsa, in parallelo</text>
+  <text class="sub" x="570" y="205">--features scrive le caratteristiche</text>
+  <line class="line" x1="570" y1="220" x2="570" y2="264" marker-end="url(#arr)"/>
+
+  <!-- dati -->
+  <rect class="box" x="270" y="270" width="600" height="80" rx="14" stroke="#334155"/>
+  <text class="title" x="570" y="303">features.parquet</text>
+  <text class="sub" x="570" y="328">+ crew.parquet per l'equipaggio · + meta.json</text>
+
+  <!-- fan-out -->
+  <line class="line" x1="570" y1="350" x2="570" y2="390"/>
+  <line class="line" x1="150" y1="390" x2="990" y2="390"/>
+  <line class="line" x1="150" y1="390" x2="150" y2="434" marker-end="url(#arr)"/>
+  <line class="line" x1="430" y1="390" x2="430" y2="434" marker-end="url(#arr)"/>
+  <line class="line" x1="710" y1="390" x2="710" y2="434" marker-end="url(#arr)"/>
+  <line class="line" x1="990" y1="390" x2="990" y2="434" marker-end="url(#arr)"/>
+
+  <!-- stadio A -->
+  <rect class="box" x="25" y="440" width="250" height="130" rx="14" stroke="#0f766e"/>
+  <text class="title" x="150" y="472" style="fill:#0f766e">train_anomaly.py</text>
+  <text class="tag" x="150" y="494">stadio A · anomalie</text>
+  <text class="out" x="150" y="525">models/station_v1/</text>
+  <text class="out" x="150" y="544">detector_&lt;gruppo&gt;.joblib</text>
+
+  <!-- stadio B -->
+  <rect class="box" x="305" y="440" width="250" height="130" rx="14" stroke="#4338ca"/>
+  <text class="title" x="430" y="472" style="fill:#4338ca">train_diagnoser.py</text>
+  <text class="tag" x="430" y="494">stadio B · diagnosi</text>
+  <text class="out" x="430" y="525">models/station_v1/</text>
+  <text class="out" x="430" y="544">diagnoser.joblib</text>
+
+  <!-- crew -->
+  <rect class="box" x="585" y="440" width="250" height="130" rx="14" stroke="#b45309"/>
+  <text class="title" x="710" y="472" style="fill:#b45309">train_crew.py</text>
+  <text class="tag" x="710" y="494">baseline equipaggio</text>
+  <text class="out" x="710" y="525">models/station_v2/</text>
+  <text class="out" x="710" y="544">crew_baseline.joblib</text>
+
+  <!-- medica -->
+  <rect class="box" x="865" y="440" width="250" height="130" rx="14" stroke="#be123c"/>
+  <text class="title" x="990" y="470" style="fill:#be123c">train_diagnoser.py</text>
+  <text class="tag" x="990" y="489" style="font-style:normal;font-family:'Cascadia Mono',Consolas,'Courier New',monospace;font-size:12px">--families medical</text>
+  <text class="tag" x="990" y="509">famiglia medica (nuova)</text>
+  <text class="out" x="990" y="535">models/station_v2/</text>
+  <text class="out" x="990" y="554">diagnoser.joblib</text>
+
+  <!-- fan-in -->
+  <line class="line" x1="150" y1="570" x2="150" y2="600"/>
+  <line class="line" x1="430" y1="570" x2="430" y2="600"/>
+  <line class="line" x1="710" y1="570" x2="710" y2="600"/>
+  <line class="line" x1="990" y1="570" x2="990" y2="600"/>
+  <line class="line" x1="150" y1="600" x2="990" y2="600"/>
+  <line class="line" x1="570" y1="600" x2="570" y2="644" marker-end="url(#arr)"/>
+
+  <!-- check_monitor -->
+  <rect class="box" x="270" y="650" width="600" height="90" rx="14" stroke="#15803d"/>
+  <text class="title" x="570" y="682" style="fill:#15803d">tools/ml/check_monitor.py</text>
+  <text class="sub" x="570" y="706">il monitor VERO su corse intere</text>
+  <text class="sub" x="570" y="725">→ falsi allarmi e ritardi di rilevazione</text>
+</svg>

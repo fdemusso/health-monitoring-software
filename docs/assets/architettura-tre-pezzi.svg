@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="470" viewBox="0 0 1260 470" role="img" aria-labelledby="t d">
+  <title id="t">I tre pezzi di ARES 3</title>
+  <desc id="d">Il simulatore invia le misure al monitor, il monitor invia un messaggio JSON per tick alla dashboard. I comandi tornano indietro dalla dashboard al monitor e dal monitor al simulatore, con effetto al tick successivo.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1e293b; }
+      .head { font-size: 19px; font-weight: 700; fill: #fff; }
+      .sub  { font-size: 14px; font-style: italic; fill: #fff; opacity: .92; }
+      .item { font-size: 15px; }
+      .lbl  { font-size: 12.5px; fill: #475569; text-anchor: middle; }
+      .note { font-size: 13.5px; fill: #475569; text-anchor: middle; }
+      .bullet { fill: #94a3b8; }
+    </style>
+  </defs>
+
+  <rect width="1260" height="470" fill="#ffffff"/>
+
+  <!-- 1. SIMULATORE -->
+  <rect x="40" y="40" width="300" height="300" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M40 54 a14 14 0 0 1 14 -14 h272 a14 14 0 0 1 14 14 v46 h-300 z" fill="#0f766e"/>
+  <text class="head" x="60" y="68">1. SIMULATORE</text>
+  <text class="sub" x="60" y="90">(la «realtà»)</text>
+  <g class="item">
+    <circle class="bullet" cx="64" cy="139" r="3.5"/><text class="item" x="78" y="144">stazione: 16 volumi d'aria</text>
+    <circle class="bullet" cx="64" cy="173" r="3.5"/><text class="item" x="78" y="178">4 astronauti (fisiologia)</text>
+    <circle class="bullet" cx="64" cy="207" r="3.5"/><text class="item" x="78" y="212">sensori (rumore, guasti)</text>
+    <circle class="bullet" cx="64" cy="241" r="3.5"/><text class="item" x="78" y="246">macchine di bordo</text>
+    <circle class="bullet" cx="64" cy="275" r="3.5"/><text class="item" x="78" y="280">guasti iniettati</text>
+  </g>
+
+  <!-- 2. MONITOR -->
+  <rect x="480" y="40" width="300" height="300" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M480 54 a14 14 0 0 1 14 -14 h272 a14 14 0 0 1 14 14 v46 h-300 z" fill="#b45309"/>
+  <text class="head" x="500" y="68">2. MONITOR</text>
+  <text class="sub" x="500" y="90">(il «cervello» di bordo)</text>
+  <g>
+    <circle class="bullet" cx="504" cy="139" r="3.5"/><text class="item" x="518" y="144">rilevatori a regole</text>
+    <circle class="bullet" cx="504" cy="173" r="3.5"/><text class="item" x="518" y="178">ML stadio A (anomalia)</text>
+    <circle class="bullet" cx="504" cy="207" r="3.5"/><text class="item" x="518" y="212">ML stadio B (diagnosi)</text>
+    <circle class="bullet" cx="504" cy="241" r="3.5"/><text class="item" x="518" y="246">ML equipaggio (baseline)</text>
+    <circle class="bullet" cx="504" cy="275" r="3.5"/><text class="item" x="518" y="280">emergenze → playbook / procedure</text>
+  </g>
+
+  <!-- 3. DASHBOARD -->
+  <rect x="920" y="40" width="300" height="300" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M920 54 a14 14 0 0 1 14 -14 h272 a14 14 0 0 1 14 14 v46 h-300 z" fill="#4338ca"/>
+  <text class="head" x="940" y="68">3. DASHBOARD</text>
+  <text class="sub" x="940" y="90">(gli «occhi» e le mani)</text>
+  <g>
+    <circle class="bullet" cx="944" cy="139" r="3.5"/><text class="item" x="958" y="144">pagina Stato</text>
+    <circle class="bullet" cx="944" cy="173" r="3.5"/><text class="item" x="958" y="178">pagina Equipaggio</text>
+    <circle class="bullet" cx="944" cy="207" r="3.5"/><text class="item" x="958" y="212">ologramma del corpo</text>
+    <circle class="bullet" cx="944" cy="241" r="3.5"/><text class="item" x="958" y="246">checklist, richieste</text>
+    <circle class="bullet" cx="944" cy="275" r="3.5"/><text class="item" x="958" y="280">pulsanti di comando</text>
+  </g>
+
+  <!-- frecce in avanti (misure -> monitor -> dashboard) -->
+  <line x1="346" y1="170" x2="474" y2="170" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text class="lbl" x="410" y="145">misure dei</text>
+  <text class="lbl" x="410" y="161">sensori</text>
+
+  <line x1="786" y1="170" x2="914" y2="170" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text class="lbl" x="850" y="145">un messaggio</text>
+  <text class="lbl" x="850" y="161">JSON per tick</text>
+
+  <!-- frecce di ritorno (comandi) -->
+  <line x1="914" y1="260" x2="786" y2="260" stroke="#475569" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+  <text class="lbl" x="850" y="285">comandi</text>
+  <text class="lbl" x="850" y="301">dell'utente</text>
+
+  <line x1="474" y1="260" x2="346" y2="260" stroke="#475569" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+  <text class="lbl" x="410" y="285">azioni: effetto</text>
+  <text class="lbl" x="410" y="301">un tick dopo</text>
+
+  <!-- legenda -->
+  <line x1="420" y1="395" x2="470" y2="395" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="482" y="400" style="font-size:13.5px;fill:#475569;font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif">dati (ogni tick)</text>
+  <line x1="680" y1="395" x2="730" y2="395" stroke="#475569" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+  <text x="742" y="400" style="font-size:13.5px;fill:#475569;font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif">comandi</text>
+  <text class="note" x="630" y="440">Il monitor vede solo le misure dei sensori, mai la verità fisica del simulatore.</text>
+</svg>
