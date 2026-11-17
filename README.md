@@ -78,11 +78,11 @@ uv run pytest -q -n auto
 
 # Live: WebSocket bridge + dashboard
 uv sync --extra serve
-uv run ares3 serve scenarios/station/nominal.yaml --speed 5 --warmup-h 4
+uv run ares3 serve scenarios/station/nominal.yaml --speed 5 --warmup-h 6
 cd dashboard && pnpm install && pnpm dev
 ```
 
-`--warmup-h 4` simulates four hours ahead, so the ML stages are primed and the charts start full.
+`--warmup-h 6` simulates six hours ahead, so the ML stages are primed (the medical classes were trained with at least 6 h of history) and the charts start full.
 
 Prefer containers? See `docs/USO-DOCKER.md`. Deploying for real? See `docs/deploy.md`.
 
@@ -141,7 +141,7 @@ docker compose run --rm --entrypoint pytest ares3 -q
 ```bash
 docker build -f deploy/Dockerfile -t ares3-serve .
 docker run --rm -p 8765:8765 ares3-serve serve scenarios/station/nominal.yaml \
-    --host 0.0.0.0 --speed 5 --warmup-h 4
+    --host 0.0.0.0 --speed 5 --warmup-h 6
 ```
 
 `--host 0.0.0.0` is required inside a container, otherwise the published port is unreachable. The WebSocket then listens at `ws://127.0.0.1:8765`. Start the dashboard on the host (`cd dashboard && pnpm install && pnpm dev`) and it connects on its own. The warm-up takes about a minute, and the ML stages are ready right after.

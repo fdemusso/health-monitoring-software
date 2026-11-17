@@ -117,8 +117,8 @@ wobble on hr / spo2 / resp_rate, because a real adult does not have a ruler-stra
 smooth model (datasets and ML stay identical: the engine default is 0). With K >= 0.5 the `crew_baseline` ML (`models/station_v2`, trained on
 smooth vitals) flags everyone: to use K=1 it must be retrained with data generated with the same variability.
 
-`ares3 serve ... --warmup-h 4` advances the simulation by 4 hours (about a real minute) before going live: the ML detectors need
-3 simulated hours of history before judging, and the charts' history starts already full. The port opens IMMEDIATELY (after
+`ares3 serve ... --warmup-h 6` advances the simulation by 6 hours (a minute or two on a desktop, a few on the server) before going live:
+the ML detectors need 3 simulated hours of history before judging, the medical classes of the diagnosis were trained with at least 6, and the charts' history starts already full. The port opens IMMEDIATELY (after
 scenario and models load, a few seconds): during the warm-up the server is in the `warming` state.
 
 - `hello` carries `"state": "warming" | "live"`.
