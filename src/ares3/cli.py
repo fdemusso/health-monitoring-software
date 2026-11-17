@@ -91,7 +91,7 @@ def _serve(args: argparse.Namespace) -> int:
     print(f"serving {sc.file.name} on ws://{args.host}:{args.port} (speed {args.speed:g}x, Ctrl-C to stop)")
     try:
         asyncio.run(serve(session, args.host, args.port, token=args.token or os.environ.get("ARES3_TOKEN") or None,
-                          origins=args.allow_origin or None, max_clients=args.max_clients,
+                          origins=args.allow_origin or None, max_clients=args.max_clients, max_per_ip=args.max_per_ip,
                           guest_commands=frozenset(c for c in args.guest_commands.split(",") if c),
                           warmup_s=warmup_s, warmup_done=on_warm))
     except KeyboardInterrupt:
@@ -129,6 +129,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--pause-when-idle", action="store_true",
                    help="stand still while no client is connected (a server left running costs no CPU; time resumes on the first connection)")
     s.add_argument("--max-clients", type=int, default=100, help="simultaneous connections")
+    s.add_argument("--max-per-ip", type=int, default=0, help="simultaneous connections from one address (0 = no limit; behind the Cloudflare tunnel: CF-Connecting-IP)")
     s.add_argument("--max-speed", type=float, default=60.0, help="highest speed a client can ask for (the dashboard offers 1-60; a public server: 60 or less)")
     s.add_argument("--warmup-h", type=float, default=0.0, metavar="H",
                    help="simulated hours to run ahead at startup: the ML detectors are ready (they need 3 h) and the charts start full "

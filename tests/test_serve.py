@@ -3,6 +3,7 @@ import json
 
 import pytest
 
+from ares3.schemas.faults import FaultSpec
 from ares3.serve import Session
 
 _FIRE = {"id": "dbg", "type": "fire", "targets": ["lab"], "start_s": 0, "params": {"heat_w": 1000},
@@ -311,3 +312,144 @@ def test_warm_up_cache_keeps_only_the_latest_and_survives_garbage(station, tmp_p
     assert [p.name for p in tmp_path.glob("warmup-*.pkl")] == ["warmup-new.pkl"]
     (tmp_path / "warmup-bad.pkl").write_bytes(b"not a pickle")
     assert not cache.load(Session(station, paused=True), tmp_path, "bad")  # unreadable: warm up normally
+
+
+_POISON = [
+    {"id": "p1", "type": "leak", "targets": ["hab"], "params": {"kg_day": "x"}},
+    {"id": "p2", "type": "fire", "targets": ["hab"], "params": {"heat_w": 1e999}},
+    {"id": "p3", "type": "leak", "targets": ["hab"], "params": {"kg_day": 1e30}},
+    {"id": "p4", "type": "leak", "targets": ["hab"], "params": {"steps": [[0, [[[[1]]]]]]}},
+]
+
+
+def test_a_visitor_cannot_inject_poisoned_fault_params(station):
+    s = Session(station, paused=True)
+    for f in _POISON:
+        r = s.handle(_cmd("inject_event", fault=f))
+        assert r["ok"] is False and "param" in r["error"], f
+    assert s.handle(_cmd("inject_event", fault={"id": "ok", "type": "fire", "targets": ["hab"], "params": {"heat_w": 1000}}))["ok"]
+    for bad in ({"fault": "x"}, {"fault": None}):  # wrong shapes are replies, not dropped connections
+        assert s.handle(_cmd("inject_event", **bad))["ok"] is False
+    assert s.handle({"type": "command", "id": 1, "cmd": "pause", "args": [1]})["ok"] is False
+
+
+def test_too_many_injected_faults_are_refused(station):
+    s = Session(station, paused=True)
+    for i in range(200):
+        assert s.handle(_cmd("inject_event", fault={"id": f"f{i}", "type": "co2_source", "targets": ["hab"], "params": {"mol_s": 0.0}}))["ok"]
+    assert "too many" in s.handle(_cmd("inject_event", fault={"id": "x", "type": "co2_source", "targets": ["hab"]}))["error"]
+    s.handle(_cmd("reset"))
+    assert s.handle(_cmd("inject_event", fault={"id": "x", "type": "co2_source", "targets": ["hab"]}))["ok"]
+
+
+def test_an_engine_failure_resets_the_simulation_instead_of_freezing_it(station):
+    s = Session(station, paused=True)
+    s.advance(5)
+    s.engine.injector.add(FaultSpec(id="boom", type="leak", targets=["hab"], start_s=0, params={"kg_day": "x"}))  # bypasses the check
+    s.advance(5)
+    assert s.resets_after_crash == 1 and s.engine.clock.t_s < 5  # cold again
+    s.advance(3)
+    assert json.loads(s.frame())["tick"]["tick"] == 2
+
+
+def test_connecting_restarts_a_dead_simulation_loop(station):
+    pytest.importorskip("websockets")
+    from websockets.asyncio.client import connect
+
+    from ares3.serve.server import serve
+
+    async def go():
+        s = Session(station, speed=50.0, max_fps=20.0)
+        real_run, calls = s.run, []
+
+        async def run_once_then_die(emit):  # the first loop dies at once, the restarted one is the real one
+            calls.append(1)
+            if len(calls) == 1:
+                raise RuntimeError("boom")
+            await real_run(emit)
+
+        s.run = run_once_then_die
+        ready = asyncio.get_running_loop().create_future()
+        server = asyncio.create_task(serve(s, "127.0.0.1", 0, ready))
+        port = await ready
+        try:
+            async with connect(f"ws://127.0.0.1:{port}/") as ws:
+                assert json.loads(await ws.recv())["type"] == "hello"
+                while json.loads(await asyncio.wait_for(ws.recv(), 10))["type"] != "tick":
+                    pass
+            assert len(calls) >= 2
+        finally:
+            server.cancel()
+            await asyncio.wait([server], timeout=5)
+
+    asyncio.run(go())
+
+
+def test_one_address_cannot_fill_every_slot(station):
+    pytest.importorskip("websockets")
+    from websockets.asyncio.client import connect
+
+    from ares3.serve.server import serve
+
+    async def go():
+        s = Session(station, speed=50.0, max_fps=20.0)
+        ready = asyncio.get_running_loop().create_future()
+        server = asyncio.create_task(serve(s, "127.0.0.1", 0, ready, max_clients=8, max_per_ip=2))
+        port = await ready
+        try:
+            url = f"ws://127.0.0.1:{port}/"
+            async with connect(url) as a, connect(url) as b:
+                for ws in (a, b):
+                    assert json.loads(await ws.recv())["type"] == "hello"
+                async with connect(url) as c:
+                    with pytest.raises(Exception) as err:
+                        await asyncio.wait_for(c.recv(), 5)
+                    assert "1013" in str(err.value)
+                async with connect(url, additional_headers={"CF-Connecting-IP": "203.0.113.9"}) as d:  # another visitor
+                    assert json.loads(await d.recv())["type"] == "hello"
+        finally:
+            server.cancel()
+            await asyncio.wait([server], timeout=5)
+
+    asyncio.run(go())
+
+
+def test_health_endpoint_tells_a_monitor_whether_the_simulation_is_alive(station):
+    pytest.importorskip("websockets")
+    import urllib.error
+    import urllib.request
+
+    from websockets.asyncio.client import connect
+
+    from ares3.serve.server import serve
+
+    def get(url, **headers):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=5) as r:
+                return r.status, json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read())
+
+    async def go():
+        s = Session(station, speed=50.0, max_fps=20.0, pause_when_idle=True)
+        ready = asyncio.get_running_loop().create_future()
+        server = asyncio.create_task(serve(s, "127.0.0.1", 0, ready, token="s3cret", origins=["https://ares.example"]))
+        port = await ready
+        base = f"http://127.0.0.1:{port}/health"
+        run = asyncio.get_running_loop().run_in_executor
+        try:
+            assert await run(None, get, base) == (200, {"status": "ok"})  # idle: standing still is fine, and no details without the token
+            code, body = await run(None, get, base + "?token=s3cret")
+            assert code == 200 and body["idle"] is True and body["watchers"] == 0
+            assert (await run(None, lambda: get(base, Authorization="Bearer s3cret")))[1]["state"] == "live"
+            assert "state" not in (await run(None, get, base + "?token=wrong"))[1]
+            async with connect(f"ws://127.0.0.1:{port}/", origin="https://ares.example") as ws:  # the socket still works next to it
+                assert json.loads(await ws.recv())["type"] == "hello"
+                s.last_advance -= 60  # someone is watching and no tick for a minute: a stall
+                assert (await run(None, get, base))[0] == 503
+            s.last_advance = asyncio.get_running_loop().time()
+        finally:
+            server.cancel()
+            await asyncio.wait([server], timeout=5)
+
+    asyncio.run(go())

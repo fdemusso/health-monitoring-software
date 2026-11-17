@@ -1,0 +1,5 @@
+# Entry point for Dockge (stack folder /opt/stacks/ares3): it only looks for compose.yaml there, the real file is deploy/docker-compose.yml.
+# Secrets stay in deploy/.env (docs/deploy.md). Without Dockge nothing changes: `docker compose -f deploy/docker-compose.yml --env-file deploy/.env ...` works as before.
+include:
+  - path: deploy/docker-compose.yml
+    env_file: deploy/.env

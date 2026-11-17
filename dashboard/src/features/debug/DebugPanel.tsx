@@ -71,9 +71,9 @@ export function DebugPanel() {
         {st.commandError && <p className="mb-4 rounded-lg bg-status-danger-soft p-2 text-status-danger-foreground">{st.commandError}</p>}
 
         <Section title="Time" hint={tick ? `Simulated time ${clock(tick.t_sim_s)} · runs ${st.speed}× faster than real time${st.paused ? ' · paused' : ''}` : undefined}>
-          <ToggleGroup joined className="w-full [&>button]:flex-1 [&>button]:px-0" value={String(st.speed)} onChange={(v) => cmd.setSpeed(Number(v))} options={SPEED_OPTIONS} />
+          <ToggleGroup joined className="w-full [&>button]:flex-1 [&>button]:px-0" value={String(st.speed)} disabled={!st.operator} onChange={(v) => cmd.setSpeed(Number(v))} options={SPEED_OPTIONS} />
           <div className="mt-2 flex gap-2">
-            <Button variant="outline" className="flex-1" onClick={() => (st.paused ? cmd.resume() : cmd.pause())}>{st.paused ? 'Resume' : 'Pause'}</Button>
+            <Button variant="outline" className="flex-1" disabled={!st.operator} title={st.operator ? undefined : 'Needs the operator token'} onClick={() => (st.paused ? cmd.resume() : cmd.pause())}>{st.paused ? 'Resume' : 'Pause'}</Button>
             <Button variant="outline" className="flex-1" onClick={() => cmd.reset()}>Start over</Button>
           </div>
         </Section>

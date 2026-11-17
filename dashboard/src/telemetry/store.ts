@@ -42,6 +42,8 @@ export interface TelemetryState {
   warming: WarmupState | null
   paused: boolean
   speed: number
+  /** Connected with the operator token: pause and speed are enabled (the server refuses them to a visitor anyway). */
+  operator: boolean
   scenario: string | null
   url: string
   crewHistory: Record<string, CrewSample[]>
@@ -51,7 +53,7 @@ export interface TelemetryState {
 }
 
 let state: TelemetryState = {
-  tick: null, lastTickAt: 0, connected: false, clockOffsetS: 0, catalog: [], warming: null, paused: false, speed: 0, scenario: null, url: '',
+  tick: null, lastTickAt: 0, connected: false, clockOffsetS: 0, catalog: [], warming: null, paused: false, speed: 0, operator: false, scenario: null, url: '',
   crewHistory: {}, moduleHistory: {}, eventLog: [], commandError: null,
 }
 const listeners = new Set<() => void>()

@@ -28,6 +28,7 @@ export const useBackendStatus = () => ({
   connected: useStore((s) => s.connected),
   paused: useStore((s) => s.paused),
   speed: useStore((s) => s.speed),
+  operator: useStore((s) => s.operator),
   scenario: useStore((s) => s.scenario),
   url: useStore((s) => s.url),
   lastTickAt: useStore((s) => s.lastTickAt),

@@ -1,7 +1,8 @@
 # Backend + Cloudflare Tunnel. From the repository root:
 #   cp deploy/.env.example deploy/.env      # then fill the two secrets
 #   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
-# Nothing publishes a port: the only way in is the tunnel (docs/deploy.md).
+# Nothing publishes a port: the only way in is the tunnel (docs/deploy.md). ares3 is on an internal network (no egress).
+# NOTE: cloudflared on `edge` can still reach the LAN; limit it with DOCKER-USER rules if you want (docs/deploy.md).
 services:
   ares3:
     build:
@@ -16,14 +17,22 @@ services:
       - --speed=5
       - --pause-when-idle            # nobody connected: the simulation stands still (0 % CPU); it resumes with the first visitor
       - --fps=${ARES3_FPS:-5}        # frames per second to each client: ~1 Mbit/s per viewer at 10, about half at 5
-      - --warmup-h=4                 # ~1 min at start: the ML is ready and the charts start full
+      - --warmup-h=6                 # a few minutes at start: the ML is ready (its medical classes were trained with >= 6 h of history)
+                                     # and the charts start full
       - --warmup-cache=/cache        # saved after the first warm-up: a restart (same code and scenario) is instant
       - --allow-origin=${ARES3_ORIGIN:-https://ares.daado.dev}
       - --max-speed=60               # what a client can ask for (a public server must not run flat out)
       - --max-clients=${ARES3_MAX_CLIENTS:-8}
+      - --max-per-ip=${ARES3_MAX_PER_IP:-3}   # one visitor cannot fill every slot (address = CF-Connecting-IP, set by Cloudflare)
       - --guest-commands=${ARES3_GUEST_COMMANDS-approve_action,reject_action,ack_step,inject_event,stop_event,reset}   # what a visitor without token may do; empty = watch only
     environment:
       ARES3_TOKEN: ${ARES3_TOKEN:?set ARES3_TOKEN in deploy/.env}   # whoever has it can send commands; the others only watch
+    healthcheck:                     # GET /health on the server itself: 200 only when the simulation is advancing (or legitimately idle/paused)
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8765/health', timeout=4)"]
+      interval: 30s
+      timeout: 6s
+      retries: 3
+      start_period: 600s             # the first start runs the 6 h warm-up (the endpoint answers 503 `warming` meanwhile)
     mem_limit: 1g
     cpus: 1.5
     read_only: true
@@ -32,6 +41,7 @@ services:
     tmpfs: [/tmp]
     volumes:
       - ares3-cache:/cache           # survives restarts and rebuilds; `docker compose down -v` deletes it
+    networks: [backend]              # internal: no route to the LAN or the internet, only cloudflared can talk to it
 
   cloudflared:
     image: cloudflare/cloudflared:latest
@@ -40,10 +50,16 @@ services:
     environment:
       TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in deploy/.env}
     depends_on: [ares3]
+    networks: [backend, edge]        # edge: the way out to Cloudflare; backend: the way to ares3
     mem_limit: 256m
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
+
+networks:
+  backend:
+    internal: true                   # a compromised ares3 cannot reach the LAN (Proxmox, NAS, MySQL...) nor the internet
+  edge: {}                           # cloudflared only: the tunnel is outbound
 
 volumes:
   ares3-cache:

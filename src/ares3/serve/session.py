@@ -33,6 +33,8 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
+import math
 import time
 from collections import deque
 from collections.abc import Callable
@@ -50,6 +52,10 @@ HISTORY_STEP_S = 60.0  # simulated seconds between two history samples
 HISTORY_LEN = 360  # samples kept: 6 simulated hours
 VITALS_STEP_S = 10.0  # the crew's vital signs are kept at a finer step: the charts of a short window need more than 15 points
 VITALS_LEN = 2160  # 6 simulated hours at VITALS_STEP_S
+MAX_FAULTS = 200  # faults a client can pile up in the injector (a reset empties it): the list is scanned every tick
+MAX_PARAM = 1e9  # magnitude of a numeric fault parameter a client may send
+TEXT_PARAMS = {"arrhythmia", "command", "component", "channel"}  # the only fault parameters that are text
+log = logging.getLogger("ares3.serve")
 WEARABLE_METRICS = ("hr", "spo2", "resp_rate", "core_temp_c", "cohb_pct")  # what the crew's wearables report (what the UI charts)
 
 
@@ -71,13 +77,21 @@ class Session:
         self._vitals: deque[dict[str, Any]] = deque(maxlen=VITALS_LEN)
         self._wearables: dict[str, dict[str, float]] = {}  # latest reading of each wearable (measured: noisy, fault-corrupted), by crew id
         self.state = "live"  # "warming" while warm_up_async runs
+        self.resets_after_crash = 0
+        self.last_advance = time.monotonic()  # wall time of the last tick stepped: the server checks it when a client connects
         self._warm = (0.0, 0.0)  # simulated seconds done, total
 
     # ---- stepping --------------------------------------------------------------------------------
     def advance(self, n: int) -> None:
         """Step the engine ``n`` ticks now (the pacing loop and the tests use this)."""
         for _ in range(n):
-            res = self.engine.step()
+            try:
+                res = self.engine.step()
+            except Exception:  # a poisoned fault (or any engine bug) must not freeze a public simulation: start over cold
+                log.exception("engine step failed at t=%.0f s: resetting the simulation", self.engine.clock.t_s)
+                self.resets_after_crash += 1
+                self.reset()
+                return
             self._latest = res.tick
             self._events.extend(res.tick.monitor_events)
             self._wearables = self._read_wearables(res)
@@ -172,6 +186,7 @@ class Session:
                 self._owed -= n
                 if n:
                     self.advance(n)
+                    self.last_advance = now
                     dirty = True
             last = now
             if dirty and now - last_emit >= 1.0 / self.max_fps:
@@ -180,6 +195,61 @@ class Session:
                     emit(frame)
                     last_emit, dirty = now, False
             await asyncio.sleep(0.01)
+
+    def reset(self) -> None:
+        """Start over cold (the warm-up is only run at startup)."""
+        self.engine = Engine(self.scenario)
+        self._latest, self._events, self._owed = None, [], 0.0
+        self._history.clear()
+        self._vitals.clear()
+        self._wearables = {}
+        self.last_advance = time.monotonic()
+
+    def stalled(self, now: float | None = None, after_s: float = 3.0) -> bool:
+        """True when the simulation should be advancing (live, not paused, someone watching) but no tick was stepped for ``after_s``."""
+        if self.state != "live" or self.paused or (self.pause_when_idle and self.watchers == 0):
+            return False
+        now = time.monotonic() if now is None else now
+        return now - self.last_advance > after_s
+
+    def health(self, now: float | None = None) -> dict[str, Any]:
+        """What a monitor wants to know: is the simulation alive? ``status`` is ``ok`` (advancing, or legitimately standing still: paused,
+        or idle with ``--pause-when-idle``), ``warming`` (not ready yet) or ``stalled`` (it should be advancing and is not)."""
+        now = time.monotonic() if now is None else now
+        idle = self.pause_when_idle and self.watchers == 0
+        if self.state != "live":
+            status = self.state
+        else:
+            status = "stalled" if self.stalled(now) else "ok"
+        return {"status": status, "state": self.state, "paused": self.paused, "idle": idle, "speed": self.speed, "watchers": self.watchers,
+                "t_sim_s": round(self.engine.clock.t_s, 1), "since_last_tick_s": round(now - self.last_advance, 1),
+                "resets_after_crash": self.resets_after_crash}
+
+    @staticmethod
+    def _clean_params(params: dict[str, Any]) -> None:
+        """Reject fault parameters the engine would choke on: a client can inject faults, so every value is checked (numbers finite and
+        bounded, text only where a parameter is text, lists/dicts of those)."""
+        def check(key: str, v: Any, depth: int = 0) -> None:
+            if depth > 3:
+                raise ValueError(f"param {key!r} is nested too deeply")
+            if v is None or isinstance(v, bool):
+                return
+            if isinstance(v, (int, float)):
+                if not math.isfinite(v) or abs(v) > MAX_PARAM:
+                    raise ValueError(f"param {key!r} must be a finite number within +-{MAX_PARAM:g}")
+            elif isinstance(v, str):
+                if key not in TEXT_PARAMS or len(v) > 64:
+                    raise ValueError(f"param {key!r} cannot be text")
+            elif isinstance(v, list) and len(v) <= 64:
+                for x in v:
+                    check(key, x, depth + 1)
+            elif isinstance(v, dict) and len(v) <= 32:
+                for k, x in v.items():
+                    check(str(k), x, depth + 1)
+            else:
+                raise ValueError(f"param {key!r} has an unsupported value")
+        for k, v in params.items():
+            check(str(k), v)
 
     # ---- commands --------------------------------------------------------------------------------
     def handle(self, msg: Any) -> dict[str, Any]:
@@ -194,7 +264,7 @@ class Session:
             data = self._dispatch(msg["cmd"], msg.get("args") or {})
             if data is not None:
                 reply["data"] = data
-        except (ValueError, KeyError, ValidationError) as e:
+        except (ValueError, KeyError, TypeError, AttributeError, ValidationError) as e:
             reply.update(ok=False, error=f"unknown or missing: {e}" if isinstance(e, KeyError) else str(e))
         return reply
 
@@ -202,7 +272,13 @@ class Session:
         e = self.engine
         by = a.get("by")
         if cmd == "inject_event":
-            return e.inject(FaultSpec.model_validate({"start_s": 0, **a["fault"]})).model_dump(mode="json")
+            if len(e.injector.faults) >= MAX_FAULTS:
+                raise ValueError(f"too many faults injected ({MAX_FAULTS}): reset the simulation")
+            fault = FaultSpec.model_validate({"start_s": 0, **a["fault"]})
+            if len(fault.id) > 64 or len(fault.targets) > 16 or any(len(t) > 64 for t in fault.targets):
+                raise ValueError("fault id or targets too long")
+            self._clean_params(fault.params)
+            return e.inject(fault).model_dump(mode="json")
         if cmd == "stop_event":
             e.stop_event(a["fault_id"])
         elif cmd == "approve_action":
@@ -217,17 +293,14 @@ class Session:
             self.paused = True
         elif cmd == "resume":
             self.paused = False
+            self.last_advance = time.monotonic()
         elif cmd == "set_speed":
             speed = float(a["speed"])
             if not 0.0 < speed <= self.max_speed:
                 raise ValueError(f"speed must be in (0, {self.max_speed:g}] simulated seconds per second")
             self.speed = speed
         elif cmd == "reset":
-            self.engine = Engine(self.scenario)
-            self._latest, self._events, self._owed = None, [], 0.0
-            self._history.clear()  # a reset starts cold: the warm-up is only run at startup
-            self._vitals.clear()
-            self._wearables = {}
+            self.reset()
         else:
             raise ValueError(f"unknown command {cmd!r}")
         return None

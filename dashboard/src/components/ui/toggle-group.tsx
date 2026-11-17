@@ -3,20 +3,22 @@ import { cn } from '@/lib/utils'
 
 export interface ToggleOption<T extends string> { value: T; label: string }
 
-const ITEM = 'h-11 px-4 text-sm font-medium transition-colors outline-none focus-visible:z-10 focus-visible:ring-3 focus-visible:ring-ring/50'
+const ITEM = 'disabled:pointer-events-none disabled:opacity-50 h-11 px-4 text-sm font-medium transition-colors outline-none focus-visible:z-10 focus-visible:ring-3 focus-visible:ring-ring/50'
 const SOFT = 'rounded-control text-muted-foreground hover:bg-muted data-[state=on]:bg-muted-strong data-[state=on]:text-foreground'
 /** Joined "button group": one bordered strip, items share the edges. */
 const JOINED = 'border border-input first:rounded-l-control last:rounded-r-control not-first:-ml-px text-foreground hover:bg-muted data-[state=on]:bg-primary data-[state=on]:text-primary-foreground'
 
 /** Single-select segmented control (shadcn ToggleGroup type="single"). `joined` draws a button group. */
-export function ToggleGroup<T extends string>({ value, onChange, options, className, joined, size }: {
+export function ToggleGroup<T extends string>({ value, onChange, options, className, joined, size, disabled }: {
   value: T; onChange: (v: T) => void; options: ToggleOption<T>[]; className?: string; joined?: boolean
   /** `lg`: 48 px, for the main control of a page. The default is already 44 px (iPad). */
   size?: 'lg'
+  disabled?: boolean
 }) {
   return (
     <ToggleGroupPrimitive.Root
       type="single"
+      disabled={disabled}
       value={value}
       // Radix emits '' when the active item is pressed again: keep the selection.
       onValueChange={(v) => { if (v) onChange(v as T) }}
